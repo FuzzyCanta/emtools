@@ -1,345 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
-  <link rel="manifest" href="favicon_io/site.webmanifest">
-  <link rel="icon" href="favicon.ico" />
-
-  <title>Generic Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004080">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico">
+  <title>Acide–base et toxicologie | EMTools</title>
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      background: #f5f5f5;
+    [hidden] {
+      display: none !important;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    h1,
-    h2 {
-      margin: 0 0 10px 0;
-    }
-
-    #subtitle {
-      margin: 0 0 18px 0;
-      color: #444;
-    }
-
-    details {
-      margin: 10px 0 14px 0;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      padding: 6px 0;
-    }
-
-    .inputs-grid {
+    .workspace {
       display: grid;
-      gap: 10px 16px;
-      margin: 8px 0 4px 0;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 22px;
     }
 
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.9rem;
+    #status {
+      padding: 10px 22px;
     }
 
-    .input-group label {
-      margin-bottom: 4px;
+    .jump {
+      color: var(--paper);
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    .input-group input,
-    .input-group select {
-      padding: 4px 6px;
-      border-radius: 4px;
-      border: 1px solid #ccc;
-      font-size: 0.9rem;
+    .jump:hover {
+      background: var(--focus);
     }
 
-    .checkbox-row {
+    .jump {
+      display: none;
+      align-items: center;
+      width: fit-content;
+      text-decoration: none;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    .input-section h3 {
+      margin-bottom: 12px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px 12px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .measurement {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-top: 18px;
+      background: var(--input-surface);
+      border: 1px solid var(--field-line);
+      border-radius: 8px;
     }
 
-    .checkbox-row label {
-      margin: 0;
+    .measurement:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-halo);
     }
 
-    .results {
-      border-top: 1px solid #ddd;
-      padding-top: 15px;
-      margin-top: 10px;
+    .measurement:has(input[aria-invalid="true"]) {
+      border-color: var(--error);
     }
 
-    table {
+    .measurement input {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+      min-width: 0;
+      min-height: 44px;
+      padding: 7px 2px 7px 9px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
-    th,
-    td {
-      padding: 6px 8px;
-      border-bottom: 1px solid #eee;
-      text-align: left;
-      vertical-align: top;
+    .measurement input:focus-visible {
+      outline: none;
     }
 
-    th {
-      background: #ececec;
+    .unit {
+      flex: none;
+      padding-right: 8px;
+      color: var(--muted);
+      font-size: .72rem;
+      white-space: nowrap;
     }
 
-    .note {
-      font-size: 0.8rem;
-      color: #555;
-      margin-top: 10px;
+    .field-error {
+      margin-top: 4px;
+      color: var(--error);
+      font-size: .75rem;
+    }
+
+    #results {
+      scroll-margin-top: 12px;
+    }
+
+    #result-count {
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: var(--summary-surface);
+      color: var(--accent);
+      font-size: .79rem;
+      font-weight: 650;
+    }
+
+    .result-group {
+      padding: 12px 22px 4px;
+    }
+
+    .result-group:last-child {
+      padding-bottom: 12px;
+    }
+
+    .result-group h3 {
+      margin-inline: -6px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: var(--heading-surface);
+      color: var(--heading-ink);
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+    }
+
+    .result-row+.result-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .result-row dt {
+      font-size: .87rem;
+      font-weight: 650;
+    }
+
+    .result-row dd {
+      text-align: right;
+    }
+
+    .result-value {
+      color: var(--accent);
+      font-size: 1.12rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-value:empty {
+      display: none;
+    }
+
+    .result-note,
+    .reference {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .result-note:empty {
+      display: none;
+    }
+
+    .methods {
+      margin-top: 20px;
+    }
+
+    .methods summary {
+      min-height: 46px;
+      padding: 12px 22px;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .methods-body {
+      padding: 0 22px 16px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .methods-body ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .methods-body li+li {
+      margin-top: 4px;
+    }
+
+    .methods-body strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 1120px) {
+      .fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 850px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .jump {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .wrap {
+        width: calc(100% - 24px);
+      }
+
+      .panel-head,
+      .input-section,
+      .result-group,
+      .methods summary,
+      .methods-body {
+        padding-inline: 14px;
+      }
+
+      #status {
+        padding-inline: 14px;
+      }
+
+      .result-row {
+        grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+        gap: 8px;
+      }
+    }
+
+    @media print {
+      .hero {
+        background: white;
+        color: black;
+      }
+
+      .hero p {
+        color: var(--muted);
+      }
+
+      .wrap {
+        width: 100%;
+      }
+
+      .panel {
+        box-shadow: none;
+      }
+
+      .home,
+      #reset,
+      .jump,
+      .methods {
+        display: none;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      }
+
+      .input-section,
+      .result-group {
+        break-inside: avoid;
+      }
     }
   </style>
+  <script src="Support/acid_base_tox.js" defer></script>
 </head>
 
-<body>
-  <div class="container">
-    <h1 id="title"></h1>
-    <p id="subtitle"></p>
-
-    <h2>Valeurs mesurées</h2>
-    <div id="inputSections"></div>
-
-    <div class="results">
-      <h2>Valeurs calculées</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Calcul</th>
-            <th style="text-align: center;">Valeur</th>
-            <th style="text-align: center;">Unité</th>
-            <th style="text-align: center;">Normal</th>
-            <th style="text-align: right;"">Notes</th>
-          </tr>
-        </thead>
-        <tbody id="outputs"></tbody>
-      </table>
-      <div class="note" id="footer"></div>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← Accueil EMTools</a>
+      <h1>Acide–base et toxicologie</h1>
+      <p>Trou anionique, compensation respiratoire et trou osmolaire.</p>
     </div>
-  </div>
+  </header>
 
-  <script type="module">
-    const $ = (q, root = document) => root.querySelector(q);
+  <main class="wrap">
+    <noscript>
+      <p>Activez JavaScript pour utiliser le calculateur.</p>
+    </noscript>
+    <p id="status" class="panel" role="status">Chargement du calculateur…</p>
 
-    // Fetch external config (must be served over http://, not file://)
-    const cfg = await fetch("Support/acid_base_tox_config.json").then(r => {
-      if (!r.ok) throw new Error("Cannot load config JSON");
-      return r.json();
-    });
-
-    const toNum = (v) => {
-      const n = Number(v);
-      return Number.isFinite(n) ? n : null;
-    };
-
-    const fmtNum = (x, digits = 1) =>
-      (x == null || !Number.isFinite(x)) ? "—" : x.toFixed(digits);
-
-    const compile = (expr) => new Function("ctx", `with(ctx){ return (${expr}); }`);
-
-    $("#title").textContent = cfg.meta?.title ?? "";
-    $("#subtitle").textContent = cfg.meta?.subtitle ?? "";
-    $("#footer").textContent = cfg.meta?.footer ?? "";
-
-    const calcFns = new Map((cfg.calculations || []).map(c => [c.id, compile(c.expr)]));
-
-    const showIfFns = new Map();
-    (cfg.inputSections || []).forEach((sec, si) => {
-      if (sec.showIf) showIfFns.set(`sec:${si}`, compile(sec.showIf));
-      (sec.inputs || []).forEach((inp, ii) => {
-        if (inp.showIf) showIfFns.set(`inp:${si}:${ii}`, compile(inp.showIf));
-      });
-    });
-
-    function renderInput(i, si, ii) {
-      const id = i.id;
-      const type = i.type || "number";
-      const unitText = i.unit ? ` (${i.unit})` : "";
-
-      if (type === "checkbox") {
-        return `
-        <div class="input-group" data-inp="${si}:${ii}">
-          <div class="checkbox-row">
-            <input id="${id}" type="checkbox">
-            <label for="${id}">${i.label ?? id}${unitText}</label>
+    <div class="workspace" id="workspace" hidden>
+      <section class="panel" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="inputs-title">Valeurs mesurées</h2>
+            <p class="hint">Saisissez les valeurs disponibles. Virgule et point acceptés.</p>
           </div>
+          <button id="reset" type="button" disabled>Effacer</button>
         </div>
-      `;
-      }
+        <form id="measurements" autocomplete="off" novalidate></form>
+      </section>
 
-      if (type === "select") {
-        const opts = (i.options || []).map(o => `<option value="${o.value}">${o.label ?? o.value}</option>`).join("");
-        return `
-        <div class="input-group" data-inp="${si}:${ii}">
-          <label for="${id}">${i.label ?? id}${unitText}</label>
-          <select id="${id}">
-            ${opts}
-          </select>
+      <a href="#results" class="button jump">Voir les résultats ↓</a>
+
+      <section class="panel" id="results" aria-labelledby="results-title" tabindex="-1">
+        <div class="panel-head">
+          <div>
+            <h2 id="results-title">Résultats</h2>
+            <p class="hint">Mis à jour pendant la saisie.</p>
+          </div>
+          <span id="result-count" role="status"></span>
         </div>
-      `;
-      }
+        <div id="output-groups"></div>
+      </section>
+    </div>
 
-      const step = (i.step != null) ? `step="${i.step}"` : "";
-      const inputMode = type === "number" ? 'inputmode="decimal"' : "";
-      const htmlType = (type === "text") ? "text" : "number";
-
-      return `
-      <div class="input-group" data-inp="${si}:${ii}">
-        <label for="${id}">${i.label ?? id}${unitText}</label>
-        <input id="${id}" type="${htmlType}" ${step} ${inputMode}>
+    <details class="panel methods" id="methods" hidden>
+      <summary>Formules et repères</summary>
+      <div class="methods-body">
+        <p>Les intervalles de référence peuvent varier selon le laboratoire.</p>
+        <ul id="formula-list"></ul>
       </div>
-    `;
-    }
-
-    function renderInputs() {
-      $("#inputSections").innerHTML = (cfg.inputSections || []).map((sec, si) => {
-        const cols = Number(sec.columns) > 0 ? Number(sec.columns) : 0;
-        const gridStyle = cols ? `style="grid-template-columns: repeat(${cols}, minmax(180px, 1fr));"` : "";
-        const openAttr = sec.collapsed ? "" : "open";
-        return `
-        <details ${openAttr} data-sec="${si}">
-          <summary>${sec.title ?? ""}</summary>
-          <div class="inputs-grid" ${gridStyle}>
-            ${(sec.inputs || []).map((i, ii) => renderInput(i, si, ii)).join("")}
-          </div>
-        </details>
-      `;
-      }).join("");
-    }
-
-    function renderOutputs() {
-      $("#outputs").innerHTML = (cfg.calculations || []).map(c => { 
-        if (c.type === "header") {
-          return `<tr class="output-header" style="font-weight: bold; background-color: #f1f1f1;"><td colspan="5">${c.label ?? c.id}</td></tr>`;
-        }
-        return `
-      <tr>
-        <td style="width: 30%;">${c.label ?? c.id}</td>
-        <td style="width: 10%; text-align: center;"><span id="out_${c.id}">—</span></td>
-        <td style="width: 10%; text-align: center;">${c.unit ?? ""}</td>
-        <td style="width: 20%; text-align: center;">${c.normal ?? ""}</td>
-        <td style="width: 30%;text-align: right;">${c.notes ?? ""}</td>
-      </tr>
-    `;}).join("");
-    }
-
-    function applyDefaults() {
-      (cfg.inputSections || []).forEach(sec => {
-        (sec.inputs || []).forEach(i => {
-          const el = $("#" + i.id);
-          if (!el) return;
-
-          if (i.type === "checkbox") el.checked = (i.default != null) ? !!i.default : false;
-          else if (i.type === "select" && i.default != null) el.value = String(i.default);
-          else if (i.default != null) el.value = String(i.default);
-        });
-      });
-    }
-
-    function loadInputs(ctx) {
-      (cfg.inputSections || []).forEach(sec => {
-        (sec.inputs || []).forEach(i => {
-          const el = $("#" + i.id);
-          if (!el) return;
-
-          if (i.type === "checkbox") ctx[i.id] = !!el.checked;
-          else if (i.type === "select") ctx[i.id] = el.value;
-          else if (i.type === "text") ctx[i.id] = (el.value ?? "");
-          else ctx[i.id] = toNum(el.value);
-        });
-      });
-    }
-
-    function applyVisibility(ctx) {
-      (cfg.inputSections || []).forEach((sec, si) => {
-        const det = document.querySelector(`details[data-sec="${si}"]`);
-        if (!det) return;
-
-        if (!sec.showIf) det.style.display = "";
-        else {
-          let show = true;
-          try { show = !!showIfFns.get(`sec:${si}`)(ctx); } catch { show = true; }
-          det.style.display = show ? "" : "none";
-        }
-
-        (sec.inputs || []).forEach((i, ii) => {
-          const wrap = det.querySelector(`[data-inp="${si}:${ii}"]`);
-          if (!wrap) return;
-
-          if (!i.showIf) wrap.style.display = "";
-          else {
-            let show = true;
-            try { show = !!showIfFns.get(`inp:${si}:${ii}`)(ctx); } catch { show = true; }
-            wrap.style.display = show ? "" : "none";
-          }
-        });
-      });
-    }
-
-    function formatOutput(c, v) {
-      if (v == null) return "—";
-      if (c.format === "boolean") {
-        if (typeof v !== "boolean") return "—";
-        return v ? (c.trueLabel ?? "True") : (c.falseLabel ?? "False");
-      }
-      if (typeof v === "string") return v;
-      return fmtNum(v, c.digits ?? 1);
-    }
-
-    function recalc() {
-      const ctx = Object.create(null);
-      Object.assign(ctx, cfg.constants || {});
-      loadInputs(ctx);
-      applyVisibility(ctx);
-
-      for (const c of (cfg.calculations || [])) {
-        const ok = (c.requires || []).every(k => ctx[k] != null);
-        let val = null;
-        if (ok) { try { val = calcFns.get(c.id)(ctx); } catch { val = null; } }
-        ctx[c.id] = val;
-        const out = $("#out_" + c.id);
-        if (out) out.textContent = formatOutput(c, val);
-      }
-    }
-
-    function bindEvents() {
-      (cfg.inputSections || []).forEach(sec => {
-        (sec.inputs || []).forEach(i => {
-          const el = $("#" + i.id);
-          if (!el) return;
-          const evt = (i.type === "select" || i.type === "checkbox") ? "change" : "input";
-          el.addEventListener(evt, recalc);
-        });
-      });
-    }
-
-    renderInputs();
-    renderOutputs();
-    applyDefaults();
-    bindEvents();
-    recalc();
+    </details>
+  </main>
+  <script>
+    window.addEventListener("load", () => {
+      const status = document.getElementById("status");
+      if (!status.hidden) status.textContent = "Le calculateur n’a pas pu se charger. Actualisez la page pour réessayer.";
+    });
   </script>
 </body>
 

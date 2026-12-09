@@ -4,149 +4,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Timeline Date/Time Interval Calculator</title>
+  <title>Date &amp; Pregnancy Calculators | EMTools</title>
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #fff;
-      --ink: #1f2a37;
-      --muted: #6b7280;
-      --border: #d0d4e0;
-      --accent: #2563eb;
-      --soft: #eef4ff;
-      --danger: #b91c1c;
+    .duration-result,
+    .preg-result-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
     }
 
-    body {
+    .duration-result[hidden],
+    .preg-result-row[hidden] {
+      display: none;
+    }
+
+    .duration-result dt,
+    .preg-result-row dt {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .duration-result dd,
+    .preg-result-row dd {
       margin: 0;
-      padding: 18px;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    .card {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
+      color: var(--accent);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     label {
       display: block;
-      font-size: 12px;
+      margin-bottom: 5px;
       color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .grid2 {
-      display: flex;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width:820px) {
-      .grid2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      align-items: end;
-      flex-wrap: wrap;
-    }
-
-    .row>* {
-      flex: 1;
-    }
-
-    .field {
-      position: relative;
-      max-width: fit-content;
-    }
-
-    input,
-    select,
-    button {
-      font-size: 14px;
+      font-size: .84rem;
+      font-weight: 650;
     }
 
     input,
     select {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 8px 34px 8px 10px;
-      border: 1px solid var(--border);
+      min-width: 0;
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px solid var(--field-line);
       border-radius: 8px;
-      background: #fff;
+      background: var(--paper);
+      color: var(--ink);
     }
 
     input:focus,
     select:focus {
-      outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+      box-shadow: 0 0 0 2px var(--focus-halo);
     }
 
-    /* clear button used ONLY for text inputs (labels) and anchor */
-    .clearBtn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid rgba(107, 114, 128, .35);
-      background: #fff;
-      cursor: pointer;
-      color: var(--muted);
-      padding: 0;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .clearBtn:hover {
-      border-color: rgba(107, 114, 128, .7);
-      color: var(--ink);
-    }
-
-    .btn {
-      cursor: pointer;
-      border-radius: 8px;
-      padding: 8px 10px;
-      width: 100%;
-      box-sizing: border-box;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .btn.secondary {
-      background: #fff;
-      border-color: var(--border);
-      color: var(--ink);
-      font-weight: 600;
+    input[aria-invalid="true"] {
+      border-color: var(--error);
     }
 
     .mini {
@@ -154,196 +71,608 @@
       white-space: nowrap;
     }
 
-    .out {
-      background: var(--soft);
-      border: 1px solid rgba(37, 99, 235, .20);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 14px;
-      line-height: 1.35;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .danger {
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .table th,
-    .table td {
-      border-bottom: 1px solid rgba(107, 114, 128, .18);
-      padding: 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .table th {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      background: rgba(107, 114, 128, .06);
-    }
-
-    .kvs {
+    .timeline-fields {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      align-items: end;
+      gap: 10px;
+    }
+
+    .panel-head.timeline-heading {
+      padding: 0 0 12px;
+      border: 0;
+    }
+
+    .timeline-fields input,
+    .timeline-fields select {
+      width: 100%;
+    }
+
+    .timeline-event {
+      margin-bottom: 10px;
+    }
+
+    .timeline-event button {
+      justify-self: start;
+    }
+
+    .timeline-order {
+      margin-top: 16px;
+    }
+
+    .timeline-order h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .timeline-order-list {
+      position: relative;
+    }
+
+    .timeline-order-rows {
+      --timeline-card-min: 145px;
+      --timeline-grid-gap: 24px;
+      --timeline-columns: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--timeline-grid-gap);
+      min-width: 0;
+    }
+
+    .timeline-order-row {
+      display: grid;
+      grid-template-columns: repeat(var(--timeline-columns), minmax(0, 1fr));
+      gap: var(--timeline-grid-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline-order-row:nth-child(even) {
+      direction: rtl;
+    }
+
+    .timeline-order-row:nth-child(even) li {
+      direction: ltr;
+    }
+
+    .timeline-order-row li {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--input-surface);
+      overflow-wrap: anywhere;
+    }
+
+    .timeline-order-connections {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .timeline-order-list strong,
+    .timeline-order-list span {
+      display: block;
+    }
+
+    .timeline-results {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline-results > li + li {
+      margin-top: 10px;
+    }
+
+    .timeline-duration {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--accent);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-card {
+      overflow-wrap: anywhere;
+    }
+
+    .timeline-card h3 {
+      margin-bottom: 4px;
+    }
+
+    #timelineTotal {
+      margin-top: 10px;
+      border-color: var(--button-line);
+      background: var(--summary-surface);
+    }
+
+    .timeline-offset {
+      border-top: 1px solid var(--line);
+      background: var(--input-surface);
+      border-radius: 0 0 15px 15px;
+    }
+
+    .timeline-offset .timeline-fields {
+      margin-top: 10px;
+    }
+
+    .offset-amounts {
+      min-width: 0;
+      margin: 12px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .offset-amounts legend {
+      padding: 0;
+      font-weight: 650;
+    }
+
+    .offset-amounts .timeline-fields {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 6px;
+    }
+
+    .timeline-offset-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 14px;
+      margin-top: 12px;
+    }
+
+    .timeline-offset-result output {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calculator-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--heading-surface);
+    }
+
+    .calculator-tab {
+      flex: 1;
+      min-height: 46px;
+      border-color: transparent;
+      background: transparent;
+      font-size: .95rem;
+    }
+
+    .calculator-tab[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    .calculator-tab[aria-selected="true"]:hover {
+      background: var(--focus);
+    }
+
+    .calculator-panel[hidden] {
+      display: none;
+    }
+
+    .duration-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .duration-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+      align-items: end;
+      gap: 10px;
+    }
+
+    .duration-quick-fill {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .duration-note {
+      margin-top: 10px;
+    }
+
+    #durationError:empty {
+      margin: 0;
+    }
+
+    .duration-results {
+      margin: 0 22px 20px;
+    }
+
+    .duration-formats {
+      margin-top: 4px;
+    }
+
+    .duration-formats > summary {
+      width: fit-content;
+      min-height: 40px;
+      padding-block: 8px;
+      color: var(--accent);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .advanced-timeline {
+      margin-top: 16px;
+    }
+
+    .advanced-timeline > summary {
+      padding: 12px 22px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .pregnancy-methods,
+    .pregnancy-method {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pregnancy-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    @media (max-width:820px) {
-      .kvs {
-        grid-template-columns: 1fr;
+    .pregnancy-method {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .method-card label {
+      margin-top: 12px;
+    }
+
+    .method-card label:first-of-type {
+      margin-top: 0;
+    }
+
+    .ga-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .specific-date {
+      margin-bottom: 12px;
+    }
+
+    .specific-date input {
+      width: min(100%, 280px);
+    }
+
+    .field-error {
+      margin: 6px 0 0;
+      color: var(--error);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: calc(100% - 24px);
       }
-    }
 
-    .kv {
-      border: 1px solid rgba(107, 114, 128, .16);
-      border-radius: 8px;
-      padding: 8px;
-      background: #fff;
-    }
+      .panel-head,
+      .input-section,
+      .advanced-timeline > summary {
+        padding-inline: 14px;
+      }
 
-    .kv span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
+      .duration-results {
+        margin-inline: 14px;
+      }
 
-    .kv b {
-      font-weight: 700;
-    }
+      .duration-inputs,
+      .pregnancy-method {
+        grid-template-columns: minmax(0, 1fr);
+      }
 
-    /* datetime inputs should NOT reserve space for a clear button */
-    .dtNoClear {
-      padding-right: 10px;
-    }
-
-    .subcard {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(107, 114, 128, .35);
+      .offset-amounts .timeline-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
 
-<body>
-  <div class="wrap">
-    <div class="card">
-      <h2>Timeline (multiple dates)</h2>
-      <div class="grid2">
-        <div>
-          <label>Anchor date/time</label>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← EMTools home</a>
+      <h1>Date &amp; pregnancy calculators</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="calculator-tabs" role="tablist" aria-label="Calculators">
+      <button class="calculator-tab" id="dateTab" type="button" role="tab" aria-selected="true"
+        aria-controls="datePanel" tabindex="0">Date &amp; time</button>
+      <button class="calculator-tab" id="pregnancyTab" type="button" role="tab" aria-selected="false"
+        aria-controls="pregnancyPanel" tabindex="-1">Pregnancy</button>
+    </div>
+
+    <section class="calculator-panel" id="datePanel" role="tabpanel" tabindex="0" aria-labelledby="dateTab">
+      <section class="panel" aria-labelledby="duration-title">
+        <div class="panel-head">
           <div>
-            <div class="row">
-              <input type="date" id="anchorDate" class="dtNoClear" style="max-width: fit-content" />
-              <input type="time" id="anchorTime" class="dtNoClear" value="00:00" style="max-width: fit-content" />
-              <button class="btn secondary mini" id="anchorNowBtn" type="button"
-                style="max-width: fit-content">Now</button>
-            </div>
-            <div class="row" style="padding-top: 10px">
-              <button class="btn secondary mini" id="addRowBtn" type="button" style="max-width: fit-content">+ Add
-                date/time</button>
-              <button class="btn secondary mini" id="clearRowsBtn" type="button"
-                style="max-width: fit-content">Reset</button>
-            </div>
+            <h2 id="duration-title">Time between two dates</h2>
+            <p class="hint">Choose a start and end date. Results update automatically.</p>
           </div>
-          <div class="subcard">
-            <div class="row">
+          <button id="durationClear" type="button">Clear</button>
+        </div>
+
+        <form id="durationForm" class="input-section" aria-describedby="durationTimeHint">
+          <div class="duration-inputs">
+            <fieldset class="input-card">
+              <legend>Start</legend>
+              <div class="duration-fields">
+                <div>
+                  <label for="durationStartDate">Start date</label>
+                  <input id="durationStartDate" type="date" min="0001-01-01" max="9999-12-31"
+                    aria-describedby="durationError" />
+                </div>
+                <div>
+                  <label for="durationStartTime">Start time</label>
+                  <input id="durationStartTime" type="time" aria-describedby="durationTimeHint durationError" />
+                </div>
+              </div>
+              <div class="duration-quick-fill">
+                <button id="durationStartToday" type="button" aria-label="Set start to today, date only">Today</button>
+                <button id="durationStartNow" type="button" aria-label="Set start date and time to now">Now</button>
+              </div>
+            </fieldset>
+            <fieldset class="input-card">
+              <legend>End</legend>
+              <div class="duration-fields">
+                <div>
+                  <label for="durationEndDate">End date</label>
+                  <input id="durationEndDate" type="date" min="0001-01-01" max="9999-12-31"
+                    aria-describedby="durationError" />
+                </div>
+                <div>
+                  <label for="durationEndTime">End time</label>
+                  <input id="durationEndTime" type="time" aria-describedby="durationTimeHint durationError" />
+                </div>
+              </div>
+              <div class="duration-quick-fill">
+                <button id="durationEndToday" type="button" aria-label="Set end to today, date only">Today</button>
+                <button id="durationEndNow" type="button" aria-label="Set end date and time to now">Now</button>
+              </div>
+            </fieldset>
+          </div>
+          <p class="hint duration-note" id="durationTimeHint">Today fills the date only. Now fills the date and time. Blank times count as midnight.</p>
+          <p class="field-error" id="durationError" role="status"></p>
+        </form>
+
+        <section class="result-card duration-results" aria-labelledby="duration-results-title">
+          <h2 class="card-heading" id="duration-results-title">Duration</h2>
+          <dl aria-live="polite" aria-atomic="true">
+            <div class="duration-result"><dt id="durationAutoLabel">Elapsed time</dt><dd id="durationAutoValue">—</dd></div>
+          </dl>
+          <details id="durationFormats" class="duration-formats" open hidden>
+            <summary>Other formats</summary>
+            <dl>
+              <div class="duration-result"><dt>Elapsed time</dt><dd id="durationElapsed">—</dd></div>
+              <div class="duration-result"><dt>Total days</dt><dd id="durationDays">—</dd></div>
+              <div class="duration-result"><dt>Weeks + days</dt><dd id="durationWeeks">—</dd></div>
+              <div class="duration-result"><dt>Months + days</dt><dd id="durationMonths">—</dd></div>
+              <div class="duration-result"><dt>Years + months + days</dt><dd id="durationYears">—</dd></div>
+            </dl>
+          </details>
+          <p class="hint duration-note">Time calculations use your device’s time zone. Total days shows 24-hour days and any remaining whole hours.</p>
+        </section>
+      </section>
+
+      <details class="panel advanced-timeline" id="advancedTimeline">
+        <summary>Advanced timeline</summary>
+        <section class="input-section" aria-labelledby="timeline-title">
+          <div class="panel-head timeline-heading">
+            <div>
+              <h2 id="timeline-title">Compare dates on a timeline</h2>
+              <p class="hint" id="timelineHelp">Dates are compared in chronological order. Blank times count as midnight.</p>
+            </div>
+            <button id="timelineReset" type="button">Clear timeline</button>
+          </div>
+          <div id="timelineEvents"></div>
+          <button id="timelineAdd" type="button">Add a date</button>
+          <p class="field-error" id="timelineError" role="status" hidden></p>
+          <p class="hint duration-note" id="timelineEmpty" role="status">Enter at least two dates to see the gaps between them.</p>
+          <section class="timeline-order" id="timelineOrder" aria-labelledby="timelineOrderTitle" hidden>
+            <h3 id="timelineOrderTitle">Event order</h3>
+            <div class="timeline-order-list" id="timelineOrderList">
+              <canvas id="timelineOrderConnections" class="timeline-order-connections" aria-hidden="true"></canvas>
+              <div id="timelineOrderRows" class="timeline-order-rows"></div>
+            </div>
+          </section>
+          <ol class="timeline-results" id="timelineResults" aria-label="Intervals between consecutive dates" hidden></ol>
+          <div class="result-card timeline-card" id="timelineTotal" aria-live="polite" aria-atomic="true" hidden>
+            <h3 class="card-heading">First to last</h3>
+            <p class="hint" id="timelineTotalRange"></p>
+            <ul class="timeline-duration" id="timelineTotalValue"></ul>
+          </div>
+        </section>
+
+        <section class="input-section timeline-offset" aria-labelledby="offset-title">
+          <h2 id="offset-title">Add or subtract time</h2>
+          <form id="timelineOffsetForm">
+            <div class="timeline-fields">
               <div>
-                <select id="relOp">
-                  <option value="add">Add</option>
-                  <option value="sub">Subtract</option>
+                <label for="offsetDate">Base date</label>
+                <input id="offsetDate" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="offsetError" />
+              </div>
+              <div>
+                <label for="offsetTime">Base time</label>
+                <input id="offsetTime" type="time" aria-describedby="offsetHelp offsetError" />
+              </div>
+              <div>
+                <label for="offsetDirection">Operation</label>
+                <select id="offsetDirection">
+                  <option value="1">Add</option>
+                  <option value="-1">Subtract</option>
                 </select>
-              </div>
-              <div>
-                <input type="number" id="relAmt" min="0" step="1" value="1" />
-              </div>
-              <div>
-                <select id="relUnit">
-                  <option value="minutes">Minutes</option>
-                  <option value="hours">Hours</option>
-                  <option value="days">Days</option>
-                  <option value="months">Months</option>
-                  <option value="years">Years</option>
-                </select>
-              </div>
-              <div style="flex:0 0 auto;">
-                <button class="btn secondary mini" id="addRelativeBtn" type="button">+ Add from anchor</button>
               </div>
             </div>
-            <!-- <div class="muted" style="margin-top:6px;">This creates a new timeline row with the computed date/time (you can edit it afterward).</div> -->
+            <fieldset class="offset-amounts" id="offsetAmounts">
+              <legend>Time to add or subtract</legend>
+              <div class="timeline-fields">
+                <div>
+                  <label for="offsetWeeks">Weeks</label>
+                  <input id="offsetWeeks" type="number" min="0" step="1" placeholder="0" inputmode="numeric"
+                    aria-describedby="offsetError" />
+                </div>
+                <div>
+                  <label for="offsetDays">Days</label>
+                  <input id="offsetDays" type="number" min="0" step="1" placeholder="0" inputmode="numeric"
+                    aria-describedby="offsetError" />
+                </div>
+                <div>
+                  <label for="offsetHours">Hours</label>
+                  <input id="offsetHours" type="number" min="0" step="1" placeholder="0" inputmode="numeric"
+                    aria-describedby="offsetError" />
+                </div>
+                <div>
+                  <label for="offsetMinutes">Minutes</label>
+                  <input id="offsetMinutes" type="number" min="0" step="1" placeholder="0" inputmode="numeric"
+                    aria-describedby="offsetError" />
+                </div>
+              </div>
+            </fieldset>
+            <p class="hint duration-note" id="offsetHelp">A blank base time counts as midnight. Weeks and days follow the calendar.</p>
+            <p class="field-error" id="offsetError" role="status" hidden></p>
+            <div class="result-card timeline-offset-result">
+              <label for="offsetResult">Result</label>
+              <output id="offsetResult" for="offsetDate offsetTime offsetDirection offsetWeeks offsetDays offsetHours offsetMinutes">—</output>
+              <button id="offsetAddToTimeline" type="button" disabled>Add result to timeline</button>
+            </div>
+          </form>
+        </section>
+
+        <template id="timelineEventTemplate">
+          <fieldset class="input-card timeline-event">
+            <legend></legend>
+            <div class="timeline-fields">
+              <div>
+                <label>Date</label>
+                <input type="date" min="0001-01-01" max="9999-12-31" data-field="date" aria-describedby="timelineError" />
+              </div>
+              <div>
+                <label>Time (optional)</label>
+                <input type="time" data-field="time" aria-describedby="timelineHelp timelineError" />
+              </div>
+              <button type="button">Remove</button>
+            </div>
+          </fieldset>
+        </template>
+      </details>
+    </section>
+
+    <section class="calculator-panel" id="pregnancyPanel" role="tabpanel" tabindex="0"
+      aria-labelledby="pregnancyTab" hidden>
+      <section class="panel" aria-labelledby="pregnancy-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="pregnancy-title">Pregnancy dating</h2>
+            <p class="hint">Enter any known dating information. Results update as you type.</p>
+          </div>
+          <div class="pregnancy-actions">
+            <button class="mini" id="pregnancyDateCheckToggle" type="button" aria-controls="pregnancyDateCheck"
+              aria-expanded="false">Show GA date check</button>
+            <button class="mini" id="pregnancyReset" type="button">Clear</button>
           </div>
         </div>
-      </div>
 
-      <div style="margin-top:10px; overflow:auto;">
-        <table class="table">
-          <thead>
-            <tr>
-              <th style="min-width:60px;">Label</th>
-              <th style="min-width:fit-content;">Date/time</th>
-              <th style="min-width:150px;">Since previous</th>
-              <th style="min-width:150px;">Since anchor</th>
-              <th style="max-width: fit-content;"></th>
-            </tr>
-          </thead>
-          <tbody id="timelineBody"></tbody>
-        </table>
-      </div>
+        <form class="input-section" id="pregnancyForm">
+          <div class="input-card specific-date" id="pregnancyDateCheck" hidden>
+            <label for="customDate">Check gestational age on a specific date <span class="muted">(optional)</span></label>
+            <input type="date" id="customDate" />
+          </div>
 
-      <div class="out" id="timelineOut" style="margin-top:10px;">
-        <div class="muted">Enter an anchor date/time, then add events.</div>
-      </div>
-    </div>
-  </div>
+          <div class="pregnancy-methods">
+            <div class="pregnancy-method">
+              <div class="input-card method-card">
+                <h3 class="card-heading">Last menstrual period</h3>
+                <label for="lmpDate">First day of last period</label>
+                <input type="date" id="lmpDate" />
+                <label for="cycleLength">Cycle length (days)</label>
+                <input type="number" id="cycleLength" min="20" max="45" step="1" value="28"
+                  aria-describedby="cycleError" />
+                <p class="field-error" id="cycleError" hidden>Enter a cycle length from 20 to 45 days.</p>
+              </div>
+              <article class="result-card pregnancy-result">
+                <h3 class="card-heading">From last menstrual period</h3>
+                <dl>
+                  <div class="preg-result-row"><dt>Estimated due date</dt><dd id="lmpDueOutput">—</dd></div>
+                  <div class="preg-result-row"><dt>Gestational age today</dt><dd id="lmpTodayOutput">—</dd></div>
+                  <div class="preg-result-row" hidden><dt>On selected date</dt><dd id="lmpCustomOutput">—</dd></div>
+                </dl>
+              </article>
+            </div>
+
+            <div class="pregnancy-method">
+              <div class="input-card method-card">
+                <h3 class="card-heading">Known due date</h3>
+                <label for="eddDate">Estimated due date</label>
+                <input type="date" id="eddDate" />
+                <p class="hint" style="margin-top:10px;">Use this when an estimated due date is already known.</p>
+              </div>
+              <article class="result-card pregnancy-result">
+                <h3 class="card-heading">From known due date</h3>
+                <dl>
+                  <div class="preg-result-row"><dt>Estimated due date</dt><dd id="eddDueOutput">—</dd></div>
+                  <div class="preg-result-row"><dt>Gestational age today</dt><dd id="eddTodayOutput">—</dd></div>
+                  <div class="preg-result-row" hidden><dt>On selected date</dt><dd id="eddCustomOutput">—</dd></div>
+                </dl>
+              </article>
+            </div>
+
+            <div class="pregnancy-method">
+              <div class="input-card method-card">
+                <h3 class="card-heading">First ultrasound</h3>
+                <label for="usDate">Ultrasound date</label>
+                <input type="date" id="usDate" aria-describedby="ultrasoundError" />
+                <label>Gestational age at ultrasound</label>
+                <div class="ga-inputs">
+                  <input type="number" id="usWeeks" min="0" max="40" step="1" placeholder="Weeks"
+                    aria-label="Gestational age in weeks" aria-describedby="ultrasoundError" />
+                  <input type="number" id="usDays" min="0" max="6" step="1" placeholder="Days"
+                    aria-label="Additional gestational age days" aria-describedby="ultrasoundError" />
+                </div>
+                <p class="field-error" id="ultrasoundError" hidden>Enter an ultrasound date and a valid age: 0–40 weeks and 0–6 days.</p>
+              </div>
+              <article class="result-card pregnancy-result">
+                <h3 class="card-heading">From first ultrasound</h3>
+                <dl>
+                  <div class="preg-result-row"><dt>Estimated due date</dt><dd id="usDueOutput">—</dd></div>
+                  <div class="preg-result-row"><dt>Gestational age today</dt><dd id="usTodayOutput">—</dd></div>
+                  <div class="preg-result-row" hidden><dt>On selected date</dt><dd id="usCustomOutput">—</dd></div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
 
   <script>
-    // Parse datetime-local (YYYY-MM-DDTHH:MM) safely into a local Date
-    function parseDT(value) {
-      if (!value) return null;
-      // Expected: 2026-02-23T14:30
-      const m = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
-      if (!m) return null;
-      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]);
-      if (![y, mo, d, hh, mm].every(Number.isFinite)) return null;
-      const dt = new Date(y, mo - 1, d, hh, mm, 0, 0);
-      if (isNaN(dt)) return null;
-      // Validate that JS didn't roll the date/time
-      if (dt.getFullYear() !== y || dt.getMonth() !== (mo - 1) || dt.getDate() !== d || dt.getHours() !== hh || dt.getMinutes() !== mm) return null;
-      return { y, m: mo, d, hh, mm, local: dt, raw: value };
-    }
-
     function pad2(n) { return String(n).padStart(2, "0"); }
-    function formatDT(obj) {
-      const y = obj.local.getFullYear();
-      const mo = pad2(obj.local.getMonth() + 1);
-      const d = pad2(obj.local.getDate());
-      const hh = pad2(obj.local.getHours());
-      const mm = pad2(obj.local.getMinutes());
-      return `${y}-${mo}-${d} ${hh}:${mm}`;
-    }
-    function toInputDT(dateObj) {
-      const y = dateObj.getFullYear();
-      const mo = pad2(dateObj.getMonth() + 1);
-      const d = pad2(dateObj.getDate());
-      const hh = pad2(dateObj.getHours());
-      const mm = pad2(dateObj.getMinutes());
-      return `${y}-${mo}-${d}T${hh}:${mm}`;
-    }
     function toInputDate(dateObj) {
-      const y = dateObj.getFullYear();
+      const y = String(dateObj.getFullYear()).padStart(4, "0");
       const mo = pad2(dateObj.getMonth() + 1);
       const d = pad2(dateObj.getDate());
       return `${y}-${mo}-${d}`;
@@ -354,302 +683,614 @@
       return `${hh}:${mm}`;
     }
 
-    function getAnchorDT() {
-      const dateValue = document.getElementById("anchorDate").value;
-      const timeValue = document.getElementById("anchorTime").value || "00:00";
-      return parseDT(dateValue ? `${dateValue}T${timeValue}` : "");
+    function toLocalDurationDate(wall) {
+      const local = new Date(0);
+      local.setFullYear(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate());
+      local.setHours(wall.getUTCHours(), wall.getUTCMinutes(), 0, 0);
+      return local;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;").replaceAll("'", "&#039;");
-    }
+    function readDurationEndpoint(dateInput, timeInput) {
+      const date = dateInput.valueAsNumber;
+      const time = timeInput.valueAsNumber;
+      const invalidDate = !dateInput.validity.valid;
+      let invalidTime = !timeInput.validity.valid;
+      let wall = null;
+      let local = null;
 
-    // Convert a time delta (ms) into w/d/h/m with sign
-    function toWDHM(diffMs) {
-      const sign = diffMs < 0 ? -1 : 1;
-      let totalMin = Math.round(Math.abs(diffMs) / 60000);
-      const w = Math.floor(totalMin / (7 * 24 * 60));
-      totalMin -= w * 7 * 24 * 60;
-      const d = Math.floor(totalMin / (24 * 60));
-      totalMin -= d * 24 * 60;
-      const h = Math.floor(totalMin / 60);
-      const m = totalMin - h * 60;
-      return { sign, w, d, h, m };
-    }
-
-    // Calendar-ish Y/M/D/H/M difference, assuming start <= end
-    function diffYMDHM(startLocal, endLocal) {
-      let y = endLocal.getFullYear() - startLocal.getFullYear();
-      let mo = endLocal.getMonth() - startLocal.getMonth();
-      let d = endLocal.getDate() - startLocal.getDate();
-      let hh = endLocal.getHours() - startLocal.getHours();
-      let mm = endLocal.getMinutes() - startLocal.getMinutes();
-
-      if (mm < 0) { hh--; mm += 60; }
-      if (hh < 0) { d--; hh += 24; }
-      if (d < 0) {
-        mo--;
-        const daysInPrevMonth = new Date(endLocal.getFullYear(), endLocal.getMonth(), 0).getDate();
-        d += daysInPrevMonth;
+      if (Number.isFinite(date) && !invalidDate && !invalidTime) {
+        // Use the entered clock fields for calendar math and local timestamps for elapsed time.
+        wall = new Date(date + (Number.isFinite(time) ? time : 0));
+        local = toLocalDurationDate(wall);
+        invalidTime = local.getFullYear() !== wall.getUTCFullYear() ||
+          local.getMonth() !== wall.getUTCMonth() || local.getDate() !== wall.getUTCDate() ||
+          local.getHours() !== wall.getUTCHours() || local.getMinutes() !== wall.getUTCMinutes();
       }
-      if (mo < 0) { y--; mo += 12; }
-      return { y, mo, d, hh, mm };
+
+      dateInput.setAttribute("aria-invalid", String(invalidDate));
+      timeInput.setAttribute("aria-invalid", String(invalidTime));
+      if (invalidDate) return { error: "Enter a valid date with a year from 1 to 9999." };
+      if (invalidTime) return { error: timeInput.validity.valid
+        ? "That time does not exist in your time zone on the selected date. Choose a different time."
+        : "Enter a valid time or leave it blank for midnight." };
+      return { wall, local };
     }
 
-    function renderSpanText(startDT, endDT) {
-      const diffMs = endDT.local.getTime() - startDT.local.getTime();
-      const wdhm = toWDHM(diffMs);
-
-      const signPrefix = wdhm.sign < 0 ? "-" : "";
-      const absStart = wdhm.sign < 0 ? endDT.local : startDT.local;
-      const absEnd = wdhm.sign < 0 ? startDT.local : endDT.local;
-      const cal = diffYMDHM(absStart, absEnd);
-
-      return `${signPrefix}${wdhm.w}w+${wdhm.d}d ${wdhm.h}h ${wdhm.m}m ( ${signPrefix}${cal.y}y ${cal.mo}m ${cal.d}d ${cal.hh}h ${cal.mm}m )`;
+    function addDurationMonths(date, months) {
+      const result = new Date(date);
+      result.setUTCMonth(date.getUTCMonth() + months + 1, 0);
+      result.setUTCDate(Math.min(date.getUTCDate(), result.getUTCDate()));
+      return result;
     }
 
-    // Add/subtract from a date with unit support (minutes/hours/days/months/years)
-    function daysInMonth(y, monthIndex0) {
-      return new Date(y, monthIndex0 + 1, 0).getDate();
-    }
-    function addMonthsClamped(dateObj, deltaMonths) {
-      const y = dateObj.getFullYear();
-      const m0 = dateObj.getMonth();
-      const d = dateObj.getDate();
-      const hh = dateObj.getHours();
-      const mm = dateObj.getMinutes();
-      const ss = dateObj.getSeconds();
-      const ms = dateObj.getMilliseconds();
+    function getDurationResults(first, second) {
+      const [start, end] = first.wall <= second.wall ? [first, second] : [second, first];
+      const dayMs = 86400000;
+      const totalMinutes = Math.round(Math.abs(end.local - start.local) / 60000);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const elapsedDays = Math.floor(totalHours / 24);
+      const days = Math.floor((end.wall - start.wall) / dayMs);
+      const weeks = Math.floor(days / 7);
 
-      const target = m0 + deltaMonths;
-      const newY = y + Math.floor(target / 12);
-      const newM = ((target % 12) + 12) % 12;
+      const format = (count, unit) => `${count.toLocaleString("en")} ${unit}${count === 1 ? "" : "s"}`;
+      const formatUnits = (...units) => units
+        .filter(([count]) => count > 0)
+        .map(([count, unit]) => format(count, unit))
+        .join(" ") || "—";
 
-      const maxD = daysInMonth(newY, newM);
-      const newD = Math.min(d, maxD);
+      let months = (end.wall.getUTCFullYear() - start.wall.getUTCFullYear()) * 12 +
+        end.wall.getUTCMonth() - start.wall.getUTCMonth();
+      let monthBoundary = addDurationMonths(start.wall, months);
+      if (monthBoundary > end.wall) {
+        months--;
+        monthBoundary = addDurationMonths(start.wall, months);
+      }
+      const monthDays = Math.floor((end.wall - monthBoundary) / dayMs);
+      const years = Math.floor(months / 12);
+      let recommended = "Elapsed";
+      if (elapsedDays > 0) recommended = "Days";
+      if (weeks > 0) recommended = "Weeks";
+      if (months > 0) recommended = "Years";
 
-      return new Date(newY, newM, newD, hh, mm, ss, ms);
-    }
-    function addYearsClamped(dateObj, deltaYears) {
-      return addMonthsClamped(dateObj, deltaYears * 12);
-    }
-    function addOffset(dateObj, op, amount, unit) {
-      const sign = (op === "sub") ? -1 : 1;
-      const amt = sign * amount;
-
-      if (unit === "minutes") return new Date(dateObj.getTime() + amt * 60000);
-      if (unit === "hours") return new Date(dateObj.getTime() + amt * 3600000);
-      if (unit === "days") return new Date(dateObj.getTime() + amt * 86400000);
-      if (unit === "months") return addMonthsClamped(dateObj, amt);
-      if (unit === "years") return addYearsClamped(dateObj, amt);
-      return new Date(dateObj.getTime());
-    }
-
-    /* Timeline rows */
-    let rowId = 0;
-    let initialNowRowAdded = false;
-    function makeRow(labelValue = "", dtValue = "") {
-      rowId++;
-      const id = rowId;
-      const tr = document.createElement("tr");
-      tr.dataset.rowId = String(id);
-      tr.innerHTML = `
-        <td>
-          <div class="field">
-            <input type="text" style="max-width:100px;" id="lbl-${id}" placeholder="Event #" value="${escapeHtml(labelValue)}" />
-            <button class="clearBtn" type="button" data-clear="lbl-${id}" aria-label="Clear label">×</button>
-          </div>
-        </td>
-        <td>
-          <input type="datetime-local" style="max-width: fit-content;" id="dt-${id}" class="dtNoClear" value="${dtValue}" />
-        </td>
-        <td id="prev-${id}" class="muted">—</td>
-        <td id="anch-${id}" class="muted">—</td>
-        <td><button type="button" style="max-width: fit-content;" class="btn secondary mini" id="del-${id}">Remove</button></td>
-      `;
-      tr.querySelector(`#lbl-${id}`).addEventListener("input", update);
-      tr.querySelector(`#dt-${id}`).addEventListener("input", update);
-      tr.querySelector(`#del-${id}`).addEventListener("click", () => { tr.remove(); update(); });
-      return tr;
+      const values = {};
+      if (totalMinutes <= 100 * 60) {
+        values.Elapsed = `${format(totalHours, "hour")} ${format(totalMinutes % 60, "minute")}`;
+      }
+      if (elapsedDays > 0) {
+        values.Days = formatUnits([elapsedDays, "day"], [totalHours % 24, "hour"]);
+      }
+      if (weeks > 0) {
+        values.Weeks = formatUnits([weeks, "week"], [days % 7, "day"]);
+      }
+      if (months > 0) {
+        values.Years = formatUnits([years, "year"], [months % 12, "month"], [monthDays, "day"]);
+      }
+      if (months > 12 || (months === 12 && end.wall > monthBoundary)) {
+        values.Months = formatUnits([months, "month"], [monthDays, "day"]);
+      }
+      return { recommended, values, totalMinutes, weeks };
     }
 
-    function addInitialNowRowIfNeeded() {
-      if (initialNowRowAdded) return;
+    (function initDurationCalculator() {
+      const form = document.getElementById("durationForm");
+      const startDate = document.getElementById("durationStartDate");
+      const startTime = document.getElementById("durationStartTime");
+      const endDate = document.getElementById("durationEndDate");
+      const endTime = document.getElementById("durationEndTime");
+      const error = document.getElementById("durationError");
+      const formats = document.getElementById("durationFormats");
+      const autoLabel = document.getElementById("durationAutoLabel");
+      const autoValue = document.getElementById("durationAutoValue");
+      const outputs = ["Elapsed", "Days", "Weeks", "Months", "Years"].map(unit => ({
+        unit,
+        output: document.getElementById(`duration${unit}`)
+      }));
 
-      const anchor = getAnchorDT();
-      if (!anchor) return;
+      function updateDuration() {
+        const start = readDurationEndpoint(startDate, startTime);
+        const end = readDurationEndpoint(endDate, endTime);
+        const message = start.error || end.error || "";
+        if (error.textContent !== message) error.textContent = message;
 
-      const body = document.getElementById("timelineBody");
-      if (body.querySelector("tr")) return;
-
-      initialNowRowAdded = true;
-      body.appendChild(makeRow("Current date/time", toInputDT(new Date())));
-    }
-
-    function getEvents() {
-      const rows = Array.from(document.querySelectorAll("#timelineBody tr"));
-      const all = rows.map(tr => {
-        const id = tr.dataset.rowId;
-        const raw = document.getElementById(`dt-${id}`)?.value || "";
-        const dt = parseDT(raw);
-        return { id, raw, dt };
-      });
-      const datedSorted = all.filter(e => e.dt).sort((a, b) => a.dt.local.getTime() - b.dt.local.getTime());
-      return { all, datedSorted };
-    }
-
-    function update() {
-      const out = document.getElementById("timelineOut");
-      const anchor = getAnchorDT();
-      const { all, datedSorted } = getEvents();
-
-      // reset cells
-      for (const e of all) {
-        const p = document.getElementById(`prev-${e.id}`);
-        const a = document.getElementById(`anch-${e.id}`);
-        if (p) { p.textContent = "—"; p.className = "muted"; }
-        if (a) { a.textContent = "—"; a.className = "muted"; }
-        if (e.raw && !e.dt && a) {
-          a.textContent = "Invalid date/time";
-          a.className = "danger";
+        const results = !message && start.wall && end.wall ? getDurationResults(start, end) : null;
+        const values = results?.values ?? {};
+        const recommended = results?.recommended ?? "Elapsed";
+        for (const { unit, output } of outputs) {
+          const value = values[unit] ?? "—";
+          output.parentElement.toggleAttribute("hidden", unit === recommended || values[unit] === undefined);
+          if (output.textContent !== value) output.textContent = value;
+          if (unit === recommended) {
+            const label = output.previousElementSibling.textContent;
+            if (autoLabel.textContent !== label) autoLabel.textContent = label;
+            if (autoValue.textContent !== value) autoValue.textContent = value;
+          }
         }
+        formats.hidden = Object.keys(values).length < 2;
       }
 
-      if (!anchor) {
-        out.innerHTML = `<div class="danger">Enter an anchor date/time to compute intervals.</div>`;
-        return;
-      }
-      if (datedSorted.length === 0) {
-        out.innerHTML = `<div class="muted">Add events (date/time) to compute intervals.</div>`;
-        return;
-      }
+      form.addEventListener("submit", event => event.preventDefault());
+      form.addEventListener("input", updateDuration);
+      form.addEventListener("change", updateDuration);
 
-      let prev = null;
-      for (const e of datedSorted) {
-        const prevCell = document.getElementById(`prev-${e.id}`);
-        const anchCell = document.getElementById(`anch-${e.id}`);
-
-        const diffFromAnchor = e.dt.local.getTime() - anchor.local.getTime();
-        if (diffFromAnchor < 0) {
-          anchCell.textContent = "Before anchor";
-          anchCell.className = "danger";
-        } else {
-          anchCell.textContent = renderSpanText(anchor, e.dt);
-          anchCell.className = "";
-        }
-
-        if (!prev) {
-          prevCell.textContent = "—";
-          prevCell.className = "muted";
-        } else {
-          prevCell.textContent = renderSpanText(prev.dt, e.dt);
-          prevCell.className = "";
-        }
-        prev = e;
-      }
-
-      const validAfterAnchor = datedSorted.filter(e => (e.dt.local.getTime() - anchor.local.getTime()) >= 0);
-      if (validAfterAnchor.length === 0) {
-        out.innerHTML = `<div class="danger">All event date/times are before the anchor date/time.</div>`;
-        return;
-      }
-
-      const latest = validAfterAnchor[validAfterAnchor.length - 1].dt;
-      const totalMs = latest.local.getTime() - anchor.local.getTime();
-      const wdhm = toWDHM(totalMs);
-      const cal = diffYMDHM(anchor.local, latest.local);
-      const totalDays = Math.floor(totalMs / 60000 / 24 / 60);
-
-      out.innerHTML = `
-        <div><b>Total interval (anchor → latest event)</b></div>
-        <div class="kvs" style="margin-top:6px;">
-          <div class="kv"><span>Anchor</span><b>${formatDT(anchor)}</b></div>
-          <div class="kv"><span>Latest event</span><b>${formatDT(latest)}</b></div>
-          <br>
-          <div class="kv"><span>Weeks + days + time</span><b>${wdhm.w}w + ${wdhm.d}d ${wdhm.h}h ${wdhm.m}m</b></div>
-          <div class="kv"><span>Years / months / days / time</span><b>${cal.y}y ${cal.mo}m ${cal.d}d ${cal.hh}h ${cal.mm}m</b></div>
-          <div class="kv"><span>Total days</span><b>${totalDays}</b></div>
-        </div>
-      `;
-    }
-
-    // Clear buttons (only those that exist: anchor + labels)
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-clear]");
-      if (!btn) return;
-      const id = btn.getAttribute("data-clear");
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.value = "";
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-
-    function addRelativeRowFromAnchor() {
-      const body = document.getElementById("timelineBody");
-      const anchor = getAnchorDT();
-      const op = document.getElementById("relOp").value;
-      const unit = document.getElementById("relUnit").value;
-      const amtRaw = document.getElementById("relAmt").value;
-      const amt = Number(amtRaw);
-
-      if (!anchor) {
-        // Surface error in output panel (no modal)
-        document.getElementById("timelineOut").innerHTML = `<div class="danger">Enter an anchor date/time before adding a relative row.</div>`;
-        return;
-      }
-      if (!Number.isFinite(amt) || amt < 0) {
-        document.getElementById("timelineOut").innerHTML = `<div class="danger">Enter a valid non-negative amount.</div>`;
-        return;
-      }
-
-      const computed = addOffset(anchor.local, op, amt, unit);
-      const prettyUnit = unit.replace("minutes", "min").replace("hours", "h").replace("days", "d").replace("months", "mo").replace("years", "y");
-      const label = `Anchor ${op === "sub" ? "-" : "+"} ${amt} ${prettyUnit}`;
-      body.appendChild(makeRow(label, toInputDT(computed)));
-      update();
-    }
-
-    // Init
-    (function init() {
-      const body = document.getElementById("timelineBody");
-      const anchorDateInput = document.getElementById("anchorDate");
-      const anchorTimeInput = document.getElementById("anchorTime");
-
-      function setAnchorToNow() {
+      function fillCurrentDate(dateInput, timeInput, includeTime) {
         const now = new Date();
-        anchorDateInput.value = toInputDate(now);
-        anchorTimeInput.value = toInputTime(now);
-        addInitialNowRowIfNeeded();
-        update();
+        dateInput.value = toInputDate(now);
+        timeInput.value = includeTime ? toInputTime(now) : "";
+        updateDuration();
       }
 
-      function handleAnchorInput() {
-        if (!anchorTimeInput.value) anchorTimeInput.value = "00:00";
-        addInitialNowRowIfNeeded();
-        update();
+      for (const [side, dateInput, timeInput] of [
+        ["Start", startDate, startTime],
+        ["End", endDate, endTime]
+      ]) {
+        document.getElementById(`duration${side}Today`).addEventListener("click", () => {
+          fillCurrentDate(dateInput, timeInput, false);
+        });
+        document.getElementById(`duration${side}Now`).addEventListener("click", () => {
+          fillCurrentDate(dateInput, timeInput, true);
+        });
+      }
+      document.getElementById("durationClear").addEventListener("click", () => {
+        form.reset();
+        formats.open = true;
+        updateDuration();
+        startDate.focus();
+      });
+      updateDuration();
+    })();
+
+    function formatTimelineDate(date, includeTime) {
+      const day = toInputDate(date);
+      if (!includeTime) return day;
+
+      const time = toInputTime(date);
+      const firstOccurrence = toLocalDurationDate(new Date(`${day}T${time}:00Z`));
+      const offset = -date.getTimezoneOffset();
+      if (offset === -firstOccurrence.getTimezoneOffset()) return `${day} ${time}`;
+
+      // Distinguish the second occurrence of a repeated local time after clocks turn back.
+      const hours = pad2(Math.floor(Math.abs(offset) / 60));
+      const minutes = pad2(Math.abs(offset) % 60);
+      return `${day} ${time} (UTC${offset < 0 ? "−" : "+"}${hours}:${minutes})`;
+    }
+
+    function renderTimelineInterval(list, start, end) {
+      const { totalMinutes, weeks, values } = getDurationResults(start, end);
+      const formats = [];
+      if (totalMinutes < 100 * 60) formats.push(values.Elapsed);
+      if (totalMinutes >= 24 * 60) formats.push(values.Days);
+      if (weeks > 0) formats.push(values.Weeks);
+      if (values.Years) formats.push(values.Years);
+      list.replaceChildren(...formats.map(value => {
+        const line = document.createElement("li");
+        line.textContent = value;
+        return line;
+      }));
+    }
+
+    function drawTimelineConnections(canvas, nodes) {
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.ceil(bounds.width * scale);
+      canvas.height = Math.ceil(bounds.height * scale);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+
+      context.scale(scale, scale);
+      context.translate(-bounds.left, -bounds.top);
+      context.strokeStyle = getComputedStyle(canvas).getPropertyValue("--accent").trim();
+      context.lineWidth = 1.5;
+      context.lineCap = "round";
+      context.lineJoin = "round";
+
+      for (let i = 1; i < nodes.length; i++) {
+        const previous = nodes[i - 1];
+        const next = nodes[i];
+        const from = previous.getBoundingClientRect();
+        const to = next.getBoundingClientRect();
+        let arrowX;
+        let arrowY;
+        let direction;
+
+        context.beginPath();
+        if (previous.parentElement === next.parentElement) {
+          const forward = to.left > from.left;
+          context.moveTo(forward ? from.right + 3 : from.left - 3, (from.top + from.bottom) / 2);
+          arrowX = forward ? to.left - 4 : to.right + 4;
+          arrowY = (to.top + to.bottom) / 2;
+          direction = forward ? 0 : Math.PI;
+        } else {
+          const fromX = (from.left + from.right) / 2;
+          const rowBottom = previous.parentElement.getBoundingClientRect().bottom;
+          const nextRowTop = next.parentElement.getBoundingClientRect().top;
+          const turnY = (rowBottom + nextRowTop) / 2;
+          arrowX = (to.left + to.right) / 2;
+          arrowY = to.top - 4;
+          direction = Math.PI / 2;
+          context.moveTo(fromX, from.bottom + 3);
+          context.lineTo(fromX, turnY);
+          context.lineTo(arrowX, turnY);
+        }
+        context.lineTo(arrowX, arrowY);
+        context.stroke();
+
+        context.beginPath();
+        context.moveTo(arrowX - 6 * Math.cos(direction - Math.PI / 4),
+          arrowY - 6 * Math.sin(direction - Math.PI / 4));
+        context.lineTo(arrowX, arrowY);
+        context.lineTo(arrowX - 6 * Math.cos(direction + Math.PI / 4),
+          arrowY - 6 * Math.sin(direction + Math.PI / 4));
+        context.stroke();
+      }
+    }
+
+    (function initAdvancedTimeline() {
+      const events = document.getElementById("timelineEvents");
+      const addDate = document.getElementById("timelineAdd");
+      const template = document.getElementById("timelineEventTemplate");
+      const timelineError = document.getElementById("timelineError");
+      const empty = document.getElementById("timelineEmpty");
+      const order = document.getElementById("timelineOrder");
+      const orderRows = document.getElementById("timelineOrderRows");
+      const connections = document.getElementById("timelineOrderConnections");
+      const intervals = document.getElementById("timelineResults");
+      const total = document.getElementById("timelineTotal");
+      const totalRange = document.getElementById("timelineTotalRange");
+      const totalValue = document.getElementById("timelineTotalValue");
+      const transferredDates = new WeakMap();
+      let eventNumber = 0;
+      let orderNodes = [];
+
+      function layoutTimelineOrder() {
+        const width = orderRows.clientWidth;
+        if (!width || !orderNodes.length) return;
+
+        const styles = getComputedStyle(orderRows);
+        const minCardWidth = parseFloat(styles.getPropertyValue("--timeline-card-min"));
+        const gap = parseFloat(styles.columnGap);
+        const columns = Math.max(1, Math.floor((width + gap) / (minCardWidth + gap)));
+        orderRows.style.setProperty("--timeline-columns", columns);
+
+        const rows = document.createDocumentFragment();
+        for (let i = 0; i < orderNodes.length; i += columns) {
+          const row = document.createElement("ol");
+          row.className = "timeline-order-row";
+          row.start = i + 1;
+          row.append(...orderNodes.slice(i, i + columns));
+          rows.append(row);
+        }
+        orderRows.replaceChildren(rows);
+        drawTimelineConnections(connections, orderNodes);
       }
 
-      function clearAllFields() {
-        anchorDateInput.value = "";
-        anchorTimeInput.value = "00:00";
-        document.getElementById("relOp").value = "add";
-        document.getElementById("relAmt").value = "1";
-        document.getElementById("relUnit").value = "minutes";
-        body.innerHTML = "";
-        initialNowRowAdded = false;
-        update();
+      // Observe an element that spans the same width without changing height when cards wrap.
+      const orderResizeObserver = new ResizeObserver(layoutTimelineOrder);
+      orderResizeObserver.observe(document.getElementById("timelineOrderTitle"));
+
+      function updateTimeline() {
+        const complete = [];
+        let message = "";
+        for (const row of events.children) {
+          const name = row.querySelector("legend").textContent;
+          const date = row.querySelector('[data-field="date"]');
+          const time = row.querySelector('[data-field="time"]');
+          const event = readDurationEndpoint(date, time);
+          if (event.error && !message) {
+            message = `${name}. ${event.error}`;
+          }
+          if (event.local && !event.error) {
+            const local = transferredDates.get(row) ?? event.local;
+            const dateTime = formatTimelineDate(local, Boolean(time.value));
+            complete.push({ ...event, local, name, dateTime });
+          }
+        }
+        timelineError.hidden = !message;
+        timelineError.textContent = message;
+
+        const hasIntervals = complete.length >= 2;
+        const hasTotal = complete.length >= 3;
+        empty.hidden = hasIntervals;
+        order.hidden = !hasIntervals;
+        intervals.hidden = !hasIntervals;
+        total.hidden = !hasTotal;
+
+        const items = document.createDocumentFragment();
+        orderNodes = [];
+        if (hasIntervals) {
+          complete.sort((a, b) => a.local - b.local);
+          for (const event of complete) {
+            const node = document.createElement("li");
+            const name = document.createElement("strong");
+            name.textContent = event.name;
+            node.append(name);
+            const time = document.createElement("span");
+            time.className = "hint";
+            time.textContent = event.dateTime;
+            node.append(time);
+            orderNodes.push(node);
+          }
+          for (let i = 1; i < complete.length; i++) {
+            const start = complete[i - 1];
+            const end = complete[i];
+            const item = document.createElement("li");
+            item.className = "result-card timeline-card";
+            const heading = document.createElement("h3");
+            heading.className = "card-heading";
+            heading.textContent = `${start.name} to ${end.name}`;
+            const range = document.createElement("p");
+            range.className = "hint";
+            range.textContent = `${start.dateTime} → ${end.dateTime}`;
+            const duration = document.createElement("ul");
+            duration.className = "timeline-duration";
+            renderTimelineInterval(duration, start, end);
+            item.append(heading, range, duration);
+            items.append(item);
+          }
+        }
+        if (hasTotal) {
+          const first = complete[0];
+          const last = complete[complete.length - 1];
+          totalRange.textContent = `${first.dateTime} → ${last.dateTime}`;
+          renderTimelineInterval(totalValue, first, last);
+        }
+        if (hasIntervals) layoutTimelineOrder();
+        else orderRows.replaceChildren();
+        intervals.replaceChildren(items);
       }
 
-      anchorDateInput.addEventListener("input", handleAnchorInput);
-      anchorTimeInput.addEventListener("input", handleAnchorInput);
-      document.getElementById("anchorNowBtn").addEventListener("click", setAnchorToNow);
-      document.getElementById("addRowBtn").addEventListener("click", () => { body.appendChild(makeRow("", "")); update(); });
-      document.getElementById("addRelativeBtn").addEventListener("click", addRelativeRowFromAnchor);
-      document.getElementById("clearRowsBtn").addEventListener("click", clearAllFields);
+      function addEvent(focusDate = false) {
+        const row = template.content.firstElementChild.cloneNode(true);
+        const name = `Event #${++eventNumber}`;
+        row.querySelector("legend").textContent = name;
+        for (const input of row.querySelectorAll("input")) {
+          input.id = `timelineEvent${eventNumber}-${input.dataset.field}`;
+          input.previousElementSibling.htmlFor = input.id;
+        }
+        const date = row.querySelector('[data-field="date"]');
+        const remove = row.querySelector("button");
+        remove.setAttribute("aria-label", `Remove ${name}`);
+        remove.addEventListener("click", () => {
+          const nextDate = (row.nextElementSibling ?? row.previousElementSibling)
+            ?.querySelector('[data-field="date"]');
+          row.remove();
+          (nextDate ?? addDate).focus();
+          updateTimeline();
+        });
+        events.append(row);
+        if (focusDate) date.focus();
+        return row;
+      }
 
-      update();
+      function resetTimeline(focusDate = false) {
+        events.replaceChildren();
+        eventNumber = 0;
+        addEvent(focusDate);
+        addEvent();
+        updateTimeline();
+      }
+
+      const offsetForm = document.getElementById("timelineOffsetForm");
+      const offsetDate = document.getElementById("offsetDate");
+      const offsetTime = document.getElementById("offsetTime");
+      const offsetFields = ["Weeks", "Days", "Hours", "Minutes"].map(unit =>
+        document.getElementById(`offset${unit}`)
+      );
+      const offsetDirection = document.getElementById("offsetDirection");
+      const offsetError = document.getElementById("offsetError");
+      const offsetOutput = document.getElementById("offsetResult");
+      const addResult = document.getElementById("offsetAddToTimeline");
+      let offsetDateTime = null;
+
+      function offsetIncludesTime(result) {
+        return Boolean(offsetTime.value) || toInputTime(result) !== "00:00";
+      }
+
+      function updateOffset() {
+        const base = readDurationEndpoint(offsetDate, offsetTime);
+        const amounts = offsetFields.map(input => {
+          const amount = input.value === "" ? 0 : input.valueAsNumber;
+          const valid = input.validity.valid && Number.isSafeInteger(amount);
+          input.setAttribute("aria-invalid", String(Boolean(base.local && !valid)));
+          return valid ? amount : null;
+        });
+        let message = base.error || "";
+        offsetDateTime = null;
+
+        if (!message && base.local) {
+          if (!amounts.includes(null)) {
+            const [weeks, days, hours, minutes] = amounts;
+            const direction = Number(offsetDirection.value);
+            const calendarDays = direction * (weeks * 7 + days);
+            const elapsedMinutes = direction * (hours * 60 + minutes);
+            const calendarDate = calendarDays ? addCalendarDays(base.local, calendarDays) : base.local;
+            const result = new Date(calendarDate.getTime() + elapsedMinutes * 60000);
+            const year = result.getFullYear();
+            if (year >= 1 && year <= 9999) offsetDateTime = result;
+            else message = "The result must be between years 1 and 9999.";
+          } else {
+            message = "Use whole numbers of zero or more, or leave the fields blank.";
+          }
+        }
+
+        offsetError.hidden = !message;
+        offsetError.textContent = message;
+        offsetOutput.value = offsetDateTime
+          ? formatTimelineDate(offsetDateTime, offsetIncludesTime(offsetDateTime))
+          : "—";
+        addResult.disabled = !offsetDateTime;
+      }
+
+      function updateTimelineFromInput(event) {
+        transferredDates.delete(event.target.closest(".timeline-event"));
+        updateTimeline();
+      }
+
+      events.addEventListener("input", updateTimelineFromInput);
+      events.addEventListener("change", updateTimelineFromInput);
+      addDate.addEventListener("click", () => addEvent(true));
+      document.getElementById("timelineReset").addEventListener("click", () => resetTimeline(true));
+      offsetForm.addEventListener("submit", event => event.preventDefault());
+      offsetForm.addEventListener("input", updateOffset);
+      offsetForm.addEventListener("change", updateOffset);
+      addResult.addEventListener("click", () => {
+        if (!offsetDateTime) return;
+        const row = Array.from(events.children).find(event =>
+          Array.from(event.querySelectorAll("input")).every(input => !input.value)
+        ) ?? addEvent();
+        const date = row.querySelector('[data-field="date"]');
+        date.value = toInputDate(offsetDateTime);
+        row.querySelector('[data-field="time"]').value = offsetIncludesTime(offsetDateTime)
+          ? toInputTime(offsetDateTime)
+          : "";
+        transferredDates.set(row, offsetDateTime);
+        updateTimeline();
+        date.focus();
+      });
+      resetTimeline();
+      updateOffset();
+    })();
+
+    (function initCalculatorTabs() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll(".calculator-panel"));
+
+      function activateTab(tab) {
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(panel => {
+          panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", event => {
+          let nextIndex = index;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          else return;
+
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          activateTab(tabs[nextIndex]);
+        });
+      });
+    })();
+
+    function parsePregnancyDate(input) {
+      if (!input.value) return null;
+      const match = input.value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) return null;
+
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const date = new Date(2000, 0, 1, 12);
+      date.setFullYear(year, month - 1, day);
+      if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+      return date;
+    }
+
+    function addCalendarDays(date, days) {
+      const result = new Date(date.getTime());
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function formatPregnancyDate(date) {
+      if (!date) return "—";
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getGestationalAge(dueDate, targetDate) {
+      if (!dueDate || !targetDate) return "—";
+      const dueDay = Date.UTC(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate()) / 86400000;
+      const targetDay = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()) / 86400000;
+      const gestationalDays = 280 + targetDay - dueDay;
+      if (gestationalDays < 0 || gestationalDays > 320) return "—";
+      return `${Math.floor(gestationalDays / 7)}w ${gestationalDays % 7}d`;
+    }
+
+    function updatePregnancyResult(prefix, dueDate, today, selectedDate) {
+      document.getElementById(`${prefix}DueOutput`).textContent = formatPregnancyDate(dueDate);
+      document.getElementById(`${prefix}TodayOutput`).textContent = getGestationalAge(dueDate, today);
+      const customOutput = document.getElementById(`${prefix}CustomOutput`);
+      customOutput.textContent = getGestationalAge(dueDate, selectedDate);
+      customOutput.parentElement.hidden = !selectedDate;
+    }
+
+    function updatePregnancyOutputs() {
+      const lmpDate = parsePregnancyDate(document.getElementById("lmpDate"));
+      const cycleInput = document.getElementById("cycleLength");
+      const cycleLength = Number(cycleInput.value);
+      const validCycleLength = cycleInput.value !== "" && Number.isInteger(cycleLength) &&
+        cycleLength >= 20 && cycleLength <= 45;
+      const cycleError = document.getElementById("cycleError");
+      cycleError.hidden = !lmpDate || validCycleLength;
+      cycleInput.setAttribute("aria-invalid", String(Boolean(lmpDate && !validCycleLength)));
+      const lmpDueDate = lmpDate && validCycleLength
+        ? addCalendarDays(lmpDate, 280 + cycleLength - 28)
+        : null;
+
+      const ultrasoundDate = parsePregnancyDate(document.getElementById("usDate"));
+      const weeksInput = document.getElementById("usWeeks");
+      const daysInput = document.getElementById("usDays");
+      const weeks = Number(weeksInput.value);
+      const days = daysInput.value === "" ? 0 : Number(daysInput.value);
+      const validUltrasoundAge = weeksInput.value !== "" && Number.isInteger(weeks) &&
+        weeks >= 0 && weeks <= 40 && Number.isInteger(days) && days >= 0 && days <= 6;
+      const ultrasoundStarted = Boolean(ultrasoundDate || weeksInput.value || daysInput.value);
+      const ultrasoundComplete = Boolean(ultrasoundDate && validUltrasoundAge);
+      const ultrasoundError = document.getElementById("ultrasoundError");
+      ultrasoundError.hidden = !ultrasoundStarted || ultrasoundComplete;
+      ["usDate", "usWeeks", "usDays"].forEach(id => {
+        document.getElementById(id).setAttribute("aria-invalid", String(ultrasoundStarted && !ultrasoundComplete));
+      });
+      const ultrasoundDueDate = ultrasoundComplete
+        ? addCalendarDays(ultrasoundDate, 280 - (weeks * 7 + days))
+        : null;
+
+      const enteredDueDate = parsePregnancyDate(document.getElementById("eddDate"));
+      const selectedDate = parsePregnancyDate(document.getElementById("customDate"));
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+
+      updatePregnancyResult("lmp", lmpDueDate, today, selectedDate);
+      updatePregnancyResult("us", ultrasoundDueDate, today, selectedDate);
+      updatePregnancyResult("edd", enteredDueDate, today, selectedDate);
+    }
+
+    (function initPregnancyCalculator() {
+      const pregnancyForm = document.getElementById("pregnancyForm");
+      const dateCheck = document.getElementById("pregnancyDateCheck");
+      const toggleDateCheck = document.getElementById("pregnancyDateCheckToggle");
+      pregnancyForm.addEventListener("submit", event => event.preventDefault());
+      toggleDateCheck.addEventListener("click", () => {
+        const show = dateCheck.hidden;
+        dateCheck.hidden = !show;
+        toggleDateCheck.setAttribute("aria-expanded", String(show));
+        toggleDateCheck.textContent = show ? "Hide GA date check" : "Show GA date check";
+      });
+      const pregnancyInputs = document.querySelectorAll("#pregnancyPanel input");
+      pregnancyInputs.forEach(input => {
+        input.addEventListener("input", updatePregnancyOutputs);
+        input.addEventListener("change", updatePregnancyOutputs);
+      });
+      document.getElementById("pregnancyReset").addEventListener("click", () => {
+        pregnancyForm.reset();
+        updatePregnancyOutputs();
+      });
+      updatePregnancyOutputs();
     })();
   </script>
 </body>

@@ -562,6 +562,21 @@
     "description": "Posologies pediatriques frequentes a l'urgence selon le poids."
   },
   {
+    "title": "Pediatric Quick Reference",
+    "href": "pediatric_quick_reference.html",
+    "section": "Calculateurs",
+    "category": "",
+    "sectionOrder": 20,
+    "tags": [
+      "Pédiatrie",
+      "Rx",
+      "Poids",
+      "Solutés"
+    ],
+    "targetBlank": true,
+    "description": "Antalgiques, antibiothérapie de l’otite moyenne aiguë, solutés d’entretien et poids pour l’âge."
+  },
+  {
     "title": "Pregnancy Calculator",
     "href": "PDDC.html",
     "section": "Calculateurs",

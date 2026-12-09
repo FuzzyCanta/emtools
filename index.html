@@ -10,18 +10,16 @@
   <link rel="manifest" href="favicon_io/site.webmanifest">
   <link rel="icon" href="favicon.ico">
   <title>EMTools</title>
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
     body {
-      margin: 0;
-      background: #f5f5f5;
-      color: #222;
       font-family: Arial, sans-serif;
     }
 
     header {
       padding: 16px 24px;
-      background: #004080;
-      color: #fff;
+      background: var(--accent);
+      color: var(--paper);
       text-align: center;
     }
 
@@ -54,22 +52,21 @@
     .pageLinks .filterButton:visited {
       display: inline-block;
       padding: 6px 10px;
-      border: 1px solid #aeb9c8;
+      border: 1px solid var(--button-line);
       border-radius: 16px;
-      background: #fff;
-      color: #004080;
+      background: var(--paper);
+      color: var(--accent);
       font-size: 0.88rem;
       text-decoration: none;
     }
 
     .pageLinks .filterButton:hover {
-      background: #f1f5fa;
+      background: var(--hover-surface);
       text-decoration: none;
     }
 
     a,
     a:visited {
-      color: #0066cc;
       text-decoration: none;
     }
 
@@ -79,8 +76,8 @@
 
     .tableWrap {
       overflow-x: auto;
-      border: 1px solid #c8d0dc;
-      background: #fff;
+      border: 1px solid var(--line);
+      background: var(--paper);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
@@ -89,7 +86,7 @@
       align-items: center;
       gap: 12px;
       padding: 12px;
-      border-bottom: 1px solid #aeb9c8;
+      border-bottom: 1px solid var(--button-line);
     }
 
     .toolbar input {
@@ -97,29 +94,29 @@
       width: 100%;
       min-width: 180px;
       padding: 10px 12px;
-      border: 1px solid #c2cad5;
+      border: 1px solid var(--field-line);
       font: inherit;
     }
 
     .toolbar button {
       padding: 9px 12px;
-      border: 1px solid #aeb9c8;
-      background: #fff;
-      color: #004080;
+      border: 1px solid var(--button-line);
+      background: var(--paper);
+      color: var(--accent);
       cursor: pointer;
       font: inherit;
       white-space: nowrap;
     }
 
     .toolbar button:hover {
-      background: #f1f5fa;
+      background: var(--hover-surface);
     }
 
     .filters {
       display: grid;
       gap: 12px;
       padding: 12px;
-      border-bottom: 1px solid #aeb9c8;
+      border-bottom: 1px solid var(--button-line);
     }
 
     .filterGroup {
@@ -135,7 +132,7 @@
 
     .filterLabel {
       padding-top: 6px;
-      color: #444;
+      color: var(--muted);
       font-size: 0.9rem;
       font-weight: 700;
     }
@@ -148,27 +145,27 @@
 
     .filterButton {
       padding: 6px 10px;
-      border: 1px solid #aeb9c8;
+      border: 1px solid var(--button-line);
       border-radius: 16px;
-      background: #fff;
-      color: #004080;
+      background: var(--paper);
+      color: var(--accent);
       cursor: pointer;
       font: inherit;
       font-size: 0.88rem;
     }
 
     .filterButton:hover {
-      background: #f1f5fa;
+      background: var(--hover-surface);
     }
 
     .filterButton[aria-pressed="true"] {
-      border-color: #004080;
-      background: #004080;
-      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--paper);
     }
 
     .count {
-      color: #555;
+      color: var(--subtle-ink);
       font-size: 0.85rem;
       white-space: nowrap;
     }
@@ -182,15 +179,15 @@
     th,
     td {
       padding: 10px 12px;
-      border: 1px solid #c8d0dc;
+      border: 1px solid var(--line);
       vertical-align: top;
     }
 
     th {
       position: sticky;
       top: 0;
-      background: #eaf0f7;
-      color: #173a60;
+      background: var(--heading-surface);
+      color: var(--heading-ink);
       font-size: 0.9rem;
     }
 
@@ -203,25 +200,25 @@
     .sectionRow th {
       padding-top: 12px;
       padding-bottom: 12px;
-      border-top: 2px solid #004080;
-      background: #dce8f5;
-      color: #004080;
+      border-top: 2px solid var(--accent);
+      background: var(--summary-surface);
+      color: var(--accent);
       font-size: 1rem;
     }
 
     .categoryRow th {
       padding-left: 28px;
-      background: #f0f3f7;
-      color: #34495e;
+      background: var(--category-surface);
+      color: var(--category-ink);
       font-weight: 600;
     }
 
     tbody tr:nth-child(even) {
-      background: #f8fafc;
+      background: var(--input-surface);
     }
 
     tbody tr:hover {
-      background: #eef5fc;
+      background: var(--result-surface);
     }
 
     .itemTitle {
@@ -229,19 +226,19 @@
     }
 
     .tags {
-      color: #444;
+      color: var(--muted);
       font-size: 0.88rem;
     }
 
     .empty {
       padding: 24px;
-      color: #555;
+      color: var(--subtle-ink);
       text-align: center;
     }
 
     footer {
       padding: 0 0 16px;
-      color: #777;
+      color: var(--quiet-ink);
       font-size: 0.8rem;
       text-align: center;
     }

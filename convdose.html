@@ -2,304 +2,466 @@
 <html lang="fr">
 
 <head>
-  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004080">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
   <link rel="manifest" href="favicon_io/site.webmanifest">
-  <link rel="icon" href="favicon.ico" />
-
+  <link rel="icon" href="favicon.ico">
   <title>Convertisseur Levophed Avancé</title>
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f0f2f5;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      background: white;
-      padding: 30px 40px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      max-width: fit-content;
-      width: 100%;
-      Justify-items: center;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 25px;
-      color: #2c3e50;
-    }
-
-    .control-group {
-      margin-bottom: 25px;
-      justify-items: center;
-    }
-
-    label {
-      font-weight: 600;
-      display: block;
-      margin-bottom: 8px;
-      color: #34495e;
-    }
-
-    .input-row {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    input[type="number"] {
-      width: 90px;
-      padding: 6px 10px;
-      font-size: 1rem;
-      border: 2px solid #ddd;
-      border-radius: 6px;
-      text-align: center;
-    }
-
-    .conc-btn,
-    .unit-btn {
-      padding: 6px 6px;
-      border-radius: 6px;
-      border: 1px solid #357ABD;
-      background: #eef5ff;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .conc-btn.selected,
-    .unit-btn.selected {
-      background: #357ABD;
-      color: white;
-    }
-
-    .toggle-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #mgmlDisplay {
-      font-size: 0.95rem;
-      color: #2c3e50;
-      margin-top: 8px;
-      font-style: italic;
-    }
-
-    .result {
-      background: #f9fafd;
-      border: 1px solid #cdd9ed;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
-      width: 97%;
-    }
-
-    .result p {
-      font-size: 1.1rem;
-      margin: 8px 0;
+    .converter {
       display: grid;
-      grid: 1fr / 1fr 1fr 1fr 1fr;
-      justify-content: space-between;
-      border-bottom: 1px solid #e1e7f0;
-      padding-bottom: 6px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+      max-width: 920px;
+      margin-inline: auto;
     }
 
-    .result p:last-child {
-      border-bottom: none;
+    .converter-inputs {
+      display: grid;
+      gap: 12px;
     }
+
+    .converter [hidden] {
+      display: none;
+    }
+
+    .converter .input-card {
+      padding: 12px 14px 14px;
+    }
+
+    .parameter-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 7rem));
+      align-items: end;
+      gap: 10px;
+    }
+
+    .converter label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .source-value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .selected-unit {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .source-units {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .unit-group-title {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .unit-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .concentration-presets {
+      margin-bottom: 10px;
+    }
+
+    .unit-buttons button {
+      padding-inline: 6px;
+      font-size: .8rem;
+      overflow-wrap: anywhere;
+    }
+
+    .unit-buttons button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    .unit-buttons button[aria-pressed="true"]:hover {
+      background: var(--focus);
+    }
+
+    .converter input[type="number"] {
+      width: min(100%, 7rem);
+      min-width: 0;
+      min-height: 40px;
+      padding: 5px 8px;
+      border: 1px solid var(--field-line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .converter input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-halo);
+    }
+
+    .converter input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .concentration-value,
+    .conversion-error {
+      margin-top: 8px;
+    }
+
+    .conversion-error {
+      color: var(--error);
+      font-size: .84rem;
+    }
+
+    .conversion-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+
+    .conversion-table th,
+    .conversion-table td {
+      padding: 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .rate-group-title {
+      background: var(--heading-surface);
+      color: var(--heading-ink);
+      font-size: .9rem;
+    }
+
+    .conversion-unit {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .conversion-value {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 850px) {
+      .converter {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: calc(100% - 24px);
+      }
+    }
+
   </style>
 </head>
 
-<body>
-  <div class="container">
-    <h1>Convertisseur rapide</h1>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← Accueil EMTools</a>
+      <h1 id="converter-title">Convertisseur rapide</h1>
+    </div>
+  </header>
 
-    <!-- WEIGHT -->
-    <div class="control-group">
-      <label>Poids du patient (kg):</label>
-      <div class="input-row">
-        <input type="range" id="weight" min="0" max="250" value="70">
-        <input type="number" id="weightNum" min="0" max="250" value="70">
+  <main class="wrap" aria-labelledby="converter-title">
+    <div class="converter">
+      <div class="converter-inputs">
+        <fieldset class="input-card">
+          <legend>Concentration et poids (facultatifs)</legend>
+          <div class="unit-buttons concentration-presets" id="concentrationPresets" role="group"
+            aria-label="Concentration">
+            <button type="button" data-dose="4" data-volume="250" aria-pressed="false">4 mg / 250 mL</button>
+            <button type="button" data-dose="8" data-volume="250" aria-pressed="false">8 mg / 250 mL</button>
+            <button type="button" data-dose="" data-volume="" aria-pressed="true">Personnalisée</button>
+          </div>
+          <div class="parameter-fields">
+            <div>
+              <label for="concDose">Quantité (mg)</label>
+              <input type="number" id="concDose" min="0" step="any" inputmode="decimal" aria-describedby="parameterError">
+            </div>
+            <div>
+              <label for="concVol">Volume (mL)</label>
+              <input type="number" id="concVol" min="0" step="any" inputmode="decimal" aria-describedby="parameterError">
+            </div>
+            <div>
+              <label for="weightNum">Poids (kg)</label>
+              <input type="number" id="weightNum" min="0" step="any" inputmode="decimal" aria-describedby="parameterError">
+            </div>
+          </div>
+          <p class="hint concentration-value" id="concentrationValue" hidden>
+            Concentration calculée <strong id="mgmlDisplay"></strong>
+          </p>
+          <p class="conversion-error" id="parameterError" hidden>Entrez des valeurs supérieures à zéro.</p>
+        </fieldset>
+
+        <fieldset class="input-card">
+          <legend>Dose ou débit à convertir</legend>
+          <label for="inputValNum">Valeur</label>
+          <div class="source-value">
+            <input type="number" id="inputValNum" min="0" step="any" value="1" inputmode="decimal"
+              aria-describedby="selectedUnit rateError">
+            <span class="selected-unit" id="selectedUnit"></span>
+          </div>
+          <p class="conversion-error" id="rateError" hidden>Entrez une valeur positive ou nulle.</p>
+          <div class="source-units" id="sourceUnits" role="group" aria-label="Unité de départ"></div>
+        </fieldset>
       </div>
+
+      <section class="result-card conversion-results" aria-labelledby="conversion-results-title">
+        <h2 class="card-heading" id="conversion-results-title">Résultats</h2>
+        <table class="conversion-table" id="rateResults" aria-labelledby="conversion-results-title" hidden></table>
+        <p class="hint concentration-value" id="conversionStatus" role="status"></p>
+      </section>
     </div>
-
-    <!-- CONCENTRATION -->
-    <div class="control-group">
-      <label>Concentration: (<span id="mgmlDisplay"></span>)</label>
-
-      <div id="input-row">
-        <input type="number" id="concDose" min="0" max="999" value="4"> mg
-        <input type="number" id="concVol" min="0" max="999" value="250"> mL
-      </div>
-    </div>
-
-    <!-- UNIT BUTTONS -->
-    <div class="control-group">
-      <label>Unité de départ :</label>
-
-      <div id="unitButtons"
-        style="display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));">
-        <button class="unit-btn" data-unit="mg_per_min">mg/min</button>
-        <button class="unit-btn" data-unit="mcg_per_min">mcg/min</button>
-        <button class="unit-btn" data-unit="mg_per_h">mg/h</button>
-        <button class="unit-btn" data-unit="mcg_per_h">mcg/h</button>
-        <button class="unit-btn" data-unit="mcg_per_kg_min">mcg/kg/min</button>
-        <button class="unit-btn" data-unit="ml_per_hr">mL/h</button>
-      </div>
-    </div>
-
-    <!-- VALUE INPUT -->
-    <div class="control-group">
-      <label>Valeur :</label>
-
-      <div class="input-row">
-        <input type="range" id="inputVal" min="0" max="200" step="1" value="1">
-        <input type="number" id="inputValNum" min="0" max="200" step="0.1" value="1">
-      </div>
-    </div>
-
-    <!-- RESULTS -->
-    <div class="result">
-      <p><label>mg/min :</label><span id="res_mg_min">-</span>
-      <span>mcg/min :</span> <span id="res_mcg_min">-</span></p>
-      <p><span>mg/h :</span> <span id="res_mg_hr">-</span>
-      <span>mcg/h :</span> <span id="res_mcg_hr">-</span></p>
-      <p><span>mcg/kg/min :</span> <span id="res_mcg_kg_min">-</span>
-      <span>mL/h :</span> <span id="res_ml_hr">-</span></p>
-    </div>
-  </div>
+  </main>
 
   <script>
-    /* ELEMENT REFERENCES */
-    const weightSlider = document.getElementById('weight');
-    const weightNum = document.getElementById('weightNum');
-    const concDose = document.getElementById('concDose');
-    const concVol = document.getElementById('concVol');
-    const mgmlDisplay = document.getElementById('mgmlDisplay');
+    const ratePeriods = [
+      { id: "min", suffix: "min", perHour: 60 },
+      { id: "hr", suffix: "h", perHour: 1 }
+    ];
+    const minimumDisplayedRate = 0.01;
+    const maximumDisplayedValue = 10000;
+    // Numerator factors convert to mL or mg in the same weight category as the source unit.
+    const rateUnits = [
+      { id: "ml", label: "mL", dimension: "volume", factor: 1 },
+      { id: "mcg", label: "mcg", dimension: "mass", factor: 1 / 1000, maximum: 1000 },
+      { id: "mg", label: "mg", dimension: "mass", factor: 1 }
+    ];
+    const rateGroups = [
+      { title: "Débits totaux", perKg: false },
+      { title: "Débits par kg", perKg: true }
+    ];
 
-    const unitButtons = document.querySelectorAll('.unit-btn');
-    let currentUnit = "mcg_per_min";
+    const weightInput = document.getElementById("weightNum");
+    const doseInput = document.getElementById("concDose");
+    const volumeInput = document.getElementById("concVol");
+    const rateInput = document.getElementById("inputValNum");
+    const unitPicker = document.getElementById("sourceUnits");
+    const selectedUnit = document.getElementById("selectedUnit");
+    const concentrationValue = document.getElementById("concentrationValue");
+    const concentrationOutput = document.getElementById("mgmlDisplay");
+    const parameterError = document.getElementById("parameterError");
+    const rateError = document.getElementById("rateError");
+    const concentrationPresets = document.querySelectorAll("#concentrationPresets button");
+    const customConcentration = document.querySelector('#concentrationPresets button[data-dose=""]');
+    const resultTable = document.getElementById("rateResults");
+    const status = document.getElementById("conversionStatus");
+    const units = new Map();
+    let selectedRate = null;
+    const resultColumns = rateUnits.map(() => []);
+    const decimal = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 2 });
+    const scientific = new Intl.NumberFormat("fr-CA", { notation: "scientific", maximumFractionDigits: 2 });
+    const minimumRateLabel = decimal.format(minimumDisplayedRate);
 
-    const inputValSlider = document.getElementById('inputVal');
-    const inputValNum = document.getElementById('inputValNum');
+    const groups = rateGroups.map(group => {
+      const pickerGroup = document.createElement("div");
+      const pickerTitle = document.createElement("p");
+      pickerTitle.className = "unit-group-title";
+      pickerTitle.id = group.perKg ? "perKgUnitsTitle" : "totalUnitsTitle";
+      pickerTitle.textContent = group.title;
+      const buttons = document.createElement("div");
+      buttons.className = "unit-buttons";
+      buttons.setAttribute("role", "group");
+      buttons.setAttribute("aria-labelledby", pickerTitle.id);
+      pickerGroup.append(pickerTitle, buttons);
+      unitPicker.append(pickerGroup);
 
-    const resMgMin = document.getElementById('res_mg_min');
-    const resMcgMin = document.getElementById('res_mcg_min');
-    const resMgHr = document.getElementById('res_mg_hr');
-    const resMcgHr = document.getElementById('res_mcg_hr');
-    const resMcgKgMin = document.getElementById('res_mcg_kg_min');
-    const resMlHr = document.getElementById('res_ml_hr');
+      const section = document.createElement("tbody");
+      section.className = "rate-group";
+      const headingRow = section.insertRow();
+      const groupTitle = document.createElement("th");
+      groupTitle.className = "rate-group-title";
+      groupTitle.scope = "rowgroup";
+      groupTitle.colSpan = rateUnits.length;
+      groupTitle.textContent = group.title;
+      headingRow.append(groupTitle);
 
-    /* SYNC RANGE + NUMBER */
-    function sync(rangeEl, numEl) {
-      rangeEl.addEventListener('input', () => {
-        numEl.value = rangeEl.value;
-        updateConversions();
+      const periodRows = ratePeriods.map(period => {
+        const row = section.insertRow();
+
+        const rates = rateUnits.map((unitDefinition, columnIndex) => {
+          const { dimension, factor } = unitDefinition;
+          const id = `${unitDefinition.id}${group.perKg ? "_kg" : ""}_${period.id}`;
+          const label = `${unitDefinition.label}${group.perKg ? "/kg" : ""}/${period.suffix}`;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.unit = id;
+          button.setAttribute("aria-pressed", "false");
+          button.textContent = label;
+          button.addEventListener("click", () => selectRate(id));
+          buttons.append(button);
+          const cell = row.insertCell();
+          resultColumns[columnIndex].push(cell);
+          const quantity = document.createElement("span");
+          const unit = document.createElement("span");
+          unit.className = "conversion-unit";
+          unit.textContent = label;
+          const output = document.createElement("span");
+          output.className = "conversion-value";
+          output.id = `res_${id}`;
+          quantity.append(output, " ", unit);
+          cell.append(quantity);
+          const rate = {
+            dimension,
+            perKg: group.perKg,
+            factor: factor * period.perHour,
+            maximum: unitDefinition.maximum ?? maximumDisplayedValue,
+            button,
+            quantity,
+            output
+          };
+          units.set(id, rate);
+          return rate;
+        });
+        return { row, rates };
       });
-
-      numEl.addEventListener('input', () => {
-        rangeEl.value = numEl.value;
-        updateConversions();
-      });
-    }
-
-    sync(weightSlider, weightNum);
-    sync(inputValSlider, inputValNum);
-
-
-    concVol.addEventListener('input', updateMgmlDisplay);
-    concVol.addEventListener('input', updateConversions);
-    concDose.addEventListener('input', updateMgmlDisplay);
-    concDose.addEventListener('input', updateConversions);
-
-    function updateMgmlDisplay() {
-      const concDoseMg = parseFloat(concDose.value);
-      const concMl = parseFloat(concVol.value);
-      const mcgPerMl = (concDoseMg / concMl) * 1000;
-      const mgPerMl = concDoseMg / concMl;
-      if (mcgPerMl > 100) {
-        mgmlDisplay.textContent = `${mgPerMl.toFixed(1)} mg/mL`;
-        return;
-      }
-      else {
-        mgmlDisplay.textContent = `${mcgPerMl.toFixed(1)} mcg/mL`;
-        return;
-      }
-    }
-    updateMgmlDisplay();
-
-    /* UNIT BUTTONS */
-    unitButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentUnit = btn.dataset.unit;
-
-        unitButtons.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-
-        updateConversions();
-      });
+      resultTable.append(section);
+      return { section, groupTitle, periodRows };
     });
 
-    // Default selection
-    document.querySelector('.unit-btn[data-unit="mcg_per_min"]').classList.add('selected');
-
-
-    /* MAIN CONVERSION FUNCTION */
-    function updateConversions() {
-      const weight = parseFloat(weightNum.value);
-      const unit = currentUnit;
-      const inputVal = parseFloat(inputValNum.value);
-      const mcgPerMl = parseFloat(concDose.value * 1000) / parseFloat(concVol.value);
-
-      let mcg_min, mcg_kg_min, ml_hr;
-
-      if (unit === "mcg_per_min") {
-        mcg_min = inputVal;
-        mcg_kg_min = mcg_min / weight;
-        ml_hr = (mcg_min / mcgPerMl) * 60;
-
-      } else if (unit === "mcg_per_kg_min") {
-        mcg_kg_min = inputVal;
-        mcg_min = mcg_kg_min * weight;
-        ml_hr = (mcg_min / mcgPerMl) * 60;
-
-      } else if (unit === "mg_per_min") {
-        mcg_min = inputVal * 1000;
-        mcg_kg_min = mcg_min / weight;
-        ml_hr = (mcg_min / mcgPerMl) * 60;
-
-      } else if (unit === "ml_per_hr") {
-        ml_hr = inputVal;
-        mcg_min = (ml_hr / 60) * mcgPerMl;
-        mcg_kg_min = mcg_min / weight;
-        
-      } else if (unit === "mg_per_h") {
-          ml_hr = inputVal / ((concDose.value / concVol.value) * 60);
-          mcg_min = (ml_hr / 60) * mcgPerMl;
-          mcg_kg_min = mcg_min / weight;
-      } else if (unit === "mcg_per_h") {
-          ml_hr = inputVal / ((concDose.value * 1000 / concVol.value) * 60);
-          mcg_min = (ml_hr / 60) * mcgPerMl;
-          mcg_kg_min = mcg_min / weight;
-      }
-
-      resMgMin.textContent = (mcg_min / 1000).toFixed(2);
-      resMcgMin.textContent = mcg_min.toFixed(2);
-      resMcgKgMin.textContent = mcg_kg_min.toFixed(3);
-      resMlHr.textContent = ml_hr.toFixed(2);
-      resMgHr.textContent = (mcg_min / 1000 * 60).toFixed(2);
-      resMcgHr.textContent = (mcg_min * 60).toFixed(2);
+    function readNumber(input, allowZero = false) {
+      const number = input.valueAsNumber;
+      const valid = Number.isFinite(number) && (allowZero ? number >= 0 : number > 0);
+      const invalid = input.validity.badInput || (input.value !== "" && !valid);
+      input.setAttribute("aria-invalid", String(invalid));
+      return valid ? number : null;
     }
 
-    updateConversions();
+    function formatNumber(number) {
+      const formatter = number >= 1e9 || (number > 0 && number < minimumDisplayedRate / 2) ? scientific : decimal;
+      const formatted = formatter.format(number);
+      const roundedToMinimum = formatted === minimumRateLabel &&
+        Math.abs(number - minimumDisplayedRate) > Number.EPSILON * minimumDisplayedRate;
+      return roundedToMinimum ? `≈ ${formatted}` : formatted;
+    }
+
+    function selectRate(id) {
+      if (selectedRate) selectedRate.button.setAttribute("aria-pressed", "false");
+      selectedRate = units.get(id);
+      selectedRate.button.setAttribute("aria-pressed", "true");
+      selectedUnit.textContent = selectedRate.button.textContent;
+      updateConversions();
+    }
+
+    function markConcentrationPreset(selected) {
+      for (const preset of concentrationPresets) {
+        preset.setAttribute("aria-pressed", String(preset === selected));
+      }
+    }
+
+    function convertRate(value, source, target, concentration, weight) {
+      if (value === null || !source) return null;
+      if (source === target) return value;
+      let rate = value * source.factor;
+      if (source.dimension !== target.dimension) {
+        if (concentration === null) return null;
+        rate = source.dimension === "volume" ? rate * concentration : rate / concentration;
+      }
+      if (source.perKg !== target.perKg) {
+        if (weight === null) return null;
+        rate = source.perKg ? rate * weight : rate / weight;
+      }
+      const result = rate / target.factor;
+      return Number.isFinite(result) && (result !== 0 || value === 0) ? result : null;
+    }
+
+    function updateConversions() {
+      const quantity = readNumber(doseInput);
+      const volume = readNumber(volumeInput);
+      const weight = readNumber(weightInput);
+      const value = readNumber(rateInput, true);
+      const ratio = quantity !== null && volume !== null ? quantity / volume : null;
+      const concentration = Number.isFinite(ratio) && ratio > 0 ? ratio : null;
+
+      concentrationValue.hidden = concentration === null || concentration > maximumDisplayedValue;
+      if (!concentrationValue.hidden) {
+        concentrationOutput.textContent = concentration > 0.1
+          ? `${formatNumber(concentration)} mg/mL`
+          : `${formatNumber(concentration * 1000)} mcg/mL`;
+      }
+      parameterError.hidden = ![doseInput, volumeInput, weightInput].some(
+        input => input.getAttribute("aria-invalid") === "true"
+      );
+      rateError.hidden = rateInput.getAttribute("aria-invalid") !== "true";
+
+      const activeColumns = rateUnits.map(() => false);
+      for (const { section, periodRows } of groups) {
+        let available = false;
+        for (const { row, rates } of periodRows) {
+          let rowHasResults = false;
+          for (const [columnIndex, target] of rates.entries()) {
+            const result = convertRate(value, selectedRate, target, concentration, weight);
+            // With two decimal places, rates below 0.005 round to zero.
+            const visible = result !== null && result >= minimumDisplayedRate / 2 && result <= target.maximum;
+            target.quantity.hidden = !visible;
+            target.output.textContent = visible ? formatNumber(result) : "";
+            activeColumns[columnIndex] ||= visible;
+            rowHasResults ||= visible;
+          }
+          row.hidden = !rowHasResults;
+          available ||= rowHasResults;
+        }
+        section.hidden = !available;
+      }
+      const visibleColumnCount = activeColumns.filter(Boolean).length;
+      for (const { groupTitle } of groups) groupTitle.colSpan = visibleColumnCount || 1;
+      resultColumns.forEach((cells, index) => {
+        for (const cell of cells) cell.hidden = !activeColumns[index];
+      });
+      const hasVisibleResults = visibleColumnCount > 0;
+      resultTable.hidden = !hasVisibleResults;
+
+      const hints = [];
+      if (value === null) {
+        if (rateError.hidden) hints.push("Entrez une valeur à convertir.");
+      } else if (!hasVisibleResults) {
+        hints.push("Aucun débit à afficher dans les limites d’affichage.");
+      } else {
+        if (concentration === null) hints.push("Ajoutez la concentration pour convertir entre masse et volume.");
+        if (weight === null) hints.push("Ajoutez le poids pour passer d’un débit total à un débit par kg.");
+      }
+      status.hidden = hints.length === 0;
+      status.textContent = hints.join(" ");
+    }
+
+    for (const preset of concentrationPresets) {
+      preset.addEventListener("click", () => {
+        doseInput.value = preset.dataset.dose;
+        volumeInput.value = preset.dataset.volume;
+        markConcentrationPreset(preset);
+        updateConversions();
+      });
+    }
+    for (const input of [doseInput, volumeInput]) {
+      input.addEventListener("input", () => markConcentrationPreset(customConcentration));
+    }
+    document.querySelector(".converter-inputs").addEventListener("input", updateConversions);
+    selectRate("ml_min");
   </script>
 
 </body>

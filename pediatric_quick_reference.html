@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004080">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="Support/emtools.css">
+  <title>Pediatric Quick Reference | EMTools</title>
+  <style>
+    .reference-page {
+      display: grid;
+      gap: 16px;
+    }
+
+    .patient-overview,
+    .medication-grid,
+    .patient-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .patient-overview {
+      align-items: start;
+      gap: 16px;
+    }
+
+    .patient-fields {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .reference-page label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .reference-page input,
+    .reference-page select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px solid var(--field-line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .reference-page input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .reference-page [hidden] {
+      display: none;
+    }
+
+    .reference-page .field-error {
+      margin-top: 6px;
+      color: var(--error);
+      font-size: .84rem;
+    }
+
+    .reference-note,
+    .dose-status,
+    .reference-links {
+      margin-top: 8px;
+    }
+
+    .growth-table {
+      width: 100%;
+      margin-top: 8px;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    .growth-table th,
+    .growth-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .growth-table thead {
+      background: var(--heading-surface);
+      color: var(--heading-ink);
+    }
+
+    .growth-table th:first-child {
+      text-align: left;
+    }
+
+    .growth-table td,
+    .metric dd {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .medication-card label,
+    .antibiotic-choice {
+      margin-top: 12px;
+    }
+
+    .antibiotic-choice {
+      max-width: 38rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .regimen {
+      font-weight: 650;
+    }
+
+    .reference-page dl {
+      margin-top: 10px;
+    }
+
+    .metric {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px 12px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .metric dt {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .metric dd {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: calc(100% - 24px);
+      }
+
+      .patient-overview,
+      .medication-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .panel-head,
+      .input-section {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+  <script src="Support/pediatric_weight_reference.js" defer></script>
+</head>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← EMTools home</a>
+      <h1>Pediatric Quick Reference</h1>
+      <p>Oral dosing, IV maintenance fluids, and weight-for-age percentiles.</p>
+    </div>
+  </header>
+
+  <main class="wrap reference-page">
+    <div class="patient-overview">
+      <section class="panel" aria-labelledby="patient-title">
+        <div class="panel-head">
+          <h2 id="patient-title">Age and weight</h2>
+          <button id="clear-reference" type="button">Clear</button>
+        </div>
+        <div class="input-section">
+          <div class="patient-fields">
+            <div>
+              <label for="age-years">Age (years)</label>
+              <input id="age-years" type="number" min="0" max="20" step="1" inputmode="numeric"
+                aria-describedby="age-help age-error">
+            </div>
+            <div>
+              <label for="age-months">Additional months</label>
+              <input id="age-months" type="number" min="0" max="11" step="1" inputmode="numeric"
+                aria-describedby="age-help age-error">
+            </div>
+            <div>
+              <label for="patient-weight">Measured weight (kg)</label>
+              <input id="patient-weight" type="number" min="0" step="any" inputmode="decimal"
+                aria-describedby="weight-error">
+            </div>
+          </div>
+          <p class="hint reference-note" id="age-help">Enter completed years and months. For infants, enter months only.</p>
+          <p class="field-error" id="age-error" hidden>Enter an age from birth to 20 years, with 0 to 11 additional months.</p>
+          <p class="field-error" id="weight-error" hidden>Enter a measured weight greater than zero.</p>
+          <p class="hint reference-note">For a febrile infant aged 90 days or younger, use the
+            <a href="https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days">CPS assessment pathway</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="growth-title">
+        <div class="panel-head"><h2 id="growth-title">Weight for age</h2></div>
+        <div class="input-section">
+          <p class="hint" id="growth-status" role="status">Enter an age to see reference percentiles.</p>
+          <table class="growth-table" id="growth-table" aria-labelledby="growth-title" hidden>
+            <thead>
+              <tr><th scope="col">Chart</th><th scope="col">3rd</th><th scope="col">Median</th><th scope="col">97th</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Boys</th><td id="growth-0"></td><td id="growth-1"></td><td id="growth-2"></td></tr>
+              <tr><th scope="row">Girls</th><td id="growth-3"></td><td id="growth-4"></td><td id="growth-5"></td></tr>
+            </tbody>
+          </table>
+          <p class="hint reference-note">Use a measured weight for dosing. Interpret these reference points with the child’s growth history.</p>
+          <p class="hint reference-links">
+            <a href="https://www.who.int/tools/child-growth-standards/standards/weight-for-age">WHO growth standards</a>
+            · <a href="https://www.cdc.gov/growthcharts/cdc-data-files.htm">CDC growth charts</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="pain-title">
+      <div class="panel-head"><h2 id="pain-title">Pain and fever</h2></div>
+      <div class="input-section medication-grid" id="analgesics"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="antibiotic-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="antibiotic-title">Acute otitis media</h2>
+          <p class="hint">Use these oral regimens when the diagnosis is confirmed and antibiotics are indicated.</p>
+        </div>
+      </div>
+      <div class="input-section">
+        <div class="antibiotic-choice">
+          <label for="antibiotic-regimen">Regimen selected by the prescriber</label>
+          <select id="antibiotic-regimen">
+            <option value="">Choose a regimen to calculate a dose</option>
+            <option value="amoxicillin">Amoxicillin · first line</option>
+            <option value="amoxicillin-clavulanate">Amoxicillin–clavulanate 7:1 · recent antibiotics or purulent conjunctivitis</option>
+          </select>
+        </div>
+        <div class="medication-grid" id="antibiotics"></div>
+        <p class="hint reference-note">INESSS duration for these options is 10 days in children under 2 or with severe disease, and 5–7 days for non-severe disease from age 2. Consult the guide for treatment failure, allergies, and other regimens.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="fluids-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="fluids-title">IV maintenance fluids</h2>
+          <p class="hint">Holliday–Segar estimate for children aged 1 month to under 16 years.</p>
+        </div>
+      </div>
+      <div class="input-section">
+        <div class="result-card">
+          <p class="regimen">Per 24 h · 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, and 20 mL/kg above 20 kg.</p>
+          <p class="hint dose-status" id="fluid-status" role="status"></p>
+          <dl id="fluid-results" hidden>
+            <div class="metric"><dt>Full maintenance volume</dt><dd id="fluid-daily"></dd></div>
+            <div class="metric"><dt>Hourly equivalent</dt><dd id="fluid-hourly"></dd></div>
+          </dl>
+          <p class="hint reference-note">Assess hydration and losses separately. Choose an appropriate isotonic fluid and monitor electrolytes and glucose. Use neonatal guidance through day 28.</p>
+          <p class="hint reference-note">NICE notes that daily needs above 2,000 mL for girls or 2,500 mL for boys are uncommon.</p>
+          <p class="hint reference-links"><a href="https://www.nice.org.uk/guidance/ng29/chapter/recommendations#routine-maintenance">NICE NG29 · routine IV maintenance</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="medication-card">
+    <article class="result-card medication-card">
+      <h3 class="card-heading"></h3>
+      <p class="regimen"></p>
+      <p class="hint reference-note"></p>
+      <label>Liquid strength (optional)</label>
+      <select><option value="">Show dose in mg</option></select>
+      <p class="hint dose-status" role="status"></p>
+      <dl hidden>
+        <div class="metric"><dt>Dose</dt><dd data-dose></dd></div>
+        <div class="metric" hidden><dt>Approximate liquid volume</dt><dd data-volume></dd></div>
+        <div class="metric" hidden><dt>Maximum in 24 hours</dt><dd data-daily></dd></div>
+      </dl>
+      <p class="hint reference-links"><a></a></p>
+    </article>
+  </template>
+
+  <script src="Support/pediatric_quick_reference.js" defer></script>
+</body>
+</html>

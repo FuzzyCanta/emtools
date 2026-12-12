@@ -10,360 +10,347 @@
   <link rel="manifest" href="favicon_io/site.webmanifest">
   <link rel="icon" href="favicon.ico" />
 
-  <title>Attestation médicale – Impression</title>
+  <title>Attestation médicale | EMTools</title>
 
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
-    body{
-      margin:0;
-      font-family: Arial, sans-serif;
-      background:#f5f7fb;
-      color:#111827;
-      padding:24px;
+    .letter-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 2fr) minmax(0, 3fr);
+      gap: 20px;
+      align-items: start;
     }
 
-    /* =======================
-       LAYOUT ÉCRAN
-       ======================= */
-    .wrap{
-      max-width: 1100px;
-      margin:0;
-      display:grid;
-      grid-template-columns: 520px 1fr;
-      gap:16px;
-      align-items:start;
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
     }
 
-    @media (max-width: 1050px){
-      .wrap{
-        grid-template-columns: 1fr;
+    .input-section > label:first-child {
+      margin-top: 0;
+    }
+
+    :is(input, select, textarea) {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px solid var(--field-line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    :is(input, select, textarea):focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-halo);
+    }
+
+    textarea {
+      display: block;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      gap: 0 12px;
+      align-items: end;
+    }
+
+    .inline {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .inline > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .conditionPanel summary {
+      color: var(--heading-ink);
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .conditionPanel > button {
+      margin-top: 12px;
+    }
+
+    .conditionList:not(:empty) {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .conditionItem {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: .85rem;
+      overflow-wrap: anywhere;
+    }
+
+    .print-button {
+      width: 100%;
+      margin-top: 16px;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    .calculator-page .print-button:hover {
+      background: var(--heading-ink);
+    }
+
+    .preview-area {
+      padding: clamp(10px, 2vw, 24px);
+      border-radius: 0 0 15px 15px;
+      background: var(--result-surface);
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 8.5in;
+      aspect-ratio: 8.5 / 11;
+      margin-inline: auto;
+      padding: clamp(16px, 4vw, 0.75in);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 1px 3px #00000014;
+      color: #111827;
+      font: 14px/normal Arial, sans-serif;
+    }
+
+    .institution {
+      margin-top: clamp(20px, 5vw, 100px);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .address {
+      margin: 4px 0 clamp(36px, 7vw, 100px);
+      color: #374151;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .title {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .bodyText {
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .sigLine {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 8px 16px;
+      margin-top: clamp(70px, 13vw, 200px);
+    }
+
+    .sigLine > div:first-child {
+      width: 3.2in;
+      min-width: 0;
+    }
+
+    .line {
+      height: 16px;
+      border-bottom: 1px solid #111827;
+    }
+
+    .small {
+      margin-top: 6px;
+      color: #6b7280;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    @media screen and (max-width: 850px) {
+      .letter-layout {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    /* =======================
-       ZONE CONTRÔLES
-       ======================= */
-    .controls{
-      background:#ffffff;
-      border:1px solid #d0d4e0;
-      border-radius:12px;
-      padding:16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    }
-
-    h1{ margin:0 0 8px 0; font-size:18px; }
-    h2{ margin:0 0 12px 0; font-size:16px; color:#6b7280; }
-
-    label{
-      display:block;
-      font-size:13px;
-      margin:10px 0 6px;
-      color:#6b7280;
-    }
-
-    input, select, textarea, button{
-      width:100%;
-      padding:10px;
-      border:1px solid #d0d4e0;
-      border-radius:10px;
-      font-size:14px;
-      box-sizing:border-box;
-      background:#fff;
-    }
-
-    .row{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-    }
-
-    .inline{
-      display:flex;
-      gap:10px;
-      align-items:end;
-    }
-
-    .inline button{
-      width:auto;
-      white-space:nowrap;
-      cursor:pointer;
-    }
-
-    .btn{
-      background:#2563eb;
-      color:#fff;
-      border:none;
-      cursor:pointer;
-      font-weight:600;
-      margin-top:12px;
-    }
-
-    .conditionPanel{
-      border:1px solid #d0d4e0;
-      border-radius:10px;
-      margin-top:12px;
-      padding:10px;
-      background:#f9fafb;
-    }
-
-    .conditionPanel summary{
-      cursor:pointer;
-      font-weight:600;
-      font-size:14px;
-      color:#111827;
-    }
-
-    .conditionPanel[open] summary{
-      margin-bottom:8px;
-    }
-
-    .conditionList{
-      display:grid;
-      gap:6px;
-      margin-top:10px;
-    }
-
-    .conditionItem{
-      display:flex;
-      justify-content:space-between;
-      gap:8px;
-      align-items:flex-start;
-      padding:8px;
-      border:1px solid #d0d4e0;
-      border-radius:8px;
-      background:#fff;
-      font-size:13px;
-      line-height:1.35;
-    }
-
-    .conditionItem button{
-      width:auto;
-      padding:4px 8px;
-      border-radius:8px;
-      cursor:pointer;
-      font-size:12px;
-    }
-
-    .hidden{
-      display:none;
-    }
-
-    /* =======================
-       FEUILLE (APERÇU + IMPRESSION)
-       ======================= */
-    .sheet{
-      width: 8.5in;
-      min-height: 11in;
-      background:#fff;
-      padding: 0.75in;
-      border:1px solid #d0d4e0;
-      box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    }
-
-    /* Sur petits écrans, la feuille prend la largeur dispo */
-    @media (max-width: 1050px){
-      .sheet{
-        width: 100%;
-        min-height: auto;
-      }
-    }
-
-    .header{ margin-bottom:20px; }
-    .institution{ 
-      font-weight:700; 
-      font-size:15px;
-      margin-top: 100px; 
-    }
-    .address{
-      font-size:13px;
-      color:#374151;
-      margin-top:4px;
-      margin-bottom:100px;
-      line-height:1.35;
-    }
-
-    .title{
-      margin-top:20px;
-      font-weight:700;
-      font-size:16px;
-    }
-    .subtitle{
-      font-size:13px;
-      color:#6b7280;
-      margin-bottom:28px;
-    }
-
-    .bodyText{
-      font-size:14px;
-      line-height:1.45;
-      white-space:pre-wrap;
-    }
-
-    .sigLine{
-      margin-top:200px;
-      display:flex;
-      justify-content:space-between;
-      align-items:end;
-    }
-
-    .line{
-      border-bottom:1px solid #111827;
-      width:3.2in;
-      height:16px;
-    }
-
-    .small{
-      font-size:12px;
-      color:#6b7280;
-      margin-top:6px;
-    }
-
-    /* =======================
-       IMPRESSION
-       ======================= */
-    @page{
+    @page {
       size: letter;
       margin: 0;
     }
 
-    @media print{
-      body{
-        background:#fff;
-        padding:0;
+    @media print {
+      body {
+        background: #fff;
       }
-      .wrap{
-        grid-template-columns: 1fr;
-        gap:0;
+
+      .hero,
+      .controls,
+      .preview .panel-head {
+        display: none;
       }
-      .controls{
-        display:none !important;
+
+      .calculator-page main.letter-layout,
+      .preview,
+      .preview-area {
+        display: block;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
       }
-      .sheet{
-        border:none;
-        box-shadow:none;
+
+      .sheet {
         width: 8.5in;
         min-height: 11in;
+        margin: 0;
         padding: 0.75in;
-        margin:0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .institution { margin-top: 100px; }
+      .address { margin-bottom: 100px; }
+      .sigLine {
+        margin-top: 200px;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
 
-<body>
-
-<div class="wrap">
-  <!-- CONTRÔLES -->
-  <div class="controls">
-    <h1>Attestation médicale</h1>
-    <h2>Paramètres</h2>
-
-    <label>Raison</label>
-    <select id="reason"></select>
-
-    <div class="inline">
-      <div style="flex:1">
-        <label>Ajouter une raison</label>
-        <input id="newReason" type="text">
-      </div>
-      <button id="addReason" type="button">Ajouter</button>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← Accueil EMTools</a>
+      <h1>Attestation médicale</h1>
     </div>
+  </header>
 
-    <div class="row">
-      <div>
-        <label>Date de consultation à l’urgence</label>
+  <main class="wrap letter-layout">
+    <section class="panel controls" aria-labelledby="settings-heading">
+      <div class="panel-head">
+        <h2 id="settings-heading">Paramètres</h2>
+      </div>
+
+      <div class="input-section">
+        <label for="reason">Raison</label>
+        <select id="reason"></select>
+
+        <div class="inline">
+          <div>
+            <label for="newReason">Ajouter une raison</label>
+            <input id="newReason" type="text">
+          </div>
+          <button id="addReason" type="button">Ajouter</button>
+        </div>
+
+        <label for="seenDate">Date de consultation à l’urgence</label>
         <input id="seenDate" type="date">
-      </div>
-      <div></div>
-    </div>
 
-    <div class="row">
-      <div>
-        <label>Début de l’absence (optionnel)</label>
-        <input id="startDate" type="date">
-      </div>
-      <div>
-        <label>Fin de l’absence (optionnel)</label>
-        <input id="endDate" type="date">
-      </div>
-    </div>
-
-    <label>Commentaires (optionnel)</label>
-    <textarea id="comments" rows="3"></textarea>
-
-    <details class="conditionPanel">
-      <summary>Limitations ou conditions de retour au travail ou aux sports</summary>
-
-      <label>Condition</label>
-      <select id="conditionText"></select>
-
-      <div id="customConditionWrap" class="hidden">
-        <label>Condition personnalisée</label>
-        <input id="customCondition" type="text">
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Début (optionnel)</label>
-          <input id="conditionStart" type="date">
+        <div class="row">
+          <div>
+            <label for="startDate">Début de l’absence (optionnel)</label>
+            <input id="startDate" type="date">
+          </div>
+          <div>
+            <label for="endDate">Fin de l’absence (optionnel)</label>
+            <input id="endDate" type="date">
+          </div>
         </div>
-        <div>
-          <label>Fin (optionnel)</label>
-          <input id="conditionEnd" type="date">
+
+        <label for="comments">Commentaires (optionnel)</label>
+        <textarea id="comments" rows="3"></textarea>
+      </div>
+
+      <div class="input-section">
+        <details class="input-card conditionPanel">
+          <summary>Limitations ou conditions de retour au travail ou aux sports</summary>
+
+          <label for="conditionText">Condition</label>
+          <select id="conditionText"></select>
+
+          <label for="customCondition">Condition personnalisée</label>
+          <input id="customCondition" type="text">
+
+          <div class="row">
+            <div>
+              <label for="conditionStart">Début (optionnel)</label>
+              <input id="conditionStart" type="date">
+            </div>
+            <div>
+              <label for="conditionEnd">Fin (optionnel)</label>
+              <input id="conditionEnd" type="date">
+            </div>
+          </div>
+
+          <button id="addCondition" type="button">Ajouter la condition</button>
+          <div id="conditionsList" class="conditionList"></div>
+        </details>
+      </div>
+
+      <div class="input-section">
+        <label for="signatureName">Nom sous la signature (optionnel)</label>
+        <input id="signatureName" type="text">
+
+        <button class="print-button" id="print" type="button">Imprimer</button>
+      </div>
+    </section>
+
+    <section class="panel preview" aria-labelledby="preview-heading">
+      <div class="panel-head">
+        <h2 id="preview-heading">Aperçu avant impression</h2>
+      </div>
+
+      <div class="preview-area">
+        <div class="sheet">
+          <div class="institution">URGENCE - Hôpital Cité de la Santé</div>
+          <div class="address">
+            1755, boulevard René-Laennec<br>
+            Laval (Québec) H7M 3L9<br>
+            Téléphone : (450) 975-5592 poste 5533<br>
+            Télécopieur : (450) 975-5033
+          </div>
+
+          <div class="title">ATTESTATION MÉDICALE</div>
+          <div class="bodyText" id="letter"></div>
+
+          <div class="sigLine">
+            <div>
+              <div class="line"></div>
+              <div class="small" id="signatureNamePreview"></div>
+            </div>
+            <div class="small" id="dateRight"></div>
+          </div>
         </div>
       </div>
-
-      <div style="margin-top: 10px;"class="inline">
-        <button id="addCondition" type="button" style="width: 100%;">Ajouter la condition</button>
-      </div>
-      <div id="conditionsList" class="conditionList"></div>
-    </details>
-
-    <label>Nom sous la signature (optionnel)</label>
-    <input id="signatureName" type="text">
-
-    <button class="btn" id="print" type="button">Imprimer</button>
-  </div>
-
-  <!-- FEUILLE -->
-  <div class="sheet">
-    <div class="header">
-    </div>
-
-    <!-- 
-    <div class="institution">CHU Sainte-Justine</div>
-    <div class="address">
-      Département d’urgence<br>
-      3175 Chemin de la Côte-Sainte-Catherine<br>
-      Montréal (QC) H3T 1C5<br>
-      Téléphone : (514) 345-4931<br>
-    </div> -->
-    <div class="institution">URGENCE - Hôpital Cité de la Santé</div>
-    <div class="address">
-      1755, boulevard René-Laennec<br>
-      Laval (Québec) H7M 3L9<br>
-      Téléphone : (450) 975-5592 poste 5533<br>
-      Télécopieur : (450) 975-5033
-    </div>
-
-    <div class="title">ATTESTATION MÉDICALE</div>
-    <!-- <div class="subtitle">Justification d’absence</div> -->
-
-    <div class="bodyText" id="letter"></div>
-
-    <div class="sigLine">
-      <div>
-        <div class="line"></div>
-        <div class="small" id="signatureNamePreview"></div>
-      </div>
-      <div class="small" id="dateRight"></div>
-    </div>
-  </div>
-</div>
+    </section>
+  </main>
 
 <script>
   const reasons = [
     "Raison médicale",
     "Accident de la route",
+    "Accident de travail",
     "Suivi d'arrêt de travail",
     "Suivi de grossesse",
     "Autre"
@@ -423,7 +410,7 @@
   function buildConditionsSentence(){
     if (!conditions.length) return "";
 
-    let t = "Conditions de retour au travail ou aux activités:\n";
+    let t = "Limitations ou conditions de retour au travail/activités:\n";
     conditions.forEach(c=>{
       t += `- ${c.text}${buildConditionRange(c.start, c.end)}.\n`;
     });
@@ -499,14 +486,10 @@
     });
   });
 
-  el("conditionText").addEventListener("change", ()=>{
-    el("customConditionWrap").classList.toggle("hidden", el("conditionText").value !== "Autre");
-  });
-
   el("addCondition").onclick = ()=>{
     const selected = el("conditionText").value;
     const custom = el("customCondition").value.trim();
-    const text = selected === "Autre" ? custom : selected;
+    const text = custom || (selected === "Autre" ? "" : selected);
 
     if(!text) return;
 

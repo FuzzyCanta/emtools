@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Éditeur de lettres | EMTools</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="Support/emtools.css">
+  <style>
+    .letter-layout {
+      display: grid;
+      grid-template-columns: minmax(310px, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .fields {
+      display: grid;
+      gap: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    label > :is(input, textarea) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      margin-top: 5px;
+      padding: 8px 10px;
+      border: 1px solid var(--field-line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.4 system-ui, "Segoe UI", sans-serif;
+    }
+
+    textarea { resize: vertical; }
+    summary { color: var(--heading-ink); font-weight: 650; cursor: pointer; }
+    details[open] > summary { margin-bottom: 12px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .actions .print-button {
+      flex: 1 1 auto;
+      background: var(--accent);
+      color: var(--paper);
+      border-color: var(--accent);
+    }
+
+    .actions .print-button:hover { background: var(--heading-ink); }
+    .preview-area { padding: clamp(10px, 2vw, 24px); background: var(--result-surface); border-radius: 0 0 15px 15px; }
+
+    .sheet {
+      max-width: 8.5in;
+      min-height: 32em;
+      aspect-ratio: 8.5 / 11;
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, .8in);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 1px 3px #00000014;
+      color: #171717;
+      font: 11pt/1.45 "Segoe UI", Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .letterhead { margin-bottom: 1.4em; }
+    .brand {
+      display: block;
+      width: 2.15in;
+      max-width: 85%;
+      height: auto;
+    }
+
+    .region { margin-top: .5em; font-weight: 600; text-align: right; }
+    .delivery { margin-bottom: 1em; text-transform: uppercase; }
+    .date { margin-bottom: 2em; }
+    .letter-content > :is(.recipient, p) { margin-bottom: 1em; }
+    .letter-content > p:last-child { margin-bottom: 0; }
+    .letter-content .subject { margin-top: 1.5em; font-weight: 700; }
+    .letter-content .closing { margin-top: 1em; }
+    .recipient, .letter-footer, .signature { break-inside: avoid; }
+    .subject { break-after: avoid; }
+    .signature { margin-top: 1.4em; }
+    .signature .signer-name { padding-top: .6in; }
+    .annotations { margin-top: 1.4em; }
+    .annotations > p + p { margin-top: .45em; }
+    .multiline { white-space: pre-wrap; }
+
+    .letter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1em 2em;
+      margin-top: 2em;
+      font-size: 8pt;
+    }
+
+    .affiliation-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 4px; }
+    .affiliation-logos img { display: block; width: .92in; height: auto; }
+
+    @media screen and (max-width: 850px) {
+      .letter-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @page {
+      size: letter;
+      margin: .65in .79in .79in 1.3in;
+      @bottom-right { content: counter(page); font: 9pt "Segoe UI", Arial, sans-serif; }
+    }
+
+    @page :first {
+      @bottom-right { content: ""; }
+    }
+
+    @media print {
+      .hero, .controls, .preview .panel-head { display: none; }
+
+      .calculator-page main.letter-layout,
+      .preview, .preview-area, .sheet {
+        display: block;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        aspect-ratio: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: white;
+        box-shadow: none;
+      }
+
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← Accueil EMTools</a>
+      <h1>Éditeur de lettres</h1>
+    </div>
+  </header>
+
+  <main class="wrap letter-layout">
+    <form id="letter-form" class="panel controls" aria-labelledby="editor-heading" autocomplete="off">
+      <div class="panel-head">
+        <h2 id="editor-heading">Rédiger la lettre</h2>
+      </div>
+
+      <div class="input-section fields">
+        <div class="row">
+          <label>Ville
+            <input name="city" value="Laval">
+          </label>
+          <label>Date
+            <input name="date" type="date">
+          </label>
+        </div>
+        <label>Destinataire
+          <input name="recipient" placeholder="Prénom Nom">
+        </label>
+        <label>Titre et adresse du destinataire
+          <textarea name="recipientDetails" rows="2"></textarea>
+        </label>
+        <label>Objet
+          <input name="subject" required>
+        </label>
+        <label>Formule d’appel
+          <input name="greeting" value="Madame, Monsieur,">
+        </label>
+        <label>Corps de la lettre
+          <textarea name="body" rows="8" required></textarea>
+        </label>
+        <label>Formule de politesse
+          <textarea name="closing" rows="2">Veuillez agréer, Madame, Monsieur, mes salutations distinguées.</textarea>
+        </label>
+      </div>
+
+      <div class="input-section fields">
+        <div class="row">
+          <label>Nom du signataire
+            <input name="signerName">
+          </label>
+          <label>Titre du signataire
+            <input name="signerTitle">
+          </label>
+        </div>
+
+        <details class="input-card">
+          <summary>Autres renseignements</summary>
+          <div class="fields">
+            <div class="row">
+              <label>Mode d’acheminement
+                <input name="delivery" placeholder="Par messagerie">
+              </label>
+              <label>Mention particulière
+                <input name="notice" placeholder="Confidentiel">
+              </label>
+            </div>
+            <label>Notre référence
+              <input name="reference">
+            </label>
+            <label>Pièces jointes
+              <textarea name="attachments" rows="2"></textarea>
+            </label>
+            <label>Copies conformes
+              <textarea name="copies" rows="2"></textarea>
+            </label>
+            <label>Installation et adresse pour le pied de page
+              <textarea name="facility" rows="3"></textarea>
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="input-section actions">
+        <button class="print-button" type="submit">Imprimer / Enregistrer en PDF</button>
+        <button id="new-letter" type="button">Nouvelle lettre</button>
+      </div>
+    </form>
+
+    <section class="panel preview" aria-labelledby="preview-heading">
+      <div class="panel-head">
+        <h2 id="preview-heading">Aperçu avant impression</h2>
+      </div>
+      <div class="preview-area">
+        <article class="sheet">
+          <header class="letterhead">
+            <img class="brand" src="Support/lettre-sante-quebec.png" width="331" height="100" alt="Santé Québec">
+            <p class="region">Santé Québec Laval</p>
+          </header>
+          <div class="letter-content">
+            <p class="delivery multiline" id="preview-delivery"></p>
+            <p class="date" id="preview-date"></p>
+            <div class="recipient multiline" id="preview-recipient"></div>
+            <p id="preview-reference"></p>
+            <p class="subject" id="preview-subject"></p>
+            <p id="preview-greeting"></p>
+            <div id="preview-body" class="multiline"></div>
+            <p id="preview-closing" class="closing multiline"></p>
+            <div class="signature" id="preview-signature">
+              <p id="preview-signer-title"></p>
+              <p class="signer-name" id="preview-signer-name"></p>
+            </div>
+            <div class="annotations" id="preview-annotations">
+              <p id="preview-attachments" class="multiline"></p>
+              <p id="preview-copies" class="multiline"></p>
+            </div>
+          </div>
+          <footer class="letter-footer">
+            <p id="preview-facility" class="multiline"></p>
+            <div>
+              <p>AFFILIÉ À</p>
+              <div class="affiliation-logos">
+                <img src="Support/lettre-udem.png" width="204" height="83" alt="Université de Montréal">
+                <img src="Support/lettre-mcgill.png" width="194" height="47" alt="Université McGill">
+              </div>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("letter-form");
+    const dateField = form.elements.namedItem("date");
+    const dateFormat = new Intl.DateTimeFormat("fr-CA", { dateStyle: "long", timeZone: "UTC" });
+    const reusableFields = ["city", "signerName", "signerTitle", "facility"];
+
+    function setToday() {
+      const today = new Date();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      dateField.defaultValue = `${today.getFullYear()}-${month}-${day}`;
+      dateField.value = dateField.defaultValue;
+    }
+
+    function showText(name, value) {
+      const element = document.getElementById(`preview-${name}`);
+      element.textContent = value;
+      element.hidden = !value;
+    }
+
+    function renderLetter() {
+      const value = (name) => form.elements.namedItem(name).value.trim();
+      const date = dateField.valueAsDate;
+      const city = value("city");
+      const headingDate = date ? dateFormat.format(date) : "";
+      const dateLine = city && headingDate ? `${city}, le ${headingDate}` : city || headingDate;
+      const subject = value("subject");
+      const reference = value("reference");
+      const attachments = value("attachments");
+      const copies = value("copies");
+      const signerTitle = value("signerTitle");
+      const signerName = value("signerName");
+
+      showText("delivery", [value("delivery"), value("notice")].filter(Boolean).join("\n"));
+      showText("date", dateLine);
+      showText("recipient", [value("recipient"), value("recipientDetails")].filter(Boolean).join("\n"));
+      showText("reference", reference && `N/Réf. : ${reference}`);
+      showText("subject", subject && `Objet : ${subject}`);
+      showText("greeting", value("greeting"));
+      showText("body", value("body"));
+      showText("closing", value("closing"));
+      showText("signer-title", signerTitle);
+      showText("signer-name", signerName);
+      document.getElementById("preview-signature").hidden = !signerTitle && !signerName;
+      showText("attachments", attachments && `p. j. : ${attachments}`);
+      showText("copies", copies && `c. c. : ${copies}`);
+      document.getElementById("preview-annotations").hidden = !attachments && !copies;
+      showText("facility", value("facility"));
+    }
+
+    form.addEventListener("input", renderLetter);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      for (const name of ["subject", "body"]) {
+        const field = form.elements.namedItem(name);
+        if (!field.value.trim()) {
+          field.value = "";
+          renderLetter();
+          field.reportValidity();
+          return;
+        }
+      }
+      renderLetter();
+      window.print();
+    });
+
+    document.getElementById("new-letter").addEventListener("click", () => {
+      const changed = [...form.elements].some((field) =>
+        field.name && !reusableFields.includes(field.name) && field.value !== field.defaultValue
+      );
+      if (changed && !window.confirm("Effacer le contenu de cette lettre et commencer une nouvelle lettre?")) return;
+
+      const sender = reusableFields.map((name) => form.elements.namedItem(name).value);
+      form.reset();
+      reusableFields.forEach((name, index) => { form.elements.namedItem(name).value = sender[index]; });
+      setToday();
+      renderLetter();
+      form.elements.namedItem("recipient").focus();
+    });
+
+    window.addEventListener("pageshow", renderLetter);
+    window.addEventListener("beforeprint", renderLetter);
+    setToday();
+    renderLetter();
+  </script>
+</body>
+</html>

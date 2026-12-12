@@ -1697,6 +1697,21 @@
     "description": ""
   },
   {
+    "title": "Éditeur de lettres",
+    "href": "editeur_lettre.html",
+    "section": "Prescripteur",
+    "category": "",
+    "sectionOrder": 50,
+    "tags": [
+      "Lettre",
+      "Correspondance",
+      "Santé Québec",
+      "Laval"
+    ],
+    "targetBlank": true,
+    "description": "Rédaction et impression de lettres sur le gabarit de Santé Québec Laval."
+  },
+  {
     "title": "Prescripteur externe",
     "href": "Prescription_externe.html",
     "section": "Prescripteur",

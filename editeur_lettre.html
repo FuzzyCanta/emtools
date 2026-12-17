@@ -25,14 +25,15 @@
       gap: 12px;
     }
 
-    label {
+    label:not([hidden]) {
       display: block;
       color: var(--muted);
       font-size: .85rem;
       font-weight: 650;
     }
 
-    label > :is(input, textarea) {
+    label > :is(input, select, textarea),
+    details > textarea {
       display: block;
       width: 100%;
       min-width: 0;
@@ -67,9 +68,11 @@
     .preview-area { padding: clamp(10px, 2vw, 24px); background: var(--result-surface); border-radius: 0 0 15px 15px; }
 
     .sheet {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
       max-width: 8.5in;
-      min-height: 32em;
-      aspect-ratio: 8.5 / 11;
+      min-height: clamp(32em, 129.412cqw, 11in);
       margin: 0 auto;
       padding: clamp(18px, 4vw, .8in);
       border: 1px solid var(--line);
@@ -103,12 +106,17 @@
     .annotations > p + p { margin-top: .45em; }
     .multiline { white-space: pre-wrap; }
 
+    @media screen {
+      .preview-area { container-type: inline-size; }
+      .footer-space { display: none; }
+    }
     .letter-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       gap: 1em 2em;
-      margin-top: 2em;
+      margin-top: auto;
+      padding-top: 2em;
       font-size: 8pt;
     }
 
@@ -121,7 +129,7 @@
 
     @page {
       size: letter;
-      margin: .65in .79in .79in 1.3in;
+      margin: .65in .79in .65in 1.3in;
       @bottom-right { content: counter(page); font: 9pt "Segoe UI", Arial, sans-serif; }
     }
 
@@ -138,12 +146,26 @@
         width: auto;
         max-width: none;
         min-height: 0;
-        aspect-ratio: auto;
         margin: 0;
         padding: 0;
         border: 0;
         background: white;
         box-shadow: none;
+      }
+
+      /* A table footer reserves space on every page, including full pages. */
+      .sheet { display: table; width: 100%; table-layout: fixed; }
+      .footer-space {
+        display: table-footer-group;
+        break-inside: avoid;
+        visibility: hidden;
+      }
+
+      .sheet > .letter-footer {
+        position: fixed;
+        inset: auto 0 0;
+        margin: 0;
+        padding: 0;
       }
 
       body { background: white; }
@@ -173,17 +195,28 @@
             <input name="date" type="date">
           </label>
         </div>
-        <label>Destinataire
-          <input name="recipient" placeholder="Prénom Nom">
-        </label>
-        <label>Titre et adresse du destinataire
-          <textarea name="recipientDetails" rows="2"></textarea>
-        </label>
+        <details class="input-card">
+          <summary id="recipient-details-label">Titre et adresse du destinataire</summary>
+          <label>Destinataire
+            <input name="recipient" placeholder="Prénom Nom">
+          </label>
+          <textarea name="recipientDetails" rows="2" aria-labelledby="recipient-details-label" placeholder="Titre et Adresse du destinataire"></textarea>
+        </details>
         <label>Objet
           <input name="subject" required>
         </label>
         <label>Formule d’appel
-          <input name="greeting" value="Madame, Monsieur,">
+          <select name="greeting">
+            <option>Madame, Monsieur,</option>
+            <option>Madame,</option>
+            <option>Monsieur,</option>
+            <option>Docteure,</option>
+            <option>Docteur,</option>
+            <option value="">Autre…</option>
+          </select>
+        </label>
+        <label hidden>Formule d’appel personnalisée
+          <input name="customGreeting" placeholder="Madame la Directrice,">
         </label>
         <label>Corps de la lettre
           <textarea name="body" rows="8" required></textarea>
@@ -203,18 +236,50 @@
           </label>
         </div>
 
+        <label>Installation et adresse pour le pied de page
+          <select name="facilityPreset">
+            <option value="urgence" selected>URGENCE - Hôpital Cité de la Santé</option>
+            <option value="">Adresse personnalisée ou aucune</option>
+          </select>
+        </label>
+        <label hidden>Adresse personnalisée
+          <textarea name="facility" rows="5"></textarea>
+        </label>
+
         <details class="input-card">
           <summary>Autres renseignements</summary>
           <div class="fields">
             <div class="row">
-              <label>Mode d’acheminement
-                <input name="delivery" placeholder="Par messagerie">
-              </label>
-              <label>Mention particulière
-                <input name="notice" placeholder="Confidentiel">
-              </label>
+              <div>
+                <label>Mode d’acheminement
+                  <select name="delivery">
+                    <option value="">Aucun</option>
+                    <option>Par messagerie</option>
+                    <option>Par courrier interne</option>
+                    <option>Par la poste</option>
+                    <option>Par courriel</option>
+                    <option value="custom">Autre option</option>
+                  </select>
+                </label>
+                <label hidden>Préciser le mode d’acheminement
+                  <input name="deliveryCustom">
+                </label>
+              </div>
+              <div>
+                <label>Mention particulière
+                  <select name="notice">
+                    <option value="">Aucune</option>
+                    <option>Confidentiel</option>
+                    <option>Pour usage interne</option>
+                    <option value="custom">Autre option</option>
+                  </select>
+                </label>
+                <label hidden>Préciser la mention
+                  <input name="noticeCustom">
+                </label>
+              </div>
             </div>
-            <label>Notre référence
+            <label>Numéro de référence
               <input name="reference">
             </label>
             <label>Pièces jointes
@@ -222,9 +287,6 @@
             </label>
             <label>Copies conformes
               <textarea name="copies" rows="2"></textarea>
-            </label>
-            <label>Installation et adresse pour le pied de page
-              <textarea name="facility" rows="3"></textarea>
             </label>
           </div>
         </details>
@@ -242,6 +304,7 @@
       </div>
       <div class="preview-area">
         <article class="sheet">
+          <div class="letter-main">
           <header class="letterhead">
             <img class="brand" src="Support/lettre-sante-quebec.png" width="331" height="100" alt="Santé Québec">
             <p class="region">Santé Québec Laval</p>
@@ -256,14 +319,16 @@
             <div id="preview-body" class="multiline"></div>
             <p id="preview-closing" class="closing multiline"></p>
             <div class="signature" id="preview-signature">
-              <p id="preview-signer-title"></p>
               <p class="signer-name" id="preview-signer-name"></p>
+              <p id="preview-signer-title"></p>
             </div>
             <div class="annotations" id="preview-annotations">
               <p id="preview-attachments" class="multiline"></p>
               <p id="preview-copies" class="multiline"></p>
             </div>
           </div>
+          </div>
+          <div class="footer-space" aria-hidden="true"></div>
           <footer class="letter-footer">
             <p id="preview-facility" class="multiline"></p>
             <div>
@@ -283,7 +348,30 @@
     const form = document.getElementById("letter-form");
     const dateField = form.elements.namedItem("date");
     const dateFormat = new Intl.DateTimeFormat("fr-CA", { dateStyle: "long", timeZone: "UTC" });
-    const reusableFields = ["city", "signerName", "signerTitle", "facility"];
+    const reusableFields = ["city", "signerName", "signerTitle", "facilityPreset", "facility"];
+    const urgenceAddress = `URGENCE - Hôpital Cité de la Santé
+1755, boulevard René-Laennec
+Laval (Québec) H7M 3L9
+Téléphone : (450) 975-5592 poste 5533
+Télécopieur : (450) 975-5033`;
+    const greetingField = form.elements.namedItem("greeting");
+    const customGreeting = form.elements.namedItem("customGreeting");
+    const closingField = form.elements.namedItem("closing");
+    const defaultGreeting = greetingField.options[0].value;
+    let previousGreeting = defaultGreeting;
+
+    function syncGreeting() {
+      const custom = !greetingField.value;
+      customGreeting.parentElement.hidden = !custom;
+      customGreeting.required = custom;
+      const text = customGreeting.value.trim().replace(/,+$/, "").trim();
+      const greeting = greetingField.value || (text ? `${text},` : defaultGreeting);
+      if (greeting !== previousGreeting) {
+        closingField.value = closingField.value.replace(previousGreeting, () => greeting);
+        previousGreeting = greeting;
+      }
+      return greeting;
+    }
 
     function setToday() {
       const today = new Date();
@@ -312,12 +400,18 @@
       const signerTitle = value("signerTitle");
       const signerName = value("signerName");
 
-      showText("delivery", [value("delivery"), value("notice")].filter(Boolean).join("\n"));
+      const deliveryLines = ["delivery", "notice"].map((name) => {
+        const choice = value(name);
+        const custom = form.elements.namedItem(name + "Custom");
+        custom.parentElement.hidden = choice !== "custom";
+        return choice === "custom" ? custom.value.trim() : choice;
+      });
+      showText("delivery", deliveryLines.filter(Boolean).join("\n"));
       showText("date", dateLine);
       showText("recipient", [value("recipient"), value("recipientDetails")].filter(Boolean).join("\n"));
       showText("reference", reference && `N/Réf. : ${reference}`);
       showText("subject", subject && `Objet : ${subject}`);
-      showText("greeting", value("greeting"));
+      showText("greeting", syncGreeting());
       showText("body", value("body"));
       showText("closing", value("closing"));
       showText("signer-title", signerTitle);
@@ -326,7 +420,9 @@
       showText("attachments", attachments && `p. j. : ${attachments}`);
       showText("copies", copies && `c. c. : ${copies}`);
       document.getElementById("preview-annotations").hidden = !attachments && !copies;
-      showText("facility", value("facility"));
+      const useUrgence = value("facilityPreset") === "urgence";
+      form.elements.namedItem("facility").parentElement.hidden = useUrgence;
+      showText("facility", useUrgence ? urgenceAddress : value("facility"));
     }
 
     form.addEventListener("input", renderLetter);
@@ -347,12 +443,14 @@
 
     document.getElementById("new-letter").addEventListener("click", () => {
       const changed = [...form.elements].some((field) =>
-        field.name && !reusableFields.includes(field.name) && field.value !== field.defaultValue
+        field.name && !reusableFields.includes(field.name) &&
+        field.value !== (field instanceof HTMLSelectElement ? field.options[0].value : field.defaultValue)
       );
       if (changed && !window.confirm("Effacer le contenu de cette lettre et commencer une nouvelle lettre?")) return;
 
       const sender = reusableFields.map((name) => form.elements.namedItem(name).value);
       form.reset();
+      previousGreeting = defaultGreeting;
       reusableFields.forEach((name, index) => { form.elements.namedItem(name).value = sender[index]; });
       setToday();
       renderLetter();
@@ -360,7 +458,12 @@
     });
 
     window.addEventListener("pageshow", renderLetter);
-    window.addEventListener("beforeprint", renderLetter);
+    window.addEventListener("beforeprint", () => {
+      renderLetter();
+      const spacer = document.querySelector(".sheet > .letter-footer").cloneNode(true);
+      spacer.querySelector("[id]").removeAttribute("id");
+      document.querySelector(".footer-space").replaceChildren(spacer);
+    });
     setToday();
     renderLetter();
   </script>

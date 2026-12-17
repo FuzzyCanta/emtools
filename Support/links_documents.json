@@ -261,7 +261,8 @@
       "allergie",
       "protection",
       "scan",
-      "renal"
+      "renal",
+      "Protocole"
     ],
     "targetBlank": true,
     "description": ""
@@ -339,35 +340,7 @@
     "description": ""
   },
   {
-    "title": "Asthme PED - HOSPIT",
-    "href": "Support/asthmepedhospit.pdf",
-    "section": "HCSL",
-    "category": "Pédiatrie",
-    "sectionOrder": 10,
-    "tags": [
-      "Ped",
-      "Bronchospasme",
-      "inhalo",
-      "Asthme"
-    ],
-    "targetBlank": true,
-    "description": "Protocole d'hospitalisation"
-  },
-  {
-    "title": "Bronchiolite - HOSPIT",
-    "href": "Support/bronchiolite.pdf",
-    "section": "HCSL",
-    "category": "Pédiatrie",
-    "sectionOrder": 10,
-    "tags": [
-      "Pediatrie",
-      "inhalo"
-    ],
-    "targetBlank": true,
-    "description": "Protocole d'hospitalisation"
-  },
-  {
-    "title": "Cellulite/Adénite pédiatrique - EXTERNE",
+    "title": "EXTERNE - Cellulite/Adénite pédiatrique",
     "href": "Support/cellulitepedleg.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -384,19 +357,7 @@
     "description": "Ordonnance de suivi en MDJ"
   },
   {
-    "title": "Gastro pédiatrique - HOSPIT",
-    "href": "Support/gevpedhospit.pdf",
-    "section": "HCSL",
-    "category": "Pédiatrie",
-    "sectionOrder": 10,
-    "tags": [
-      "Gastroentérite"
-    ],
-    "targetBlank": true,
-    "description": "Protocole d'hospitalisation"
-  },
-  {
-    "title": "OMA - EXTERNE",
+    "title": "EXTERNE - OMA",
     "href": "Support/oma3-18po.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -411,7 +372,7 @@
     "description": "Ordonnance externe"
   },
   {
-    "title": "OMA réfractaire - EXTERNE",
+    "title": "EXTERNE - OMA réfractaire",
     "href": "Support/omarefractaire.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -426,23 +387,7 @@
     "description": "Ordonnance de suivi en MDJ"
   },
   {
-    "title": "PNA pédiatrique - HOSPIT",
-    "href": "Support/pnapedhospit.pdf",
-    "section": "HCSL",
-    "category": "Pédiatrie",
-    "sectionOrder": 10,
-    "tags": [
-      "Pyélonéphrite",
-      "pyelonephrite",
-      "pediatrie",
-      "urinaire",
-      "hospit"
-    ],
-    "targetBlank": true,
-    "description": "Protocole d'hospitalisation"
-  },
-  {
-    "title": "PNA pédiatrique IV - EXTERNE",
+    "title": "EXTERNE - PNA pédiatrique IV",
     "href": "Support/pna2-18iv.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -460,7 +405,7 @@
     "description": "Ordonnance de suivi en MDJ"
   },
   {
-    "title": "PNA pédiatrique ORALE - EXTERNE",
+    "title": "EXTERNE - PNA pédiatrique ORALE",
     "href": "Support/pna2-18po.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -478,7 +423,63 @@
     "description": "Ordonnance de suivi en MDJ"
   },
   {
-    "title": "Pneumonie pédiatrique - HOSPIT",
+    "title": "HOSPIT - Asthme PED",
+    "href": "Support/asthmepedhospit.pdf",
+    "section": "HCSL",
+    "category": "Pédiatrie",
+    "sectionOrder": 10,
+    "tags": [
+      "Ped",
+      "Bronchospasme",
+      "inhalo",
+      "Asthme"
+    ],
+    "targetBlank": true,
+    "description": "Protocole d'hospitalisation"
+  },
+  {
+    "title": "HOSPIT - Bronchiolite",
+    "href": "Support/bronchiolite.pdf",
+    "section": "HCSL",
+    "category": "Pédiatrie",
+    "sectionOrder": 10,
+    "tags": [
+      "Pediatrie",
+      "inhalo"
+    ],
+    "targetBlank": true,
+    "description": "Protocole d'hospitalisation"
+  },
+  {
+    "title": "HOSPIT - Gastro pédiatrique",
+    "href": "Support/gevpedhospit.pdf",
+    "section": "HCSL",
+    "category": "Pédiatrie",
+    "sectionOrder": 10,
+    "tags": [
+      "Gastroentérite"
+    ],
+    "targetBlank": true,
+    "description": "Protocole d'hospitalisation"
+  },
+  {
+    "title": "HOSPIT - PNA pédiatrique",
+    "href": "Support/pnapedhospit.pdf",
+    "section": "HCSL",
+    "category": "Pédiatrie",
+    "sectionOrder": 10,
+    "tags": [
+      "Pyélonéphrite",
+      "pyelonephrite",
+      "pediatrie",
+      "urinaire",
+      "hospit"
+    ],
+    "targetBlank": true,
+    "description": "Protocole d'hospitalisation"
+  },
+  {
+    "title": "HOSPIT - Pneumonie pédiatrique",
     "href": "Support/pneumoniepedhospit.pdf",
     "section": "HCSL",
     "category": "Pédiatrie",
@@ -520,10 +521,24 @@
     "description": ""
   },
   {
+    "title": "Acetaminophen plotter",
+    "href": "acetaminophen_plotter.html",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
+    "sectionOrder": 20,
+    "tags": [
+      "NAC",
+      "Acetaminophene",
+      "APAP"
+    ],
+    "targetBlank": false,
+    "description": ""
+  },
+  {
     "title": "Acid-Base Calculator",
     "href": "acid_base_tox_V1.html",
-    "section": "Calculateurs",
-    "category": "",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
     "sectionOrder": 20,
     "tags": [
       "Acid-base",
@@ -534,10 +549,10 @@
     "description": ""
   },
   {
-    "title": "Date calculator",
+    "title": "Calculateur de date/DPA",
     "href": "date_calculator_v2.html",
-    "section": "Calculateurs",
-    "category": "",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
     "sectionOrder": 20,
     "tags": [
       "Dates",
@@ -547,69 +562,10 @@
     "description": ""
   },
   {
-    "title": "Pediatric ED Rx calculator",
-    "href": "pediatric_rx_calculator.html",
-    "section": "Calculateurs",
-    "category": "",
-    "sectionOrder": 20,
-    "tags": [
-      "Pediatrie",
-      "Rx",
-      "Poids",
-      "Urgence"
-    ],
-    "targetBlank": true,
-    "description": "Posologies pediatriques frequentes a l'urgence selon le poids."
-  },
-  {
-    "title": "Pediatric Quick Reference",
-    "href": "pediatric_quick_reference.html",
-    "section": "Calculateurs",
-    "category": "",
-    "sectionOrder": 20,
-    "tags": [
-      "Pédiatrie",
-      "Rx",
-      "Poids",
-      "Solutés"
-    ],
-    "targetBlank": true,
-    "description": "Antalgiques, antibiothérapie de l’otite moyenne aiguë, solutés d’entretien et poids pour l’âge."
-  },
-  {
-    "title": "Pregnancy Calculator",
-    "href": "PDDC.html",
-    "section": "Calculateurs",
-    "category": "",
-    "sectionOrder": 20,
-    "tags": [
-      "EDD",
-      "US",
-      "LMP",
-      "Grossesse"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Rx dose converter",
-    "href": "convdose.html",
-    "section": "Calculateurs",
-    "category": "",
-    "sectionOrder": 20,
-    "tags": [
-      "Dose",
-      "Rx",
-      "Conversion"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Unit converter",
+    "title": "Convertisseur d'unité",
     "href": "unitconverter.html",
-    "section": "Calculateurs",
-    "category": "",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
     "sectionOrder": 20,
     "tags": [
       "Height",
@@ -621,57 +577,73 @@
     "description": ""
   },
   {
-    "title": "Algorithme Lombalgie - Choisir avec soins",
-    "href": "https://choisiravecsoinquebec.ca/outils-et-ressources/prescriptions-non-pharmacologiques/#:~:text=Lombalgie",
-    "section": "Info Patient",
-    "category": "Choisir avec soins",
-    "sectionOrder": 30,
+    "title": "Éditeur de lettre",
+    "href": "editeur_lettre.html",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
+    "sectionOrder": 20,
     "tags": [
-      "Lombalgie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
+      "Lettre",
+      "éditeur",
+      "editeur",
+      "template"
+    ],
+    "targetBlank": true,
+    "description": "Éditeur de lettre - Norme Santé Québec"
+  },
+  {
+    "title": "Justification d'absence",
+    "href": "lettreabsence.html",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
+    "sectionOrder": 20,
+    "tags": [
+      "Absence",
+      "Lettre",
+      "HSCM"
     ],
     "targetBlank": true,
     "description": ""
   },
   {
-    "title": "Insomnia - Choosing wisely",
-    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/03/Insomnia_EN_FINAL.pdf",
-    "section": "Info Patient",
-    "category": "Choisir avec soins",
-    "sectionOrder": 30,
+    "title": "Prescripteur externe",
+    "href": "Prescription_externe.html",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
+    "sectionOrder": 20,
     "tags": [
-      "Insomnie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
+      "Prescription",
+      "Externe",
+      "HSCM"
     ],
     "targetBlank": true,
     "description": ""
   },
   {
-    "title": "Insomnie - Choisir avec soins",
-    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/03/Insomnie_FR_-FINAL.pdf",
-    "section": "Info Patient",
-    "category": "Choisir avec soins",
-    "sectionOrder": 30,
+    "title": "Rx dose converter",
+    "href": "convdose.html",
+    "section": "Outils de travail",
+    "category": "Outils de travail",
+    "sectionOrder": 20,
     "tags": [
-      "Insomnie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
+      "Dose",
+      "Rx",
+      "Conversion"
     ],
     "targetBlank": true,
     "description": ""
   },
   {
-    "title": "Lombalgie - Choisir avec soins",
-    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/09/Prescription-non-pharmacologique-lombalgie.pdf",
+    "title": "Allergie à la pénicilline",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-02/1023-1-allergie-a-la-penicilline.pdf",
     "section": "Info Patient",
-    "category": "Choisir avec soins",
+    "category": "Allergies",
     "sectionOrder": 30,
     "tags": [
-      "Lombalgie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
+      "Penicilline",
+      "allergie",
+      "provocation",
+      "allergologie"
     ],
     "targetBlank": true,
     "description": ""
@@ -680,7 +652,7 @@
     "title": "Acouphène",
     "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-08/99-3-acouphenes.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Audition",
     "sectionOrder": 30,
     "tags": [
       "Acouphene",
@@ -693,54 +665,10 @@
     "description": ""
   },
   {
-    "title": "Allergie à la pénicilline",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-02/1023-1-allergie-a-la-penicilline.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Penicilline",
-      "allergie",
-      "provocation",
-      "allergologie"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Anémie",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/814-1-anemie.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Anemie",
-      "sang",
-      "fer",
-      "alimentation"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Cellulite infectieuse",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-03/399-2-soigner-une-infection-de-la-peau-cellulite-infectieuse_0.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Cellulite",
-      "infection",
-      "peau"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
     "title": "Céphalée médicamenteuse",
     "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/109-3-cephalee-medicamenteuse.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Céphalées",
     "sectionOrder": 30,
     "tags": [
       "Céphalée",
@@ -755,77 +683,30 @@
     "description": ""
   },
   {
-    "title": "Coliques néphrétiques",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-08/639-1-Colique-nephretique.pdf",
+    "title": "Prévenir la migraine",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/116-3-migraine-reduire-les-crises-par-vos-habuitudes-de-vie.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Céphalées",
     "sectionOrder": 30,
     "tags": [
-      "Coliques",
-      "nephretique",
-      "rein",
-      "lithiase",
-      "pierres"
+      "Prevention",
+      "migraine",
+      "céphalée",
+      "cephalee"
     ],
     "targetBlank": true,
     "description": ""
   },
   {
-    "title": "Constipation",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/326-3-des_moyens_pour_combattre_la_constipation_0.pdf",
+    "title": "Algorithme Lombalgie - Choisir avec soins",
+    "href": "https://choisiravecsoinquebec.ca/outils-et-ressources/prescriptions-non-pharmacologiques/#:~:text=Lombalgie",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Douleur au dos",
     "sectionOrder": 30,
     "tags": [
-      "Constipation",
-      "selles",
-      "alimentation"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Diverticulite",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-11/994-1-diverticulite.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Diverticulite",
-      "abdominale",
-      "douleur",
-      "alimentation"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Douleur à la vulve",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/186-3-les-douleurs-a-la-vulve-au-perinee-et-au-vagin.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Vulvodynie",
-      "perine",
-      "périné",
-      "douleur",
-      "vagin",
-      "menopause",
-      "femme"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Douleur chroniques",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-07/505-1-vivre-avec-une-douleur-chronique.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Douleur",
-      "chronique"
+      "Lombalgie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
     ],
     "targetBlank": true,
     "description": ""
@@ -834,7 +715,7 @@
     "title": "Douleur dorsale - Exercices",
     "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-09/867-1-avoir-un-dos-en-bonne-sante-grace-a-l-activite-physique.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Douleur au dos",
     "sectionOrder": 30,
     "tags": [
       "Dorsalgie",
@@ -847,70 +728,10 @@
     "description": ""
   },
   {
-    "title": "Épistaxis",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2026-03/1305-1-quoi-faire-quand-on-saigne%20du%20nez-arreter-une-epistaxis.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Saignement",
-      "nez",
-      "épistaxis"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Fibrillation auriculaire",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-04/1086-1-fibrillation-auriculaire.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Fibrillation",
-      "afib",
-      "FAP"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Fissure anale",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/715-1-coupure-a-l-anus.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Fissure",
-      "anale",
-      "anus",
-      "coupure",
-      "constipation"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Hématurie macroscopique",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-03/1063-1-avoir-du-sang-dans-les-urines-l-hematurie-macroscopique.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Hematurie",
-      "sang",
-      "urine",
-      "rein",
-      "uro"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
     "title": "Hernie discale",
     "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/424-2-hernie-discale.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Douleur au dos",
     "sectionOrder": 30,
     "tags": [
       "Hernie",
@@ -923,332 +744,18 @@
     "description": ""
   },
   {
-    "title": "Hygiène nasale - Adulte",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/1126-1-hygiene-nasale.pdf",
+    "title": "Lombalgie - Choisir avec soins",
+    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/09/Prescription-non-pharmacologique-lombalgie.pdf",
     "section": "Info Patient",
-    "category": "Fiche patients CHUM",
+    "category": "Douleur au dos",
     "sectionOrder": 30,
     "tags": [
-      "Nez",
-      "nasale",
-      "sinus",
-      "rince"
+      "Lombalgie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
     ],
     "targetBlank": true,
     "description": ""
-  },
-  {
-    "title": "Hypotension orthostatique",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-08/506-1-la-baisse-de-pression-quand-on-se-leve-hypotension-orthostatique.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "HTO",
-      "hypotension",
-      "orthostatique",
-      "chute de pression",
-      "syncope"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Incontinence urinaire - Femme",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-08/133-4-Prevenir-et-traiter-incontinence-urinaire-femme.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Incontinence",
-      "urinaire",
-      "femme"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Incontinence urinaire - Hommes",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-08/239-4-Prevenir-et-traiter-incontinence-urinaire-chez-homme.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Incontinence",
-      "urinaire",
-      "homme"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Incontinence urinaire - Personnes âgées",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/566-2-incontinence-urinaire-chez-la-personne-ainee-exercices-et-traitements.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Exercices",
-      "incontinence",
-      "agee",
-      "urinaire",
-      "urine"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Insomnie",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-09/229-2-insomnie.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Insomnie",
-      "sommeil"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Paralysie de Bell",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-09/1150-1-paralysie-de-Bell.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Bell",
-      "paralysie",
-      "fiche patient",
-      "info",
-      "patient"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Pierres aux reins",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-10/638-1-pierres-aux-reins-calculs-renaux.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Pierre",
-      "lithiases",
-      "reins",
-      "colique",
-      "néphrétique",
-      "nephretique"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Précaution post-sevrage",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-04/259-3-retour-a-la-maison-apres-un-sevrage.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Sevrage",
-      "alcool",
-      "conduite",
-      "convulsion"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Prendre soins de mon plâtre",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-11/52-4-prendre-soin-de-mon-membre-platre.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Plâtre",
-      "platre",
-      "attelle",
-      "fracture",
-      "soins",
-      "orthopédie",
-      "orthopedie"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Prendre soins des cicatrices",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-09/137-3-prendre-soin-de-mes-cicatrices-par-le-massage.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Cicatrice",
-      "massage",
-      "adhérence",
-      "soins de peau",
-      "peau",
-      "plaie"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Prévenir la migraine",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/116-3-migraine-reduire-les-crises-par-vos-habuitudes-de-vie.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Prevention",
-      "migraine",
-      "céphalée",
-      "cephalee"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Prurit anal",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/858-1-demangeaisons-a-l-anus-ou-prurit-anal.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Demangeaison",
-      "démangeaison",
-      "anus",
-      "anal",
-      "prurit"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Rhizarthrose",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-08/1184-la-rhizarthrose.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Pouce",
-      "douleur",
-      "arthrose",
-      "rizarthrose",
-      "rhizarthrose"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Sécheresse vaginale",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/934-1-la-secheresse-vaginale.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Sécheresse",
-      "secheresse",
-      "vaginisme",
-      "vaginale",
-      "ménopause",
-      "menopause"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Sinusite chronique",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/1127-1-sinusite-chronique.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Sinusite",
-      "chronique",
-      "sinus"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Soins de la bouche",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-12/1263-1-garder-sa-bouche-en-sante.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Bouche",
-      "dents",
-      "dentiers",
-      "soins de bouche",
-      "haleine"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Soins de sonde",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-02/407-2-prendre-soins-d-une-sonde-dans-la-vessie.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Sonde",
-      "soins",
-      "vésicale",
-      "vesicale",
-      "cathéter",
-      "catheter"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Soins post-sédation",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-03/15_4_4005013_retour_a_la_maison_apres_26_fin_2022-11-30.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients CHUM",
-    "sectionOrder": 30,
-    "tags": [
-      "Sédation",
-      "sedation",
-      "analgésie",
-      "analgesie",
-      "soins post"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "TCC < 2 ans (En)",
-    "href": "Support/TCC2yo_en.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients HSJ",
-    "sectionOrder": 30,
-    "tags": [
-      "TCCL",
-      "Trauma",
-      "Clinicien",
-      "Ped"
-    ],
-    "targetBlank": true,
-    "description": "Version anglaise"
-  },
-  {
-    "title": "TCC < 2 ans (Fr)",
-    "href": "Support/TCC2yo.pdf",
-    "section": "Info Patient",
-    "category": "Fiche patients HSJ",
-    "sectionOrder": 30,
-    "tags": [
-      "TCCL",
-      "Trauma",
-      "Clinicien",
-      "Ped"
-    ],
-    "targetBlank": true,
-    "description": "Version française"
   },
   {
     "title": "Soigner une gastroenterite à la maison",
@@ -1260,6 +767,53 @@
       "Soins",
       "Gastroenterite",
       "Patient"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Diverticulite",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-11/994-1-diverticulite.pdf",
+    "section": "Info Patient",
+    "category": "Gastrointestinal",
+    "sectionOrder": 30,
+    "tags": [
+      "Diverticulite",
+      "abdominale",
+      "douleur",
+      "alimentation"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Fissure anale",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/715-1-coupure-a-l-anus.pdf",
+    "section": "Info Patient",
+    "category": "Gastrointestinal",
+    "sectionOrder": 30,
+    "tags": [
+      "Fissure",
+      "anale",
+      "anus",
+      "coupure",
+      "constipation"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Prurit anal",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/858-1-demangeaisons-a-l-anus-ou-prurit-anal.pdf",
+    "section": "Info Patient",
+    "category": "Gastrointestinal",
+    "sectionOrder": 30,
+    "tags": [
+      "Demangeaison",
+      "démangeaison",
+      "anus",
+      "anal",
+      "prurit"
     ],
     "targetBlank": true,
     "description": ""
@@ -1306,15 +860,31 @@
     "description": ""
   },
   {
-    "title": "Dépliant TCCL",
-    "href": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Traumatologie/INESSS_Depliant_TCCL_INESSS.pdf",
+    "title": "Cellulite infectieuse",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-03/399-2-soigner-une-infection-de-la-peau-cellulite-infectieuse_0.pdf",
     "section": "Info Patient",
-    "category": "INESSS",
+    "category": "Infections",
     "sectionOrder": 30,
     "tags": [
-      "TCCL",
-      "Trauma",
-      "Patient"
+      "Cellulite",
+      "infection",
+      "peau"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Rhizarthrose",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-08/1184-la-rhizarthrose.pdf",
+    "section": "Info Patient",
+    "category": "MSK",
+    "sectionOrder": 30,
+    "tags": [
+      "Pouce",
+      "douleur",
+      "arthrose",
+      "rizarthrose",
+      "rhizarthrose"
     ],
     "targetBlank": true,
     "description": ""
@@ -1352,6 +922,432 @@
     "description": ""
   },
   {
+    "title": "Prendre soins de mon plâtre",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-11/52-4-prendre-soin-de-mon-membre-platre.pdf",
+    "section": "Info Patient",
+    "category": "Post-procédure",
+    "sectionOrder": 30,
+    "tags": [
+      "Plâtre",
+      "platre",
+      "attelle",
+      "fracture",
+      "soins",
+      "orthopédie",
+      "orthopedie"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Prendre soins des cicatrices",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-09/137-3-prendre-soin-de-mes-cicatrices-par-le-massage.pdf",
+    "section": "Info Patient",
+    "category": "Post-procédure",
+    "sectionOrder": 30,
+    "tags": [
+      "Cicatrice",
+      "massage",
+      "adhérence",
+      "soins de peau",
+      "peau",
+      "plaie"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Soins post-sédation",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-03/15_4_4005013_retour_a_la_maison_apres_26_fin_2022-11-30.pdf",
+    "section": "Info Patient",
+    "category": "Post-procédure",
+    "sectionOrder": 30,
+    "tags": [
+      "Sédation",
+      "sedation",
+      "analgésie",
+      "analgesie",
+      "soins post"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Anémie",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/814-1-anemie.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Anemie",
+      "sang",
+      "fer",
+      "alimentation"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Constipation",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/326-3-des_moyens_pour_combattre_la_constipation_0.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Constipation",
+      "selles",
+      "alimentation"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Douleur à la vulve",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/186-3-les-douleurs-a-la-vulve-au-perinee-et-au-vagin.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Vulvodynie",
+      "perine",
+      "périné",
+      "douleur",
+      "vagin",
+      "menopause",
+      "femme"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Douleur chroniques",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-07/505-1-vivre-avec-une-douleur-chronique.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Douleur",
+      "chronique"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Épistaxis",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2026-03/1305-1-quoi-faire-quand-on-saigne%20du%20nez-arreter-une-epistaxis.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Saignement",
+      "nez",
+      "épistaxis"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Fibrillation auriculaire",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-04/1086-1-fibrillation-auriculaire.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Fibrillation",
+      "afib",
+      "FAP"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Hygiène nasale - Adulte",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/1126-1-hygiene-nasale.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Nez",
+      "nasale",
+      "sinus",
+      "rince"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Hypotension orthostatique",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-08/506-1-la-baisse-de-pression-quand-on-se-leve-hypotension-orthostatique.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "HTO",
+      "hypotension",
+      "orthostatique",
+      "chute de pression",
+      "syncope"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Paralysie de Bell",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-09/1150-1-paralysie-de-Bell.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Bell",
+      "paralysie",
+      "fiche patient",
+      "info",
+      "patient"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Sécheresse vaginale",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-09/934-1-la-secheresse-vaginale.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Sécheresse",
+      "secheresse",
+      "vaginisme",
+      "vaginale",
+      "ménopause",
+      "menopause"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Sinusite chronique",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2024-01/1127-1-sinusite-chronique.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Sinusite",
+      "chronique",
+      "sinus"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Soins de la bouche",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2025-12/1263-1-garder-sa-bouche-en-sante.pdf",
+    "section": "Info Patient",
+    "category": "Problèmes courants",
+    "sectionOrder": 30,
+    "tags": [
+      "Bouche",
+      "dents",
+      "dentiers",
+      "soins de bouche",
+      "haleine"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Insomnia - Choosing wisely",
+    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/03/Insomnia_EN_FINAL.pdf",
+    "section": "Info Patient",
+    "category": "Sommeil",
+    "sectionOrder": 30,
+    "tags": [
+      "Insomnie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Insomnie",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2021-09/229-2-insomnie.pdf",
+    "section": "Info Patient",
+    "category": "Sommeil",
+    "sectionOrder": 30,
+    "tags": [
+      "Insomnie",
+      "sommeil"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Insomnie - Choisir avec soins",
+    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/03/Insomnie_FR_-FINAL.pdf",
+    "section": "Info Patient",
+    "category": "Sommeil",
+    "sectionOrder": 30,
+    "tags": [
+      "Insomnie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Précaution post-sevrage",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-04/259-3-retour-a-la-maison-apres-un-sevrage.pdf",
+    "section": "Info Patient",
+    "category": "Toxicologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Sevrage",
+      "alcool",
+      "conduite",
+      "convulsion"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Dépliant TCCL",
+    "href": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Traumatologie/INESSS_Depliant_TCCL_INESSS.pdf",
+    "section": "Info Patient",
+    "category": "Trauma",
+    "sectionOrder": 30,
+    "tags": [
+      "TCCL",
+      "Trauma",
+      "Patient"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "TCC < 2 ans (En)",
+    "href": "Support/TCC2yo_en.pdf",
+    "section": "Info Patient",
+    "category": "Trauma",
+    "sectionOrder": 30,
+    "tags": [
+      "TCCL",
+      "Trauma",
+      "Clinicien",
+      "Ped"
+    ],
+    "targetBlank": true,
+    "description": "Version anglaise"
+  },
+  {
+    "title": "TCC < 2 ans (Fr)",
+    "href": "Support/TCC2yo.pdf",
+    "section": "Info Patient",
+    "category": "Trauma",
+    "sectionOrder": 30,
+    "tags": [
+      "TCCL",
+      "Trauma",
+      "Clinicien",
+      "Ped"
+    ],
+    "targetBlank": true,
+    "description": "Version française"
+  },
+  {
+    "title": "Coliques néphrétiques",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-08/639-1-Colique-nephretique.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Coliques",
+      "nephretique",
+      "rein",
+      "lithiase",
+      "pierres"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Hématurie macroscopique",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2023-03/1063-1-avoir-du-sang-dans-les-urines-l-hematurie-macroscopique.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Hematurie",
+      "sang",
+      "urine",
+      "rein",
+      "uro"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Incontinence urinaire - Femme",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-08/133-4-Prevenir-et-traiter-incontinence-urinaire-femme.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Incontinence",
+      "urinaire",
+      "femme"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Incontinence urinaire - Hommes",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-08/239-4-Prevenir-et-traiter-incontinence-urinaire-chez-homme.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Incontinence",
+      "urinaire",
+      "homme"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Incontinence urinaire - Personnes âgées",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-12/566-2-incontinence-urinaire-chez-la-personne-ainee-exercices-et-traitements.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Exercices",
+      "incontinence",
+      "agee",
+      "urinaire",
+      "urine"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Pierres aux reins",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2022-10/638-1-pierres-aux-reins-calculs-renaux.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Pierre",
+      "lithiases",
+      "reins",
+      "colique",
+      "néphrétique",
+      "nephretique"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
     "title": "Prendre soins de sa sonde urinaire",
     "href": "https://cdn.ciusssnordmtl.ca/Fichiers/07Usagers_Visiteurs/Fiches_usagers/CIUSSS-407_1_Prendre_soin_d_une_sonde_final-Protege.pdf",
     "section": "Info Patient",
@@ -1361,6 +1357,23 @@
       "Soins",
       "Sonde",
       "Patient"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Soins de sonde",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-02/407-2-prendre-soins-d-une-sonde-dans-la-vessie.pdf",
+    "section": "Info Patient",
+    "category": "Urologie",
+    "sectionOrder": 30,
+    "tags": [
+      "Sonde",
+      "soins",
+      "vésicale",
+      "vesicale",
+      "cathéter",
+      "catheter"
     ],
     "targetBlank": true,
     "description": ""
@@ -1513,19 +1526,6 @@
     "description": ""
   },
   {
-    "title": "Guide antibio",
-    "href": "https://www.ciusssnordmtl.ca/zone-des-professionnels/medecins/guide-dantibiotherapie-empirique",
-    "section": "Ressources cliniques",
-    "category": "HSCM",
-    "sectionOrder": 40,
-    "tags": [
-      "Antibiotherapie",
-      "HSCM"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
     "title": "Algorithme TCCL",
     "href": "https://www.inesss.qc.ca/fileadmin/doc/INESSS/Rapports/Traumatologie/Algo_decisionnel_TCCL_Adulte_2021.pdf",
     "section": "Ressources cliniques",
@@ -1535,6 +1535,19 @@
       "TCCL",
       "Trauma",
       "Clinicien"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Guide antibio",
+    "href": "https://www.ciusssnordmtl.ca/zone-des-professionnels/medecins/guide-dantibiotherapie-empirique",
+    "section": "Ressources cliniques",
+    "category": "Médicaments",
+    "sectionOrder": 40,
+    "tags": [
+      "Antibiotherapie",
+      "HSCM"
     ],
     "targetBlank": true,
     "description": ""
@@ -1565,20 +1578,6 @@
       "Reference"
     ],
     "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Acetaminophen plotter",
-    "href": "acetaminophen_plotter.html",
-    "section": "Ressources cliniques",
-    "category": "Toxicologie",
-    "sectionOrder": 40,
-    "tags": [
-      "NAC",
-      "Acetaminophene",
-      "APAP"
-    ],
-    "targetBlank": false,
     "description": ""
   },
   {
@@ -1681,49 +1680,6 @@
     ],
     "targetBlank": true,
     "description": "Extranet"
-  },
-  {
-    "title": "Justification d'absence",
-    "href": "lettreabsence.html",
-    "section": "Prescripteur",
-    "category": "",
-    "sectionOrder": 50,
-    "tags": [
-      "Absence",
-      "Lettre",
-      "HSCM"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Éditeur de lettres",
-    "href": "editeur_lettre.html",
-    "section": "Prescripteur",
-    "category": "",
-    "sectionOrder": 50,
-    "tags": [
-      "Lettre",
-      "Correspondance",
-      "Santé Québec",
-      "Laval"
-    ],
-    "targetBlank": true,
-    "description": "Rédaction et impression de lettres sur le gabarit de Santé Québec Laval."
-  },
-  {
-    "title": "Prescripteur externe",
-    "href": "Prescription_externe.html",
-    "section": "Prescripteur",
-    "category": "",
-    "sectionOrder": 50,
-    "tags": [
-      "Prescription",
-      "Externe",
-      "HSCM"
-    ],
-    "targetBlank": true,
-    "description": ""
   },
   {
     "title": "Affiche - Explication pour le travailleur",
@@ -2126,7 +2082,7 @@
     "title": "Ajustement de débit sans pompes",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Annexe-3-Tableaux-des-debits-dadministration-en-mL-h-en.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 69,
     "tags": [
       "Medicaments",
@@ -2141,7 +2097,7 @@
     "title": "Principaux électrolytes ou additifs",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Annexe-1-Tableau-des-principaux-electrolytes-ou-additifs.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 69,
     "tags": [
       "Medicaments",
@@ -2156,7 +2112,7 @@
     "title": "Protocole extravasation",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Annexe-2-Algorithme-pour-la-prise-en-charge-de-lextravasation-de.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 69,
     "tags": [
       "Medicaments",
@@ -2171,7 +2127,7 @@
     "title": "ACÉTATE DE SODIUM",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Acetate-de-sodium-1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2186,7 +2142,7 @@
     "title": "ACÉTYLCYSTÉINE (Mucomyst md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Acetylcysteine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2201,7 +2157,7 @@
     "title": "ACIDE FOLINIQUE (Leucovorin md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Acide-folinique-Leucovorinmd-1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2216,7 +2172,7 @@
     "title": "ACIDE FOLIQUE (Folvite md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Acide-folinique-Folvitemd-1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2231,7 +2187,7 @@
     "title": "ACIDE TRANEXAMIQUE (Cyklokapron md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Acide-tranexamique.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2246,7 +2202,7 @@
     "title": "ADÉNOSINE (Adenocard md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Adenosine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2261,7 +2217,7 @@
     "title": "ALTÉPLASE (Activase md) (Embolie pulmonaire)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Alteplase-embolie-pulmonaire.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2276,7 +2232,7 @@
     "title": "ALTÉPLASE (Activase md) (Valve mécanique)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Alteplase-valve-mecanique.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2291,7 +2247,7 @@
     "title": "AMINOPHYLLINE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Aminophylline.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2306,7 +2262,7 @@
     "title": "AMIODARONE (Cordarone md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Amiodarone.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2321,7 +2277,7 @@
     "title": "ANTICORPS SPÉCIFIQUES DIGOXINE (DigiFab md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Fragments-danticorps-specifiques-de-la-digoxine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2336,7 +2292,7 @@
     "title": "ARGATROBAN (Argatroban md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Argatroban.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2351,7 +2307,7 @@
     "title": "ATROPINE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Atropine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2366,7 +2322,7 @@
     "title": "BICARBONATE DE SODIUM (NaHCO3)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Bicarbonate-de-sodium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2381,7 +2337,7 @@
     "title": "BIVALIRUDINE (Angiomax md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Bivalirudine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2396,7 +2352,7 @@
     "title": "BLEU DE MÉTHYLÈNE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Bleu-de-methylene-1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2411,7 +2367,7 @@
     "title": "CALCIUM (CHLORURE)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Calcium-chlorure.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2426,7 +2382,7 @@
     "title": "CALCIUM (gluconate)",
     "href": "https://www.iucpq.ca/app/uploads/2025/11/Calcium-gluconate.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2441,7 +2397,7 @@
     "title": "CANGRELOR (Kengrexal md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/12/Cangrelor.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2456,7 +2412,7 @@
     "title": "CISATRACURIUM (Nimbex md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Cisatracurium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2471,7 +2427,7 @@
     "title": "CLÉVIDIPINE (Cleviprex md)",
     "href": "https://www.iucpq.ca/app/uploads/2025/11/Clevidipine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2486,7 +2442,7 @@
     "title": "DANTROLÈNE SODIQUE (Dantrium md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Dantrolene-sodique.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2501,7 +2457,7 @@
     "title": "DEFEROXAMINE (Desferal md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Deferoxamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2516,7 +2472,7 @@
     "title": "DESMOPRESSINE (DDAVP md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Desmopressine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2531,7 +2487,7 @@
     "title": "DEXMÉDÉTOMIDINE (Precedex md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Dexmedetomidine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2546,7 +2502,7 @@
     "title": "DIGOXINE (Lanoxin md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Digoxine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2561,7 +2517,7 @@
     "title": "DILTIAZEM (Cardizem md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Diltiazem.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2576,7 +2532,7 @@
     "title": "DOBUTAMINE (Dobutrex md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Dobutamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2591,7 +2547,7 @@
     "title": "DOPAMINE (Intropin md, Révimine md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Dopamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2606,7 +2562,7 @@
     "title": "ÉMULSION LIPIDIQUE (SMOFlipid md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Emulsion-lipidique.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2621,7 +2577,7 @@
     "title": "ÉNALAPRIL (Vasotec I.V. md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Enalapril.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2636,7 +2592,7 @@
     "title": "ÉPHÉDRINE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Ephedrine-1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2651,7 +2607,7 @@
     "title": "ÉPINÉPHRINE, adrénaline",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Epinephrine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2666,7 +2622,7 @@
     "title": "EPTIFIBATIDE (Integrilin md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Eptifibatide.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2681,7 +2637,7 @@
     "title": "ESMOLOL (Brevibloc md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Esmolol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2696,7 +2652,7 @@
     "title": "ÉTOMIDATE (Tomvi md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Etomidate.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2711,7 +2667,7 @@
     "title": "FENTANYL (Sublimaze md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Fentanyl.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2726,7 +2682,7 @@
     "title": "FLUMAZÉNIL (Anexate md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Flumazenil.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2741,7 +2697,7 @@
     "title": "FOMÉPIZOLE (Antizol md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Fomepizole.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2756,7 +2712,7 @@
     "title": "FUROSÉMIDE (Lasix md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Furosemide.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2771,7 +2727,7 @@
     "title": "HYDRALAZINE (Aprésoline md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/hydralazine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2786,7 +2742,7 @@
     "title": "HYDROMORPHONE (Dilaudid md)",
     "href": "https://www.iucpq.ca/app/uploads/2025/11/hydromorphone.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2801,7 +2757,7 @@
     "title": "HYDROXOCOBALAMINE (Cyanokit md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/hydroxocobalamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2816,7 +2772,7 @@
     "title": "ICATIBANT (Firazyr md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Icatibant.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2831,7 +2787,7 @@
     "title": "IDARUCIZUMAB (Praxbind md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Idarucizumab.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2846,7 +2802,7 @@
     "title": "INSULINE RÉGULIERE (Humulin R md, Novolin GE Toronto md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Insuline-reguliere.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2861,7 +2817,7 @@
     "title": "ISOPROTÉRÉNOL (Isuprel md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Isoproterenol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2876,7 +2832,7 @@
     "title": "KÉTAMINE (Kétalar md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Ketamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2891,7 +2847,7 @@
     "title": "LABÉTALOL (Trandate md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Labetalol-Trandatemd.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2906,7 +2862,7 @@
     "title": "LÉVÉTIRACÉTAM (Keppra md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Levetiracetam.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2921,7 +2877,7 @@
     "title": "LEVOCARNITINE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Levocarnitine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2936,7 +2892,7 @@
     "title": "LIDOCAÏNE (Xylocaïne md, Xylocard md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Lidocaine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2951,7 +2907,7 @@
     "title": "MAGNÉSIUM (SULFATE)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Magnesium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2966,7 +2922,7 @@
     "title": "MANNITOL",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Mannitol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2981,7 +2937,7 @@
     "title": "MÉTOPROLOL (Bétaloc md, Lopresor md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Metoprolol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -2996,7 +2952,7 @@
     "title": "MIDAZOLAM (Versed md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Midazolam.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3011,7 +2967,7 @@
     "title": "MILRINONE (Primacor md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Milrinone.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3026,7 +2982,7 @@
     "title": "NALOXONE (Narcan md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Naloxone.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3041,7 +2997,7 @@
     "title": "NITROGLYCÉRINE (Tridil md, TNT)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Nitroglycerine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3056,7 +3012,7 @@
     "title": "NITROPRUSSIATE DE SODIUM (Nipride md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Nitroprussiate-de-sodium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3071,7 +3027,7 @@
     "title": "NORÉPINÉPHRINE, NORADRÉNALINE (Lévophed md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Norepinephrine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3086,7 +3042,7 @@
     "title": "OCTRÉOTIDE (Sandostatin md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Octreotide.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3101,7 +3057,7 @@
     "title": "PANTOPRAZOLE (Pantoloc md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Pantoprazole.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3116,7 +3072,7 @@
     "title": "PHENOBARBITAL",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Phenobarbital.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3131,7 +3087,7 @@
     "title": "PHENTOLAMINE (Rogitine md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Phentolamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3146,7 +3102,7 @@
     "title": "PHÉNYLÉPHRINE (Néo-Synéphrine md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Phenylephrine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3161,7 +3117,7 @@
     "title": "PHÉNYTOÏNE (Dilantin md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Phenytoine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3176,7 +3132,7 @@
     "title": "PHOSPHATE (SODIUM OU POTASSIUM)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Phosphate.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3191,7 +3147,7 @@
     "title": "PHYSOSTIGMINE (Antilirium md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Physostigmine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3206,7 +3162,7 @@
     "title": "POTASSIUM (CHLORURE DE, KCl)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Potassium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3221,7 +3177,7 @@
     "title": "PRALIDOXIME (Protopam md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Pralidoxime.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3236,7 +3192,7 @@
     "title": "PROCAINAMIDE (Pronestyl md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Procainamide.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3251,7 +3207,7 @@
     "title": "PROPOFOL (Diprivan md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Propofol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3266,7 +3222,7 @@
     "title": "PROPRANOLOL (Indéral md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Propranolol.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3281,7 +3237,7 @@
     "title": "PROTAMINE (Protamine md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Protamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3296,7 +3252,7 @@
     "title": "PYRIDOXINE (Vitamine B6)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Pyridoxine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3311,7 +3267,7 @@
     "title": "ROCURONIUM (Zémuron md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Rocuronium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3326,7 +3282,7 @@
     "title": "SODIUM (CHLORURE) HYPERTONIQUE 3% (NaCl 3%)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Sodium-chlorure-hypertonique.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3341,7 +3297,7 @@
     "title": "SUCCINYLCHOLINE (Anectine md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Succinylcholine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3356,7 +3312,7 @@
     "title": "SUGAMMADEX (Bridion md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Sugammadex.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3371,7 +3327,7 @@
     "title": "TENECTÉPLASE (TNKase md) (Accident vasculaire cérébral)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Tenecteplase-accident-vasculaire-cerebral.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3386,7 +3342,7 @@
     "title": "TENECTÉPLASE (TNKase md) (Infarctus du myocarde)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Tenecteplase-infarctus-du-myocarde.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3401,7 +3357,7 @@
     "title": "THIAMINE (Vitamine B1)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Thiamine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3416,7 +3372,7 @@
     "title": "THIOSULFATE DE SODIUM (Seacalphyx md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Thiosulfate-de-sodium.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3431,7 +3387,7 @@
     "title": "VASOPRESSINE",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Vasopressine.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3446,7 +3402,7 @@
     "title": "VÉRAPAMIL (Isoptin I.V. md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Verapamil.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3461,7 +3417,7 @@
     "title": "VERNAKALANT (Brinavess md)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Vernakalant.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",
@@ -3476,7 +3432,7 @@
     "title": "VITAMINE K1 (Phytonadione)",
     "href": "https://www.iucpq.ca/app/uploads/2024/07/Vitamine-K1.pdf",
     "section": "Médication",
-    "category": "Médicaments",
+    "category": "Fiche IUCPQ",
     "sectionOrder": 70,
     "tags": [
       "Medicaments",

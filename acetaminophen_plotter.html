@@ -4,389 +4,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Acetaminophen Plotter</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+  <link rel="icon" href="favicon.ico" />
 
+  <meta name="theme-color" content="#004080">
+  <title>Acetaminophen plotter | EMTools</title>
+  <link rel="stylesheet" href="Support/emtools.css">
   <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #d7dde7;
-      --accent: #2563eb;
-      --danger: #b91c1c;
-      --shadow: 0 1px 10px rgba(0, 0, 0, .06);
-      --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      padding: 12px
-    }
-
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      gap: 10px
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 12px
-    }
-
-    h1 {
-      font-size: 16px;
-      margin: 0;
-      font-weight: 700
-    }
-
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.25
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 10px;
-      align-items: start
-    }
-
-    @media(max-width:980px) {
-      .grid {
-        grid-template-columns: 1fr
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin: 10px 0 4px
-    }
-
-    input,
-    button {
-      font: inherit
-    }
-
-    input[type="datetime-local"],
-    input[type="number"] {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      background: #fff;
-      font-size: 13px
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px
-    }
-
-    .btnrow {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px
-    }
-
-    button {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      padding: 8px 10px;
-      cursor: pointer;
-      font-size: 13px
-    }
-
-    button.primary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700
-    }
-
-    button.danger {
-      border-color: var(--danger);
-      background: var(--danger);
-      color: #fff;
-      font-weight: 700
-    }
-
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed
-    }
-
-    canvas {
-      width: 100%;
-      height: 520px;
-      display: block;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-top: 10px
-    }
-
-    th,
-    td {
-      border-top: 1px solid var(--border);
-      padding: 7px 6px;
-      vertical-align: top
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 11px;
-      white-space: nowrap
-    }
-
-    td {
-      font-family: var(--mono)
-    }
-
-    td button {
-      font-family: var(--sans);
-      padding: 5px 8px;
+    main { display: grid; gap: 16px; grid-template-columns: 350px minmax(0, 1fr); }
+    .panel-head { align-items: center; padding: 15px 18px; min-height: 74px; }
+    .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
+    label { display: block; color: var(--muted); font-size: .85rem; font-weight: 650; }
+    label + label { margin-top: 10px; }
+    input, select {
+      min-width: 0;
+      min-height: 42px;
+      padding: 6px 8px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--field-line);
       border-radius: 8px;
-      font-size: 12px
+      font-size: 1rem;
+      font-weight: 500;
     }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px
+    input { display: block; margin-top: 4px; }
+    .actions { display: flex; gap: 8px; margin-top: 14px; }
+    #addPtBtn { flex: 1; background: var(--accent); color: white; border-color: var(--accent); }
+    #addPtBtn:hover { background: var(--focus); }
+    .error { color: var(--error); font-size: .87rem; }
+    .error:not(:empty) { margin-top: 8px; }
+    .chart-body { padding: 14px 18px; }
+    .legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: .84rem; }
+    .legend span::before {
+      content: ""; display: inline-block; width: 22px; margin-right: 6px;
+      vertical-align: middle; border-top: 3px solid var(--accent);
     }
-
-    .pillrow {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px
+    .legend .sample::before { width: 11px; height: 11px; background: #b34413; border: none; border-radius: 50%; }
+    .legend .marker::before { border-top: 2px dashed #00776e; }
+    svg { display: block; width: 100%; height: clamp(310px, 45vh, 460px); font-size: 12px; fill: var(--muted); }
+    circle, .nac-line { cursor: pointer; }
+    circle:hover, circle:focus { stroke: var(--ink); }
+    #readout { padding: 8px 12px; margin-bottom: 10px; color: var(--heading-ink); }
+    .timeline { grid-column: 1 / -1; }
+    .timeline > p { padding: 14px 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: .87rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
+    th { background: var(--heading-surface); color: var(--heading-ink); }
+    .checkpoint { background: var(--input-surface); color: #00675f; }
+    td button { min-height: 36px; padding: 5px 8px; }
+    @media (max-width: 1050px) {
+      thead { display: none; }
+      tbody, tr, td { display: block; }
+      tr { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+      td { display: flex; gap: 10px; justify-content: space-between; padding: 4px 0; border: none; }
+      td::before { content: attr(data-label); font-weight: 650; }
+      td:empty { display: none; }
     }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 10px;
-      background: #fff;
-      font-size: 12px;
-      color: var(--muted)
-    }
-
-    .pill b {
-      color: var(--text);
-      font-family: var(--mono);
-      font-weight: 700
-    }
-
-    /* Responsive table: on small screens, show each row as a "card" with label/value columns */
-    @media (max-width: 700px) {
-      table {
-        border-collapse: separate;
-        border-spacing: 0 10px
-      }
-
-      thead {
-        display: none
-      }
-
-      tbody,
-      tr,
-      td {
-        display: block;
-        width: 100%
-      }
-
-      tr {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: #fff;
-        overflow: hidden;
-      }
-
-      td {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 8px 10px;
-        border-top: 1px solid var(--border);
-        font-family: var(--sans);
-      }
-
-      td:first-child {
-        border-top: none
-      }
-
-      td::before {
-        content: attr(data-label);
-        color: var(--muted);
-        font-weight: 700;
-        font-size: 11px;
-        white-space: nowrap;
-      }
-
-      td span.value {
-        font-family: var(--mono);
-        text-align: right;
-        word-break: break-word;
-      }
+    @media (max-width: 850px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+      .chart-body { padding: 12px; }
     }
   </style>
-
-  <!-- Chart.js + zoom/pan -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 
-<body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Acetaminophen plotter (no memory)</h1>
-      <div class="sub">
-        Inputs: ingestion time, NAC start time, and measured levels. Settings/lines are editable in code only.
-        Hover for tooltips.
-      </div>
+<body class="calculator-page">
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="index.html">← EMTools home</a>
+      <h1>Acetaminophen plotter</h1>
     </div>
-
-    <div class="grid">
-      <!-- Controls -->
-      <div class="card">
-        <label>Date/time of ingestion</label>
-        <input id="ingestDT" type="datetime-local" />
-
-        <label>Date/time NAC protocol begins</label>
-        <input id="nacDT" type="datetime-local" />
-
-        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
-
-        <div class="row">
-          <div>
-            <label>Measured level date/time</label>
-            <input id="ptDT" type="datetime-local" />
-          </div>
-          <div>
-            <label>Measured level (µmol/L)</label>
-            <input id="ptConc" type="number" min="0" max="100000" step="1" placeholder="e.g., 650" />
-          </div>
-        </div>
-
-        <div class="btnrow">
-          <button class="primary" id="addPtBtn" type="button">Add point</button>
-          <button class="danger" id="clearBtn" type="button">Clear all</button>
-        </div>
-
-        <div class="pillrow">
-          <div class="pill"><span>Expected @ 24 h (1000 line)</span> <b id="c24">—</b></div>
-          <div class="pill"><span>Y scale</span> <b id="yscale">—</b></div>
-        </div>
-
-        <div class="hint">
-          Table includes fixed rows at 9 h, 19 h, and 21 h after NAC start (if NAC start is set).
-        </div>
+  </header>
+  <main class="wrap">
+    <form class="panel" id="entry" autocomplete="off">
+      <div class="panel-head">
+        <h2>Measurements</h2>
+        <button id="clearBtn" type="button">Clear all</button>
       </div>
-
-      <!-- Plot + table -->
-      <div class="card">
-        <div style="height:520px;">
-          <canvas id="plot" aria-label="Acetaminophen plot"></canvas>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th style="width:210px;">Date/time</th>
-              <th style="width:120px;">Type</th>
-              <th style="width:110px;">t since ingestion</th>
-              <th style="width:120px;">t since last meas</th>
-              <th style="width:130px;">Measured (µmol/L)</th>
-              <th style="width:130px;">Expected (1000 line)</th>
-              <th style="width:130px;">Half-life vs last</th>
-              <th style="width:70px;"></th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
+      <div class="stack">
+        <fieldset class="input-card">
+          <legend>Timing</legend>
+          <label>Ingestion<input id="ingestDT" type="datetime-local" required></label>
+          <label>NAC start (optional)<input id="nacDT" type="datetime-local"></label>
+          <p class="error" id="timingError" role="alert"></p>
+        </fieldset>
+        <fieldset class="input-card">
+          <legend id="sampleTitle">New measurement</legend>
+          <label>Sample collected<input id="ptDT" type="datetime-local" required></label>
+          <label>Acetaminophen (µmol/L)
+            <input id="ptConc" type="number" min="0" max="100000" step="any" inputmode="decimal" required placeholder="e.g. 650">
+          </label>
+          <p class="error" id="error" role="alert"></p>
+          <div class="actions">
+            <button id="addPtBtn">Add measurement</button>
+            <button id="cancel" type="button" hidden>Cancel</button>
+          </div>
+        </fieldset>
+        <p class="hint">Use local dates and times. Entries are kept only on this page and are lost on reload.</p>
       </div>
-    </div>
-  </div>
+    </form>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Concentration over time</h2>
+        <label>Y-axis
+          <select id="scale">
+            <option value="log">Logarithmic</option>
+            <option value="linear">Linear</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-body">
+        <div class="legend">
+          <span class="sample">Measured</span>
+          <span>Reference</span>
+          <span class="marker" id="nacKey" hidden>NAC +9, +19, +21 h</span>
+        </div>
+        <svg id="plot" role="group" aria-label="Acetaminophen concentration by hours since ingestion. Values listed in the timeline."></svg>
+        <p id="readout" class="result-card hint" role="status"></p>
+        <p class="hint">Reference starts at 1,000 µmol/L at 4 h and halves every 4 h to 31.25 µmol/L at 24 h.
+          Use only for a known, acute ingestion. Measurements outside
+          <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2808062">the 4–24 h window</a>
+          are shown without a reference value.</p>
+      </div>
+    </section>
+
+    <section class="panel timeline">
+      <div class="panel-head">
+        <h2>Timeline</h2>
+        <span class="hint" id="count" role="status"></span>
+      </div>
+      <p class="hint" id="empty">Add a measurement to begin. Enter a NAC start time to show checkpoints at 9, 19 and 21 hours after NAC starts.</p>
+      <table id="timeline" hidden>
+        <thead><tr>
+          <th>Local date and time</th><th>Event</th><th>Since ingestion</th><th>Since last sample</th>
+          <th>Measured (µmol/L)</th><th>Reference (µmol/L)</th><th>Half-life</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="hint">Half-life is estimated only between consecutive positive, decreasing measurements. NAC checkpoints are excluded.</p>
+    </section>
+  </main>
 
   <script>
-    /* =========================================================
-       SETTINGS (edit here only)
-       ========================================================= */
-    const SETTINGS = Object.freeze({
-      // Reference "1000 line" anchored at 4h since ingestion:
-      // C(t) = C4 * 2^(-(t-4)/tHalf), for t>=4
-      REF_C4_UMOL_L: 1000,
-      REF_HALF_LIFE_H: 4,
+    const el = id => document.getElementById(id);
+    const points = [];
+    let editing = null;
 
-      // Plot window
-      X_MAX_H: 30,
-
-      // Y-axis
-      Y_SCALE: "log",     // "log" or "linear"
-      Y_MAX_UMOL_L: 2000,
-
-      // Fixed vertical lines since ingestion
-      INGEST_MARKERS_H: [4, 24],
-
-      // Fixed vertical lines since NAC start
-      NAC_MARKERS_H: [9, 19, 21],
-
-      // Reference line resolution (hours)
-      REF_STEP_H: 0.25
-    });
-
-    /* =========================================================
-       State (in-memory only)
-       ========================================================= */
-    let state = {
-      ingest: "",
-      nac: "",
-      points: [] // measured points only: {dt:"YYYY-MM-DDTHH:mm", c:number}
-    };
-
-    /* =========================================================
-       Helpers
-       ========================================================= */
-    const el = (id) => document.getElementById(id);
-
-    function parseDTLocal(v) {
-      if (!v) return null;
-      const m = v.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2})$/);
-      if (!m) return null;
-      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]);
-      const dt = new Date(y, mo - 1, d, hh, mm, 0, 0);
-      return isNaN(dt) ? null : dt;
+    function localTime(id) {
+      const value = el(id).value;
+      if (!value) return null;
+      const date = new Date(value);
+      return fmtDT(date).replace(" ", "T") === value ? date : null;
     }
 
     function fmtDT(dt) {
@@ -403,359 +174,217 @@
       return (b.getTime() - a.getTime()) / 3600000;
     }
 
-    function roundSmart(x) {
-      if (x === null || x === undefined || !Number.isFinite(x)) return "—";
-      const ax = Math.abs(x);
-      if (ax === 0) return "0";
-      if (ax < 0.1) return x.toFixed(3);
-      if (ax < 1) return x.toFixed(2);
-      if (ax < 10) return x.toFixed(2);
-      if (ax < 100) return x.toFixed(1);
-      return x.toFixed(0);
+    function reference(hours) {
+      if (hours === null || hours < 4 || hours > 24) return null;
+      return 1000 * 2 ** (-(hours - 4) / 4);
     }
 
-    function refConcAtHour(tHours) {
-      if (!Number.isFinite(tHours) || tHours < 4) return null;
-      const C4 = SETTINGS.REF_C4_UMOL_L;
-      const tHalf = SETTINGS.REF_HALF_LIFE_H;
-      return C4 * Math.pow(2, -((tHours - 4) / tHalf));
+    function duration(hours) {
+      if (hours === null) return "—";
+      const minutes = Math.round(hours * 60);
+      if (!minutes && hours > 0) return "<1 min";
+      return Math.floor(minutes / 60) + " h " + String(minutes % 60).padStart(2, "0") + " min";
     }
 
-    function impliedHalfLifeHours(dtHours, C1, C2) {
-      if (!Number.isFinite(dtHours) || dtHours <= 0) return null;
-      if (!Number.isFinite(C1) || !Number.isFinite(C2)) return null;
-      if (C1 <= 0 || C2 <= 0) return null;
-      if (C2 >= C1) return null;
-      return dtHours * Math.log(2) / Math.log(C1 / C2);
-    }
-
-    function normalizePoints() {
-      const pts = state.points
-        .map(p => ({ dt: p.dt, c: Number(p.c) }))
-        .filter(p => parseDTLocal(p.dt) && Number.isFinite(p.c) && p.c >= 0);
-
-      pts.sort((a, b) => parseDTLocal(a.dt) - parseDTLocal(b.dt));
-      state.points = pts;
-    }
-
-    /* =========================================================
-       Build table rows (measured + NAC fixed rows)
-       ========================================================= */
-    function buildRows() {
-      const ingest = parseDTLocal(state.ingest);
-      const nac = parseDTLocal(state.nac);
-
-      // Measured points rows
-      const measured = state.points.map((p, idx) => {
-        const dt = parseDTLocal(p.dt);
-        const tIngest = ingest ? hoursBetween(ingest, dt) : null;
-
-        // time since last measurement (measured only)
-        let tSinceLast = null;
-        let hl = null;
-        if (idx > 0) {
-          const prev = state.points[idx - 1];
-          const prevDT = parseDTLocal(prev.dt);
-          tSinceLast = hoursBetween(prevDT, dt);
-          hl = impliedHalfLifeHours(tSinceLast, Number(prev.c), Number(p.c));
-        }
-
-        const expected = (ingest && Number.isFinite(tIngest)) ? refConcAtHour(tIngest) : null;
-
-        return {
-          kind: "Measured",
-          dt,
-          measured: Number(p.c),
-          removable: true,
-          srcIndex: idx,
-          tIngest,
-          tSinceLast,
-          expected,
-          halfLife: hl
-        };
+    function render() {
+      const ingest = localTime("ingestDT");
+      const nac = localTime("nacDT");
+      let problem = "";
+      if (el("ingestDT").value && !ingest || el("nacDT").value && !nac) {
+        problem = "Check the local date and time.";
+      } else if (ingest && nac && nac < ingest) {
+        problem = "NAC start precedes ingestion. Check both times.";
+      } else if (points.length && (!ingest || points[0].dt < ingest)) {
+        problem = "Set ingestion at or before the first sample to restore the plot.";
+      }
+      el("timingError").textContent = problem;
+      const origin = problem ? null : ingest;
+      const rows = points.map((point, i) => {
+        const prev = points[i - 1];
+        const interval = prev ? hoursBetween(prev.dt, point.dt) : null;
+        const halfLife = prev && prev.c > point.c && point.c > 0
+          ? interval * Math.LN2 / Math.log(prev.c / point.c) : null;
+        return { ...point, point, interval, halfLife, kind: "Measured" };
       });
+      if (nac && !problem) {
+        for (const h of [9, 19, 21]) {
+          rows.push({ dt: new Date(+nac + h * 3600000), kind: `NAC +${h} h` });
+        }
+      }
+      rows.sort((a, b) => a.dt - b.dt);
+      for (const row of rows) row.x = origin ? hoursBetween(origin, row.dt) : null;
+      renderTable(rows);
+      drawPlot(origin ? rows : []);
+    }
 
-      // NAC fixed rows (not removable)
-      let nacRows = [];
-      if (nac) {
-        nacRows = SETTINGS.NAC_MARKERS_H.map(h => {
-          const dt = new Date(nac.getTime() + h * 3600000);
-          const tIngest = ingest ? hoursBetween(ingest, dt) : null;
-          const expected = (ingest && Number.isFinite(tIngest)) ? refConcAtHour(tIngest) : null;
-          return {
-            kind: `NAC +${h} h`,
-            dt,
-            measured: null,
-            removable: false,
-            srcIndex: null,
-            tIngest,
-            tSinceLast: null,
-            expected,
-            halfLife: null
+    function renderTable(rows) {
+      el("count").textContent = points.length + (points.length === 1 ? " measurement" : " measurements");
+      el("empty").hidden = !!rows.length;
+      el("timeline").hidden = !rows.length;
+      const body = el("tbody");
+      body.replaceChildren();
+      const headers = el("timeline").querySelectorAll("th");
+      for (const row of rows) {
+        const tr = body.insertRow();
+        if (!row.point) tr.className = "checkpoint";
+        const ref = reference(row.x);
+        const values = [fmtDT(row.dt), row.kind, duration(row.x), duration(row.interval ?? null),
+          row.c ?? "—", ref === null ? "—" : +ref.toFixed(2), duration(row.halfLife ?? null)];
+        values.forEach((value, i) => {
+          const cell = tr.insertCell();
+          cell.dataset.label = headers[i].textContent;
+          cell.textContent = value;
+        });
+        const actions = tr.insertCell();
+        if (!row.point) continue;
+        for (const label of ["Edit", "Remove"]) {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.setAttribute("aria-label", label + " sample at " + fmtDT(row.dt));
+          button.onclick = () => {
+            if (label === "Edit") {
+              setEditing(row.point);
+              el("ptConc").focus();
+            } else {
+              points.splice(points.indexOf(row.point), 1);
+              if (editing === row.point) setEditing(null);
+              render();
+            }
           };
-        });
-      }
-
-      // Combine and sort by datetime
-      const all = [...measured, ...nacRows].filter(r => r.dt);
-      all.sort((a, b) => a.dt - b.dt);
-      return all;
-    }
-
-    /* =========================================================
-       Render table
-       ========================================================= */
-    function renderTable() {
-      normalizePoints();
-      const rows = buildRows();
-      const tbody = el("tbody");
-      tbody.innerHTML = "";
-
-      // For "time since last measurement" and "half-life", we want these only between measured points.
-      // We'll precompute last-measured seen while iterating by dt.
-      let lastMeasDT = null;
-      let lastMeasC = null;
-
-      rows.forEach((r) => {
-        let tSinceLastMeas = null;
-        let hlSinceLastMeas = null;
-
-        if (r.kind === "Measured") {
-          if (lastMeasDT && lastMeasC !== null) {
-            tSinceLastMeas = hoursBetween(lastMeasDT, r.dt);
-            hlSinceLastMeas = impliedHalfLifeHours(tSinceLastMeas, lastMeasC, r.measured);
-          }
-          lastMeasDT = r.dt;
-          lastMeasC = r.measured;
+          actions.append(button, " ");
         }
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-      <td data-label="Date/time"><span class="value">${fmtDT(r.dt)}</span></td>
-      <td data-label="Type"><span class="value">${r.kind}</span></td>
-      <td data-label="t since ingestion"><span class="value">${(r.tIngest === null || !Number.isFinite(r.tIngest)) ? "—" : (roundSmart(r.tIngest) + " h")}</span></td>
-      <td data-label="t since last meas"><span class="value">${(tSinceLastMeas === null) ? "—" : (roundSmart(tSinceLastMeas) + " h")}</span></td>
-      <td data-label="Measured (µmol/L)"><span class="value">${(r.measured === null) ? "—" : roundSmart(r.measured)}</span></td>
-      <td data-label="Expected (1000 line)"><span class="value">${(r.expected === null) ? "—" : roundSmart(r.expected)}</span></td>
-      <td data-label="Half-life vs last"><span class="value">${(hlSinceLastMeas === null) ? "—" : (roundSmart(hlSinceLastMeas) + " h")}</span></td>
-      <td data-label=""><span class="value">${r.removable ? `<button type="button" data-del="${r.srcIndex}">Remove</button>` : ""}</span></td>
-    `;
-        tbody.appendChild(tr);
-      });
-
-      // Remove handlers
-      tbody.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-del"));
-          if (Number.isFinite(idx)) {
-            state.points.splice(idx, 1);
-            renderAll();
-          }
-        });
-      });
+      }
     }
 
-    /* =========================================================
-       Render plot
-       ========================================================= */
-    function buildMarkerDatasets(ingest, nac) {
-      const yMin = (SETTINGS.Y_SCALE === "log") ? 1 : 0;
-      const yMax = Math.max(50, SETTINGS.Y_MAX_UMOL_L);
+    function drawPlot(rows) {
+      const plot = el("plot");
+      const log = el("scale").value === "log" && !rows.some(r => r.c === 0);
+      el("scale").value = log ? "log" : "linear";
+      el("scale").options[0].disabled = rows.some(r => r.c === 0);
+      el("nacKey").hidden = !rows.some(r => !r.point);
+      const samples = rows.filter(r => r.point);
+      const latest = samples.at(-1);
+      const describe = r => `${fmtDT(r.dt)} · ${duration(r.x)} after ingestion · ${r.c} µmol/L`;
+      el("readout").textContent = latest ? "Latest · " + describe(latest)
+        : "Enter ingestion time and a measurement to plot a level.";
+      if (el("scale").options[0].disabled) el("readout").textContent += " Zero requires a linear scale.";
 
-      const ds = [];
-
-      // Ingestion markers
-      if (ingest) {
-        SETTINGS.INGEST_MARKERS_H.forEach(h => {
-          ds.push({
-            label: `${h} h since ingestion`,
-            type: "line",
-            data: [{ x: h, y: yMin }, { x: h, y: yMax }],
-            showLine: true,
-            pointRadius: 0,
-            borderWidth: 2,
-            borderDash: [6, 6]
-          });
-        });
+      const right = plot.clientWidth - 16;
+      const bottom = plot.clientHeight - 46;
+      const left = 58, top = 32;
+      const xmax = Math.max(30, ...rows.map(r => Math.ceil(r.x / 6) * 6));
+      const ymax = Math.max(2000, ...samples.map(r => Math.ceil(r.c / 500) * 500));
+      const ymin = log ? Math.min(1, ...samples.map(r => r.c)) : 0;
+      const x = h => left + (right - left) * h / xmax;
+      const scale = log ? Math.log10 : n => n;
+      const y = c => bottom - (bottom - top) * (scale(c) - scale(ymin)) / (scale(ymax) - scale(ymin));
+      plot.replaceChildren();
+      function add(tag, attributes, content) {
+        const node = document.createElementNS(plot.namespaceURI, tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        if (content !== undefined) node.textContent = content;
+        plot.append(node);
+        return node;
       }
-
-      // NAC markers (converted to "hours since ingestion" for x-axis)
-      if (ingest && nac) {
-        SETTINGS.NAC_MARKERS_H.forEach(h => {
-          const dt = new Date(nac.getTime() + h * 3600000);
-          const x = hoursBetween(ingest, dt);
-          if (Number.isFinite(x)) {
-            ds.push({
-              label: `NAC +${h} h`,
-              type: "line",
-              data: [{ x, y: yMin }, { x, y: yMax }],
-              showLine: true,
-              pointRadius: 0,
-              borderWidth: 2,
-              borderDash: [2, 6]
-            });
-          }
-        });
+      function tick(c) {
+        add("line", { x1: left, x2: right, y1: y(c), y2: y(c), stroke: "#d9e1eb" });
+        add("text", { x: left - 7, y: y(c) + 4, "text-anchor": "end" }, c);
       }
-
-      return ds;
-    }
-
-    function renderPlot() {
-      const ingest = parseDTLocal(state.ingest);
-      const nac = parseDTLocal(state.nac);
-
-      const xMax = SETTINGS.X_MAX_H;
-      const yMax = Math.max(50, SETTINGS.Y_MAX_UMOL_L);
-
-      // Reference line
-      const refPts = [];
-      for (let x = 4; x <= xMax + 1e-9; x += SETTINGS.REF_STEP_H) {
-        const y = refConcAtHour(x);
-        if (y !== null) refPts.push({ x, y });
-      }
-
-      // Measured points (as scatter) with dt stored for tooltip title
-      let measPts = [];
-      if (ingest) {
-        measPts = state.points.map(p => {
-          const dt = parseDTLocal(p.dt);
-          const x = hoursBetween(ingest, dt);
-          return { x, y: Number(p.c), dt: p.dt };
-        }).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0);
-      }
-
-      const markerSets = buildMarkerDatasets(ingest, nac);
-
-      // init chart once
-      const canvas = el("plot");
-      if (!window.__apapChartV3) {
-        window.__apapChartV3 = new Chart(canvas.getContext("2d"), {
-          type: "scatter",
-          data: { datasets: [] },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            parsing: false,
-            animation: false,
-            interaction: { mode: "nearest", intersect: false },
-            plugins: {
-              legend: { display: true },
-              tooltip: {
-                callbacks: {
-                  title: (items) => {
-                    const it = (items && items[0]) ? items[0] : null;
-                    if (!it) return "";
-                    const raw = it.raw || {};
-                    if (raw && raw.dt && ingest) {
-                      const dtObj = parseDTLocal(raw.dt);
-                      return `${fmtDT(dtObj)} (t=${roundSmart(raw.x)} h)`;
-                    }
-                    return `t=${roundSmart(it.parsed.x)} h`;
-                  },
-                  label: (ctx) => {
-                    const y = (ctx.raw && Number.isFinite(ctx.raw.y)) ? ctx.raw.y : ctx.parsed.y;
-                    return `${ctx.dataset.label}: ${roundSmart(y)} µmol/L`;
-                  }
-                }
-              }
-            },
-            scales: {
-              x: {
-                type: "linear",
-                title: { display: true, text: "Time since ingestion (h)" },
-                min: 0,
-                max: xMax
-              },
-              y: {
-                type: (SETTINGS.Y_SCALE === "log") ? "logarithmic" : "linear",
-                title: { display: true, text: "Acetaminophen (µmol/L)" },
-                min: (SETTINGS.Y_SCALE === "log") ? 1 : 0,
-                max: yMax
-              }
+      add("text", { x: left, y: 15 }, "Acetaminophen (µmol/L)");
+      add("text", { x: (left + right) / 2, y: bottom + 41, "text-anchor": "middle" }, "Hours since ingestion");
+      if (log) {
+        let last = Infinity;
+        for (let i = Math.floor(scale(ymin)); i <= Math.ceil(scale(ymax)); i++) {
+          for (const factor of [1, 2, 5]) {
+            const c = Number(factor + "e" + i);
+            if (c >= ymin && last - y(c) >= 22 && y(c) >= top + 22) {
+              tick(c);
+              last = y(c);
             }
           }
-        });
+        }
+        tick(ymax);
+      } else {
+        for (let i = 0; i <= 5; i++) tick(i * ymax / 5);
       }
-
-      const chart = window.__apapChartV3;
-
-      // update axes
-      chart.options.scales.x.max = xMax;
-      chart.options.scales.y.max = yMax;
-      chart.options.scales.y.min = (SETTINGS.Y_SCALE === "log") ? 1 : 0;
-      chart.options.scales.y.type = (SETTINGS.Y_SCALE === "log") ? "logarithmic" : "linear";
-
-      chart.data.datasets = [
-        {
-          label: "Reference (1000 @ 4h; t½=4h)",
-          type: "line",
-          data: refPts,
-          showLine: true,
-          pointRadius: 0,
-          borderWidth: 2
-        },
-        {
-          label: "Measured levels",
-          type: "scatter",
-          data: measPts,
-          pointRadius: 4
-        },
-        ...markerSets
-      ];
-
-      chart.update();
-
-      // info pills
-      const C24 = refConcAtHour(24);
-      el("c24").textContent = (C24 === null) ? "—" : (roundSmart(C24) + " µmol/L");
-      el("yscale").textContent = SETTINGS.Y_SCALE;
+      const step = xmax === 30 ? (right - left < 420 ? 4 : 2) : xmax / 6;
+      for (let h = 0; h <= xmax; h += step) {
+        add("text", { x: x(h), y: bottom + 19, "text-anchor": "middle" }, h);
+      }
+      function vertical(h, color) {
+        return add("line", { x1: x(h), x2: x(h), y1: top, y2: bottom, stroke: color, "stroke-dasharray": "5 4" });
+      }
+      for (const h of [4, 24]) vertical(h, "#78899d");
+      for (const r of rows) {
+        if (r.point) continue;
+        const marker = vertical(r.x, "#00776e");
+        marker.setAttribute("class", "nac-line");
+        marker.setAttribute("stroke-width", 2);
+        marker.onpointerenter = marker.onclick = () => {
+          el("readout").textContent = `${r.kind} · ${fmtDT(r.dt)} · ${duration(r.x)} after ingestion`;
+        };
+      }
+      const curve = Array.from({ length: 81 }, (_, i) => {
+        const h = 4 + i / 4;
+        return x(h) + "," + y(reference(h));
+      });
+      add("polyline", { points: curve.join(" "), fill: "none", stroke: "#004080", "stroke-width": 3 });
+      for (const r of samples) {
+        const dot = add("circle", { cx: x(r.x), cy: y(r.c), r: 6, fill: "#b34413", stroke: "white",
+          "stroke-width": 1.5, tabindex: 0, "aria-label": describe(r) });
+        dot.onpointerenter = dot.onfocus = dot.onclick = () => { el("readout").textContent = describe(r); };
+      }
     }
 
-    /* =========================================================
-       Render all
-       ========================================================= */
-    function renderAll() {
-      renderTable();
-      renderPlot();
+    function setEditing(point) {
+      editing = point;
+      el("sampleTitle").textContent = point ? "Edit measurement" : "New measurement";
+      el("addPtBtn").textContent = point ? "Save changes" : "Add measurement";
+      el("cancel").hidden = !point;
+      el("ptDT").value = point ? fmtDT(point.dt).replace(" ", "T") : "";
+      el("ptConc").value = point ? point.c : "";
+      el("error").textContent = "";
     }
 
-    /* =========================================================
-       UI wiring
-       ========================================================= */
-    function addPoint() {
-      const dt = el("ptDT").value;
-      const c = Number(el("ptConc").value);
-      if (!dt || !Number.isFinite(c)) return;
-      state.points.push({ dt, c });
-      el("ptConc").value = "";
-      renderAll();
-    }
+    el("entry").onsubmit = event => {
+      event.preventDefault();
+      const dt = localTime("ptDT");
+      const ingest = localTime("ingestDT");
+      const c = el("ptConc").valueAsNumber;
+      if (!ingest || el("nacDT").value && !localTime("nacDT")) return;
+      if (!dt || dt < ingest) {
+        el("error").textContent = "Enter a valid local sample time at or after ingestion.";
+        return;
+      }
+      if (points.some(p => p !== editing && +p.dt === +dt)) {
+        el("error").textContent = "A sample already exists at this time. Edit it in the timeline.";
+        return;
+      }
+      if (editing) Object.assign(editing, { dt, c });
+      else points.push({ dt, c });
+      points.sort((a, b) => a.dt - b.dt);
+      setEditing(null);
+      render();
+      el("ptDT").focus();
+    };
 
-    function clearAll() {
-      if (!confirm("Clear ingestion time, NAC start, and all measured points?")) return;
-      state.ingest = "";
-      state.nac = "";
-      state.points = [];
-      el("ingestDT").value = "";
-      el("nacDT").value = "";
-      el("ptDT").value = "";
-      el("ptConc").value = "";
-      renderAll();
-    }
-
-    (function init() {
-      // no persistence: do not read/write cookies/localStorage
-      el("ingestDT").addEventListener("input", (e) => { state.ingest = e.target.value; renderAll(); });
-      el("nacDT").addEventListener("input", (e) => { state.nac = e.target.value; renderAll(); });
-
-      el("addPtBtn").addEventListener("click", addPoint);
-      el("ptConc").addEventListener("keydown", (e) => { if (e.key === "Enter") addPoint(); });
-
-      el("clearBtn").addEventListener("click", clearAll);
-
-      renderAll();
-    })();
+    el("cancel").onclick = () => setEditing(null);
+    el("clearBtn").onclick = () => {
+      if (!confirm("Clear all times and measurements?")) return;
+      points.length = 0;
+      el("entry").reset();
+      setEditing(null);
+      el("scale").value = "log";
+      render();
+      el("ingestDT").focus();
+    };
+    el("entry").oninput = event => {
+      el("error").textContent = "";
+      if (["ingestDT", "nacDT"].includes(event.target.id)) render();
+    };
+    el("scale").onchange = render;
+    new ResizeObserver(render).observe(el("plot"));
+    render();
   </script>
 </body>
 

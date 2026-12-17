@@ -1762,6 +1762,36 @@
     "description": ""
   },
   {
+    "title": "Autorisation de communiquer des renseignements",
+    "href": "Support/AH-216.pdf",
+    "section": "Documents / Liens",
+    "category": "Formulaires généraux",
+    "sectionOrder": 60,
+    "tags": [
+      "Consentement",
+      "communication",
+      "dossier"
+    ],
+    "targetBlank": true,
+    "description": "AH-216"
+  },
+  {
+    "title": "Autorisation photographie/film",
+    "href": "Support/AH-217.pdf",
+    "section": "Documents / Liens",
+    "category": "Formulaires généraux",
+    "sectionOrder": 60,
+    "tags": [
+      "Consentement",
+      "photo",
+      "film",
+      "image",
+      "médicale"
+    ],
+    "targetBlank": true,
+    "description": "AH-217"
+  },
+  {
     "title": "Communication MDF",
     "href": "http://msssa4.msss.gouv.qc.ca/intra/formres.nsf/a9b0958ceee59c7685256e2a0052d887/dc7d1a1c58372f9a85256ed2006c76e9/$FILE/AH-245_DT9098(2021-09)%20D%20.pdf",
     "section": "Documents / Liens",
@@ -1774,6 +1804,35 @@
     ],
     "targetBlank": true,
     "description": "AH-245"
+  },
+  {
+    "title": "Consentement - Produits sanguins",
+    "href": "Support/AH-113.pdf",
+    "section": "Documents / Liens",
+    "category": "Formulaires généraux",
+    "sectionOrder": 60,
+    "tags": [
+      "AH-113",
+      "Sang",
+      "Transfusion",
+      "produits"
+    ],
+    "targetBlank": true,
+    "description": "AH-213"
+  },
+  {
+    "title": "Consultation médicale",
+    "href": "Support/AH-226.pdf",
+    "section": "Documents / Liens",
+    "category": "Formulaires généraux",
+    "sectionOrder": 60,
+    "tags": [
+      "AH-226",
+      "Consultation",
+      "Formulaire"
+    ],
+    "targetBlank": true,
+    "description": "AH-226"
   },
   {
     "title": "Évaluation initiale - Polytraumatisé",

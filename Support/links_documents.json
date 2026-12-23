@@ -1,5 +1,405 @@
 [
   {
+    "title": "Demande de Holter",
+    "href": "Support/FormHCSL/Holter_arythmie.pdf",
+    "section": "HCSL",
+    "category": "Cardiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "Holter",
+      "arythmie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire"
+  },
+  {
+    "title": "Demande d'échographie cardiaque",
+    "href": "Support/FormHCSL/Echographie_cardiaque.pdf",
+    "section": "HCSL",
+    "category": "Cardiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "Cardio"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Requête externe d'examen d'électrophysiologie",
+    "href": "Support/FormHCSL/Electrophysiologie_requete.pdf",
+    "section": "HCSL",
+    "category": "Cardiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "ECG",
+      "EEG"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 61-220-305"
+  },
+  {
+    "title": "Consultation au centre régional du diabète et cible-santé",
+    "href": "Support/FormHCSL/Centre_diabete.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "Diabete",
+      "regional"
+    ],
+    "targetBlank": true,
+    "description": "Centre régional du diabète"
+  },
+  {
+    "title": "Consultation clinique du sein",
+    "href": "Support/FormHCSL/Clinique_sein.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en cardiologie",
+    "href": "Support/FormHCSL/Cardiologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "Cardio"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en chirurgie générale adulte",
+    "href": "Support/FormHCSL/Chirurgie_generale.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "chir",
+      "gen"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en chirurgie plastique adulte",
+    "href": "Support/FormHCSL/Chirurgie_plastique.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "Plastie"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en chirurgie vasculaire et endovasculaire adulte",
+    "href": "Support/FormHCSL/Chirurgie_vasculaire.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en dermatologie adulte et pédiatrique",
+    "href": "Support/FormHCSL/Dermatologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en endocrinologie adulte",
+    "href": "Support/FormHCSL/Endocrinologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en gastro-entérologie adulte",
+    "href": "Support/FormHCSL/Gastroenterologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en gériatrie générale et spécialisée",
+    "href": "Support/FormHCSL/Geriatrie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "geri"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en gynécologie adulte",
+    "href": "Support/FormHCSL/Gynecologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "obgyn",
+      "obstetrique"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en hémato-oncologie adulte",
+    "href": "Support/FormHCSL/Hemato_oncologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "hemato"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en immuno-allergie adulte et pédiatrique",
+    "href": "Support/FormHCSL/Immuno_allergie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "allergo",
+      "immunologie",
+      "allergologie"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en médecine interne adulte",
+    "href": "Support/FormHCSL/Medecine_interne.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "med int"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en néphrologie adulte",
+    "href": "Support/FormHCSL/Nephrologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "nephro"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en neurochirurgie adulte [LIEN BRISÉ, DOCUMENT MANQUANT]",
+    "href": "",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en neurologie adulte",
+    "href": "Support/FormHCSL/Neurologie_dynamique.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en oncologie médicale - hémato-onco adulte",
+    "href": "Support/FormHCSL/Oncologie_medicale.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en ophtalmologie adulte et enfant",
+    "href": "Support/FormHCSL/Ophtalmologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en ORL adulte et enfant",
+    "href": "Support/FormHCSL/ORL.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en orthopédie adulte",
+    "href": "Support/FormHCSL/Orthopedie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en physiatrie adulte médecin physique et réadaptation",
+    "href": "Support/FormHCSL/Physiatrie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en pneumologie adulte",
+    "href": "Support/FormHCSL/Pneumologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en radio-oncologie",
+    "href": "Support/FormHCSL/Radio_oncologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en rhumatologie adulte",
+    "href": "Support/FormHCSL/Rhumatologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation en urologie adulte et enfant",
+    "href": "Support/FormHCSL/Urologie.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Consultation micro-infection - maladies infectieuses adulte",
+    "href": "Support/FormHCSL/Maladies_infectieuses.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "microbio",
+      "infection"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Demande de services et de suivis respiratoires",
+    "href": "Support/FormHCSL/Suivi_respiratoire.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Évaluation fonctionnelle respiratoire",
+    "href": "Support/FormHCSL/Evaluation_respiratoire.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "TFR",
+      "test",
+      "fonction respiratoire"
+    ],
+    "targetBlank": true,
+    "description": "Physiologie respiratoire"
+  },
+  {
+    "title": "Requête de demande de Colonoscopie du MSSS",
+    "href": "Support/FormHCSL/Colonoscopie_dynamique.pdf",
+    "section": "HCSL",
+    "category": "CRV",
+    "sectionOrder": 10,
+    "tags": [
+      "Colo"
+    ],
+    "targetBlank": true,
+    "description": "CRV"
+  },
+  {
+    "title": "Prescription d'imagerie - Vide",
+    "href": "Support/radiologievide.pdf",
+    "section": "HCSL",
+    "category": "Formulaires",
+    "sectionOrder": 10,
+    "tags": [
+      "Imagerie",
+      "requête"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Prescription pharmacologique - Vide",
+    "href": "Support/prescription.pdf",
+    "section": "HCSL",
+    "category": "Formulaires",
+    "sectionOrder": 10,
+    "tags": [
+      "Rx",
+      "médicaments",
+      "pharmaco",
+      "prescription"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
     "title": "Acidocétose diabétique - Partie 1",
     "href": "Support/acidocetose1.pdf",
     "section": "HCSL",
@@ -232,6 +632,22 @@
     ],
     "targetBlank": true,
     "description": ""
+  },
+  {
+    "title": "Prescription bronchospasme adulte",
+    "href": "Support/bronchospasme_adulte.pdf",
+    "section": "HCSL",
+    "category": "Ordonnances pré-imprimés",
+    "sectionOrder": 10,
+    "tags": [
+      "Bronchospasme",
+      "asthme",
+      "pompes",
+      "inhalo",
+      "traitement"
+    ],
+    "targetBlank": true,
+    "description": "Prescription initiale bronchospasme adulte"
   },
   {
     "title": "Prescription externe sevrage nicotine",
@@ -493,32 +909,104 @@
     "description": "Protocole d'hospitalisation"
   },
   {
-    "title": "Prescription d'imagerie - Vide",
-    "href": "Support/radiologievide.pdf",
+    "title": "OIP - PTM < 40kg",
+    "href": "Support/ptmped.pdf",
     "section": "HCSL",
-    "category": "Prescription",
+    "category": "Pédiatrie",
     "sectionOrder": 10,
     "tags": [
-      "Imagerie",
-      "requête"
+      "Protocole",
+      "Transfusion",
+      "Pédiatrie",
+      "Pediatrie",
+      "PTM"
     ],
     "targetBlank": true,
-    "description": ""
+    "description": "68-000-424"
   },
   {
-    "title": "Prescription pharmacologique - Vide",
-    "href": "Support/prescription.pdf",
+    "title": "CT cardiaque",
+    "href": "Support/FormHCSL/CT_cardiaque.pdf",
     "section": "HCSL",
-    "category": "Prescription",
+    "category": "Radiologie",
     "sectionOrder": 10,
     "tags": [
-      "Rx",
-      "médicaments",
-      "pharmaco",
-      "prescription"
+      "Scan",
+      "cardiaque",
+      "TDM",
+      "imagerie"
     ],
     "targetBlank": true,
-    "description": ""
+    "description": "Formulaire 68-000-798"
+  },
+  {
+    "title": "Imagerie du sein",
+    "href": "Support/FormHCSL/Imagerie_sein.pdf",
+    "section": "HCSL",
+    "category": "Radiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "Imagerie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 69-750-585"
+  },
+  {
+    "title": "Requête de radiographie",
+    "href": "Support/FormHCSL/Graphie.pdf",
+    "section": "HCSL",
+    "category": "Radiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "Radio",
+      "rx",
+      "xray",
+      "imagerie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 69-750-587"
+  },
+  {
+    "title": "Requête de scan",
+    "href": "Support/FormHCSL/Imagerie_medicale.pdf",
+    "section": "HCSL",
+    "category": "Radiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "Scan",
+      "tdm",
+      "imagerie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 69-750-589"
+  },
+  {
+    "title": "Requête résonance magnétique",
+    "href": "Support/FormHCSL/Resonance_magnetique.pdf",
+    "section": "HCSL",
+    "category": "Radiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "IRM",
+      "MRI",
+      "imagerie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 64-610-010"
+  },
+  {
+    "title": "Service de médecine nucléaire/TEP",
+    "href": "Support/FormHCSL/Medecine_nucleaire_TEP.pdf",
+    "section": "HCSL",
+    "category": "Radiologie",
+    "sectionOrder": 10,
+    "tags": [
+      "PET",
+      "Scan",
+      "imagerie"
+    ],
+    "targetBlank": true,
+    "description": "Formulaire 60-720-265"
   },
   {
     "title": "Acetaminophen plotter",
@@ -698,66 +1186,6 @@
     "description": ""
   },
   {
-    "title": "Algorithme Lombalgie - Choisir avec soins",
-    "href": "https://choisiravecsoinquebec.ca/outils-et-ressources/prescriptions-non-pharmacologiques/#:~:text=Lombalgie",
-    "section": "Info Patient",
-    "category": "Douleur au dos",
-    "sectionOrder": 30,
-    "tags": [
-      "Lombalgie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Douleur dorsale - Exercices",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-09/867-1-avoir-un-dos-en-bonne-sante-grace-a-l-activite-physique.pdf",
-    "section": "Info Patient",
-    "category": "Douleur au dos",
-    "sectionOrder": 30,
-    "tags": [
-      "Dorsalgie",
-      "lombalgie",
-      "douleur",
-      "dos",
-      "exercices"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Hernie discale",
-    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/424-2-hernie-discale.pdf",
-    "section": "Info Patient",
-    "category": "Douleur au dos",
-    "sectionOrder": 30,
-    "tags": [
-      "Hernie",
-      "discale",
-      "dos",
-      "dorsalgie",
-      "cervicalgie"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
-    "title": "Lombalgie - Choisir avec soins",
-    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/09/Prescription-non-pharmacologique-lombalgie.pdf",
-    "section": "Info Patient",
-    "category": "Douleur au dos",
-    "sectionOrder": 30,
-    "tags": [
-      "Lombalgie",
-      "prescription non pharmacologique",
-      "Choosing wisely"
-    ],
-    "targetBlank": true,
-    "description": ""
-  },
-  {
     "title": "Soigner une gastroenterite à la maison",
     "href": "https://cdn.ciusssnordmtl.ca/Fichiers/07Usagers_Visiteurs/Fiches_usagers/NIM-DSI-FicheInfoUsager-Gastroenterite-8900031.pdf",
     "section": "Info Patient",
@@ -869,6 +1297,66 @@
       "Cellulite",
       "infection",
       "peau"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Algorithme Lombalgie - Choisir avec soins",
+    "href": "https://choisiravecsoinquebec.ca/outils-et-ressources/prescriptions-non-pharmacologiques/#:~:text=Lombalgie",
+    "section": "Info Patient",
+    "category": "MSK",
+    "sectionOrder": 30,
+    "tags": [
+      "Lombalgie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Douleur dorsale - Exercices",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-09/867-1-avoir-un-dos-en-bonne-sante-grace-a-l-activite-physique.pdf",
+    "section": "Info Patient",
+    "category": "MSK",
+    "sectionOrder": 30,
+    "tags": [
+      "Dorsalgie",
+      "lombalgie",
+      "douleur",
+      "dos",
+      "exercices"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Hernie discale",
+    "href": "https://www.chumontreal.qc.ca/sites/default/files/2020-01/424-2-hernie-discale.pdf",
+    "section": "Info Patient",
+    "category": "MSK",
+    "sectionOrder": 30,
+    "tags": [
+      "Hernie",
+      "discale",
+      "dos",
+      "dorsalgie",
+      "cervicalgie"
+    ],
+    "targetBlank": true,
+    "description": ""
+  },
+  {
+    "title": "Lombalgie - Choisir avec soins",
+    "href": "https://choisiravecsoinquebec.ca/wp-content/uploads/2024/09/Prescription-non-pharmacologique-lombalgie.pdf",
+    "section": "Info Patient",
+    "category": "MSK",
+    "sectionOrder": 30,
+    "tags": [
+      "Lombalgie",
+      "prescription non pharmacologique",
+      "Choosing wisely"
     ],
     "targetBlank": true,
     "description": ""
@@ -1793,12 +2281,11 @@
   },
   {
     "title": "Communication MDF",
-    "href": "http://msssa4.msss.gouv.qc.ca/intra/formres.nsf/a9b0958ceee59c7685256e2a0052d887/dc7d1a1c58372f9a85256ed2006c76e9/$FILE/AH-245_DT9098(2021-09)%20D%20.pdf",
+    "href": "Support/AH-245.pdf",
     "section": "Documents / Liens",
     "category": "Formulaires généraux",
     "sectionOrder": 60,
     "tags": [
-      "AH-245",
       "AH245",
       "Sommaire"
     ],
@@ -1812,7 +2299,7 @@
     "category": "Formulaires généraux",
     "sectionOrder": 60,
     "tags": [
-      "AH-113",
+      "AH113",
       "Sang",
       "Transfusion",
       "produits"
@@ -1827,7 +2314,7 @@
     "category": "Formulaires généraux",
     "sectionOrder": 60,
     "tags": [
-      "AH-226",
+      "AH226",
       "Consultation",
       "Formulaire"
     ],
@@ -1836,12 +2323,12 @@
   },
   {
     "title": "Évaluation initiale - Polytraumatisé",
-    "href": "Support/AH450.pdf",
+    "href": "Support/AH-450.pdf",
     "section": "Documents / Liens",
     "category": "Formulaires généraux",
     "sectionOrder": 60,
     "tags": [
-      "AH-450",
+      "AH450",
       "polytraumatise",
       "trauma",
       "eval",
@@ -1898,16 +2385,18 @@
   },
   {
     "title": "Niveau de soins",
-    "href": "http://msssa4.msss.gouv.qc.ca/intra/formres.nsf/a9b0958ceee59c7685256e2a0052d887/d57fc1d9eb98eed385257f50005206c7/$FILE/AH-744_DT9261(2016-01)D.pdf",
+    "href": "Support/AH-744.pdf",
     "section": "Documents / Liens",
     "category": "Formulaires généraux",
     "sectionOrder": 60,
     "tags": [
       "NIM",
-      "RCR"
+      "RCR",
+      "intervention",
+      "AH744"
     ],
     "targetBlank": true,
-    "description": ""
+    "description": "AH-744"
   },
   {
     "title": "Référence au GAP",
